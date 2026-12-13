@@ -162,3 +162,13 @@ for y,pred,obj,note,col in [(185,'birthYear','1989','مقدار عددی',orange
     vertex(1300,y,412,obj,col)
     t(1300,y+86,note,31,col)
 save('03-11')
+
+# Selection sets in Example 3-13 and the second response object.
+start(415)
+for x, path, name, color in [(30,'sender','Caleb',sea),(820,'replyTo.sender','Aaliyah',ink)]:
+    card(x,20,750,375,path,color,40)
+    t(x+375,182,'fullName',35,color)
+    t(x+375,240,name,44)
+    box(x+24,294,702,78,mint if x==30 else sand)
+    t(x+375,333,'imageUrl = "https://..."' if x==30 else 'نشانی تصویر درخواست نشده است',33)
+save('03-13')

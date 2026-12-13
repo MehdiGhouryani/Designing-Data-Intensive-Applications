@@ -162,6 +162,7 @@
 |<span dir="ltr">URI</span>|شناسهٔ یکنواخت منبع|
 |<span dir="ltr">Namespace</span>|فضای نام|
 |<span dir="ltr">SPARQL</span>|زبان پرس‌وجو از داده‌های <span dir="ltr">RDF</span>|
+|<span dir="ltr">GraphQL</span>|زبان پرس‌وجو برای رابط‌های برنامه‌نویسی|
 
 > مثال مترجم   •   تفاوت تقسیم داده و تکثیر آن
 
@@ -174,6 +175,6 @@
 
 ---
 
-[بخش قبل](03/12.md) · [فهرست کتاب](README.md)
+[بخش قبل](03/13.md) · [فهرست کتاب](README.md)
 
 </div>
