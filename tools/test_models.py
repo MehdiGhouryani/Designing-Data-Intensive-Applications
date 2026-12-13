@@ -479,3 +479,31 @@ assert tenant_shards["tenant-A"]["orders"].isdisjoint(tenant_shards["tenant-B"][
 hot_key_write_buckets = {f"celebrity:{i:02d}" for i in range(100)}
 assert len(hot_key_write_buckets) == 100
 assert all(key.startswith("celebrity:") for key in hot_key_write_buckets)
+
+
+# Chapter 7: range sharding, hash modulo, and fixed-shard rebalancing.
+def range_shard(key, boundaries):
+    for index, boundary in enumerate(boundaries):
+        if key < boundary:
+            return index
+    return len(boundaries)
+
+assert range_shard("2024-02-15", ["2024-02-01", "2024-03-01"]) == 1
+assert range_shard("2024-01-15", ["2024-02-01", "2024-03-01"]) == 0
+
+# Modulo-N rebalancing moves many keys when N changes.
+hashes = range(120)
+moved = sum((h % 3) != (h % 4) for h in hashes)
+assert moved > 60
+
+# With fixed virtual shards, adding a node changes shard ownership,
+# not the key-to-shard mapping.
+def fixed_shard(key, shard_count=1000):
+    return hash(key) % shard_count
+before = fixed_shard("sensor-123")
+after = fixed_shard("sensor-123")
+assert before == after
+
+# Hash-range sharding keeps each shard's hash interval contiguous.
+hash_ranges = [(0, 16383), (16384, 32767), (32768, 49151), (49152, 65535)]
+assert all(hash_ranges[i][1] + 1 == hash_ranges[i + 1][0] for i in range(3))

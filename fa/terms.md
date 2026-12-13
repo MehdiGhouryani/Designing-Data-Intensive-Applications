@@ -707,6 +707,30 @@
 |<span dir="ltr">Hot Spot</span>|گره یا بخشی که به‌دلیل تمرکز بار کاری به گلوگاه تبدیل می‌شود|
 |<span dir="ltr">Hot Key</span>|کلیدی که نرخ خواندن یا نوشتن بسیار بالایی دارد|
 
+## بخش‌بندی بر اساس بازه و هش
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Key Range</span>|بازهٔ پیوسته‌ای از کلیدهای بخش‌بندی که به یک شارد اختصاص داده می‌شود|
+|<span dir="ltr">Range Scan</span>|پرس‌وجویی که همهٔ کلیدها یا رکوردهای یک بازه را به ترتیب بازیابی می‌کند|
+|<span dir="ltr">Pre-Splitting</span>|ایجاد و تقسیم بخش‌ها پیش از ورود دادهٔ واقعی به پایگاه داده|
+|<span dir="ltr">Shard Split</span>|تقسیم یک شارد به چند شارد کوچک‌تر|
+|<span dir="ltr">Shard Merge</span>|ادغام چند شارد مجاور یا کوچک در یک شارد بزرگ‌تر|
+|<span dir="ltr">Hash Function</span>|تابعی قطعی که ورودی را به مقدار هش با توزیع مناسب نگاشت می‌کند|
+|<span dir="ltr">Hash Modulo N</span>|روش تعیین گره با محاسبهٔ باقیماندهٔ تقسیم مقدار هش بر تعداد گره‌ها|
+|<span dir="ltr">Fixed Number of Shards</span>|طرحی که تعداد شاردها را از ابتدا ثابت نگه می‌دارد و شاردها را میان گره‌ها جابه‌جا می‌کند|
+|<span dir="ltr">Resharding</span>|تقسیم دوبارهٔ شاردهای موجود برای تغییر تعداد آن‌ها|
+|<span dir="ltr">Hash-Range Sharding</span>|بخش‌بندی بر اساس بازه‌های پیوسته از مقدارهای هش|
+|<span dir="ltr">Consistent Hashing</span>|روش هش‌گذاری‌ای که توزیع تقریباً یکنواخت و جابه‌جایی حداقلی کلیدها را هنگام تغییر تعداد شاردها هدف می‌گیرد|
+|<span dir="ltr">Rendezvous Hashing</span>|الگوریتم هش‌گذاری سازگار که به نام Highest Random Weight نیز شناخته می‌شود|
+|<span dir="ltr">Highest Random Weight</span>|روش انتخاب گره بر اساس بالاترین وزن هش تصادفی|
+|<span dir="ltr">Jump Consistent Hashing</span>|الگوریتم هش‌گذاری سازگار با جابه‌جایی محدود کلیدها هنگام تغییر تعداد گره‌ها|
+|<span dir="ltr">Cluster Key</span>|ستون یا مجموعه‌ستون‌هایی که ترتیب رکوردها را درون یک بخش تعیین می‌کنند|
+|<span dir="ltr">Micro-Partition</span>|واحد کوچک خودکار ذخیره‌سازی داده در Snowflake|
+|<span dir="ltr">Clustering</span>|مرتب‌سازی و گروه‌بندی داده‌ها بر اساس کلیدهای خوشه‌بندی برای بهبود اسکن و فشرده‌سازی|
+|<span dir="ltr">Murmur3</span>|تابع هش غیررمزنگاری مورد استفاده در Cassandra و ScyllaDB|
+|<span dir="ltr">MD5</span>|تابع هش که در MongoDB برای بخش‌بندی به کار می‌رود|
+
 <!-- reader-nav -->
 
 ---
