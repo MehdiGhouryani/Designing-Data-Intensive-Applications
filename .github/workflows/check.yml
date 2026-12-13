@@ -9,3 +9,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 tools/progress.py --check
       - run: python3 tools/test_rtl.py
+      - run: python3 tools/navigation.py --check

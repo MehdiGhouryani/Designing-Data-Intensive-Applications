@@ -34,6 +34,9 @@ def inline(s):
     return ''.join(SPAN+x+'</span>' if latin and x else x for x,latin in runs(s))
 
 def render(src):
+    if "<!-- reader-nav -->" in src:
+        body, nav = src.split("<!-- reader-nav -->", 1)
+        return render(body).removesuffix("</div>\n") + "<!-- reader-nav -->" + nav
     out=[OPEN,'']
     code=False
     for raw in src.splitlines():
@@ -58,6 +61,7 @@ def render(src):
 
 if __name__=='__main__':
     for page in Path('fa').rglob('*.md'):
+        if page.name == "README.md": continue
         current=page.read_text()
         result=render(current)
         assert render(result)==result,page

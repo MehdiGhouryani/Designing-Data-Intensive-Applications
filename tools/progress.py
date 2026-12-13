@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 from itertools import groupby
 
-with open("units.csv", encoding="utf8") as stream:
+with open("editorial/units.csv", encoding="utf8") as stream:
     units = list(csv.DictReader(stream))
 assert len(units) == len({u["id"] for u in units}) == 245
 pages = [int(u["pdf_start"]) for u in units]
@@ -46,14 +46,14 @@ for _, items in groupby(units, lambda u: u["id"].rsplit("-", 1)[0]):
     group = list(items)
     report(group, group[0]["title"])
 report(units, "مجموع")
-target = Path("PROGRESS.md")
+target = Path("editorial/PROGRESS.md")
 output = '<div dir="rtl" align="right">\n\n' + "\n".join(rows) + "\n\n</div>\n"
 if "--check" in sys.argv:
     assert target.read_text() == output, "Run python tools/progress.py"
 else:
     target.write_text(output)
 
-with open("terms.csv", encoding="utf8") as stream:
+with open("editorial/terms.csv", encoding="utf8") as stream:
     terms = list(csv.DictReader(stream))
 assert len({t["term"].strip().casefold() for t in terms}) == len(terms)
 ids = {u["id"] for u in units}
@@ -64,6 +64,7 @@ for term in terms:
 import re
 from rtl import render
 for page in Path('fa').rglob('*.md'):
+    if page.name == "README.md": continue
     assert render(page.read_text()) == page.read_text(), page
 refs = Path('fa/01/references.md').read_text()
 assert list(map(int,re.findall(r'^\[(\d+)\]',refs,re.M)))==list(range(1,63))

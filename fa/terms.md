@@ -38,4 +38,10 @@
 |<span dir="ltr">Replication</span>|سفارش‌های ۱ تا ۱۰۰|سفارش‌های ۱ تا ۱۰۰|
 |<span dir="ltr">Sharding</span>|سفارش‌های ۱ تا ۵۰|سفارش‌های ۵۱ تا ۱۰۰|
 
+<!-- reader-nav -->
+
+---
+
+[بخش قبل](02/03.md) · [فهرست کتاب](README.md)
+
 </div>

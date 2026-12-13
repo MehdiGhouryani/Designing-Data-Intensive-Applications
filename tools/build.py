@@ -9,6 +9,7 @@ def manuscript():
     for path in files:
         code=False
         for line in Path(path).read_text().splitlines():
+            if line == "<!-- reader-nav -->": break
             if line.startswith('```'):
                 code=not code
                 continue
