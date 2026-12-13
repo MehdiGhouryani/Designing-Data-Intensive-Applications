@@ -64,3 +64,9 @@ FaaS,تابع به‌عنوان خدمت,01-11,draft
 HPC,رایانش با کارایی بالا,01-12,draft
 Checkpoint,نقطهٔ بازیابی,01-12,draft
 Data Minimization,کمینه‌سازی داده,01-13,draft
+Functional Requirements,نیازمندی‌های کارکردی,02-00,draft
+Nonfunctional Requirements,نیازمندی‌های غیرکارکردی,02-00,draft
+Home Timeline,جریان پست‌های صفحهٔ اصلی,02-02,draft
+Polling,پرس‌وجوی دوره‌ای,02-02,draft
+Fan-out,ضریب گسترش درخواست‌ها,02-03,draft
+Materialization,پیش‌محاسبه و ذخیرهٔ نتیجهٔ پرس‌وجو,02-03,draft

@@ -7,7 +7,14 @@ from docx import Document
 def manuscript():
     files = ['fa/preface.md', *sorted(Path('fa').glob('[0-9][0-9]/*.md')), 'fa/terms.md']
     for path in files:
+        code=False
         for line in Path(path).read_text().splitlines():
+            if line.startswith('```'):
+                code=not code
+                continue
+            if code:
+                yield '%'+line
+                continue
             line=plain(line)
             if not line.strip() or line.startswith('|---'):
                 continue
@@ -83,6 +90,12 @@ for line in manuscript():
    put(cell.paragraphs[0],x,10.5,'FFFFFF' if head else '173750',head)
   continue
  table=None;p=d.add_paragraph()
+ if a=='%':
+  tag(p._p.get_or_add_pPr(),'shd',fill='E9F3F7')
+  put(p,line[1:],8.9 if mobile else 10,'0D4960',False,True)
+  p.paragraph_format.space_after=Pt(0)
+  p.paragraph_format.keep_with_next=True
+  continue
  if a=='^':
   r=p.add_run(t);r.font.name='DejaVu Sans';r.font.size=Pt(9.5)
   p.paragraph_format.keep_together=True
@@ -91,12 +104,12 @@ for line in manuscript():
  if a=='~':
   file, alt=t.split('|')
   p.alignment=1
-  shape=p.add_run().add_picture(file,width=Cm(11 if mobile else 16.7))
+  shape=p.add_run().add_picture(file,width=Cm(11 if mobile else 15 if file.endswith("02-01.png") else 16.7))
   shape._inline.docPr.set('descr',alt)
   p.paragraph_format.keep_with_next=False
   continue
  if a in '#+!@':p.paragraph_format.keep_with_next=True
- if (a=='@' and (not mobile or t.startswith(('فصل ۱    /    صفحه‌های ۱ و ۲','پیوست','فصل ۱    /    صفحه‌های ۲۶')))):p.paragraph_format.page_break_before=True
+ if (a=='@' and (not mobile or t.startswith(('فصل ۲    /    صفحه‌های ۳۳','فصل ۱    /    صفحه‌های ۱ و ۲','پیوست','فصل ۱    /    صفحه‌های ۲۶')))):p.paragraph_format.page_break_before=True
  if a=='+' and not t.startswith(('توماس','مارتین')):p.style='Heading 2';p.paragraph_format.space_before=Pt(4)
  if a=='#':p.style='Heading 1';p.paragraph_format.space_before=Pt(5)
  if a=='!':tag(p._p.get_or_add_pPr(),'shd',fill='E5F3F2' if 'مترجم' in t else 'FCF1D8')
