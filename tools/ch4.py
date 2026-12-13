@@ -33,3 +33,23 @@ for i,(key,place,why) in enumerate([('12','Big Ben, London Eye','کلید دیگ
     t(660,y,place,40)
     t(1310,y,why,39,(ink,orange,sea)[i])
 save('04-01')
+
+# The four numbered figures are the original diagrams from the supplied edition.
+start(520)
+card(16,15,772,490,'یکپارچه‌سازی بر اساس اندازه',sea)
+card(812,15,772,490,'یکپارچه‌سازی سطح‌بندی‌شده',ink)
+for i in range(4):
+    box(43+i*182,143,171,91,sand)
+    t(128+i*182,188,'256 MB',31,orange)
+t(402,295,'ادغام و حذف داده‌های زائد',35)
+box(49,358,706,100,mint)
+t(402,408,'898 MB',43,sea)
+t(909,188,'L0',38)
+box(991,143,538,91,sand)
+t(1260,188,'تازه‌ترین داده‌ها',34,orange)
+t(1198,295,'تقسیم بر اساس بازهٔ کلید',35)
+t(909,408,'L1',38)
+for x,r in [(991,'a - m'),(1270,'n - z')]:
+    box(x,358,259,100,mint)
+    t(x+129,408,r,40,sea)
+save('04-02-5')

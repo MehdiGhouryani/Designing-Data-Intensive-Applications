@@ -188,3 +188,20 @@ Storage Engine,موتور ذخیره‌سازی,04-00,draft
 B-Tree,درخت بی,04-00,draft
 Log,دنبالهٔ رکوردها با امکان افزودن فقط به انتها,04-00,draft
 Index,نمایه,04-01,draft
+Hash Map,نگاشت درهم‌سازی,04-02,draft
+Byte Offset,فاصله از ابتدای فایل بر حسب بایت,04-02,draft
+SSTable,جدول رشته‌های مرتب,04-02,draft
+Sparse Index,نمایهٔ تنک,04-02,draft
+Trie,درخت پیشوندی,04-02,draft
+Skip List,فهرست پرشی,04-02,draft
+Memtable,نگاشت مرتب در حافظه,04-02,draft
+Segment,قطعه,04-02,draft
+Compaction,یکپارچه‌سازی و حذف داده‌های زائد,04-02,draft
+Tombstone,نشان حذف,04-02,draft
+LSM-Tree,درخت ادغامی مبتنی بر ساختار لاگ,04-02,draft
+Checksum,مقدار وارسی صحت داده,04-02,draft
+Bloom Filter,فیلتر بلوم,04-02,draft
+False Positive,مثبت کاذب,04-02,draft
+Size-tiered Compaction,یکپارچه‌سازی بر اساس اندازه,04-02,draft
+Leveled Compaction,یکپارچه‌سازی سطح‌بندی‌شده,04-02,draft
+Embedded Database,پایگاه دادهٔ توکار,04-02,draft

@@ -174,6 +174,23 @@
 |<span dir="ltr">B-Tree</span>|درخت بی|
 |<span dir="ltr">Log</span>|دنبالهٔ رکوردها با امکان افزودن فقط به انتها|
 |<span dir="ltr">Index</span>|نمایه|
+|<span dir="ltr">Hash Map</span>|نگاشت درهم‌سازی|
+|<span dir="ltr">Byte Offset</span>|فاصله از ابتدای فایل بر حسب بایت|
+|<span dir="ltr">SSTable</span>|جدول رشته‌های مرتب|
+|<span dir="ltr">Sparse Index</span>|نمایهٔ تنک|
+|<span dir="ltr">Trie</span>|درخت پیشوندی|
+|<span dir="ltr">Skip List</span>|فهرست پرشی|
+|<span dir="ltr">Memtable</span>|نگاشت مرتب در حافظه|
+|<span dir="ltr">Segment</span>|قطعه|
+|<span dir="ltr">Compaction</span>|یکپارچه‌سازی و حذف داده‌های زائد|
+|<span dir="ltr">Tombstone</span>|نشان حذف|
+|<span dir="ltr">LSM-Tree</span>|درخت ادغامی مبتنی بر ساختار لاگ|
+|<span dir="ltr">Checksum</span>|مقدار وارسی صحت داده|
+|<span dir="ltr">Bloom Filter</span>|فیلتر بلوم|
+|<span dir="ltr">False Positive</span>|مثبت کاذب|
+|<span dir="ltr">Size-tiered Compaction</span>|یکپارچه‌سازی بر اساس اندازه|
+|<span dir="ltr">Leveled Compaction</span>|یکپارچه‌سازی سطح‌بندی‌شده|
+|<span dir="ltr">Embedded Database</span>|پایگاه دادهٔ توکار|
 
 > مثال مترجم   •   تفاوت تقسیم داده و تکثیر آن
 
@@ -186,6 +203,6 @@
 
 ---
 
-[بخش قبل](04/01.md) · [فهرست کتاب](README.md)
+[بخش قبل](04/02.md) · [فهرست کتاب](README.md)
 
 </div>

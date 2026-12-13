@@ -19,7 +19,7 @@ class Editions(unittest.TestCase):
                 for alt in figures:
                     self.assertIn(alt, descriptions)
                 pdf = check_output(['pdftotext', str(stem.with_suffix('.pdf')), '-']).decode()
-                for name in ('ChatApp', 'EventStoreDB', 'TileDB', 'Exploratorium', 'gkm929'):
+                for name in ('ChatApp', 'EventStoreDB', 'TileDB', 'Exploratorium', 'handiwork', 'SlateDB', 'handheld', 'gkm929'):
                     self.assertIn(name, pdf)
                     self.assertTrue(any(name in p.text for p in doc.paragraphs))
 
