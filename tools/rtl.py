@@ -1,14 +1,67 @@
-from pathlib import Path
+"""Canonical, reversible direction markup for the translation's Markdown subset."""
 import re
-def isolate(s):
-    if not re.search('[آ-ی]',s): return s
-    return '\u200f'+re.sub(r'[A-Za-z][A-Za-z0-9./-]*(?: [A-Za-z][A-Za-z0-9./-]*)*',lambda m:'\u2066'+m[0]+'\u2069\u200f',s)
-for p in Path('fa').rglob('*.md'):
-    out=[]
-    for line in p.read_text().splitlines():
-        if line.startswith(('![','<!--','    ')) or '\u200f' in line:out.append(line)
-        elif line.startswith('|'):out.append('|'.join(map(isolate,line.split('|'))))
+from pathlib import Path
+import sys
+
+FA = re.compile(r'[آ-ی]')
+CONTROL = re.compile(r'[\u200e\u200f\u2066-\u2069\u202a-\u202e]')
+WORD = r'[A-Za-z0-9À-ÿ]+(?:[./:@’_-][A-Za-z0-9À-ÿ]+)*'
+LATIN = re.compile(r'https?://[^\s|()]+[\w/]|'+WORD+r'(?: '+WORD+r')*')
+OPEN = '<div dir="rtl" align="right">'
+LEFT = '<div dir="ltr" align="left">'
+SPAN = '<span dir="ltr">'
+
+def plain(line):
+    if line in (OPEN, LEFT, '</div>'):
+        return ''
+    return CONTROL.sub('',line.replace(SPAN,'').replace('</span>',''))
+
+def runs(text):
+    """Keep surrounding punctuation in the paragraph's direction."""
+    if not FA.search(text):
+        yield text,True
+        return
+    i=0
+    for m in LATIN.finditer(text):
+        if m.start()>i:
+            yield text[i:m.start()],False
+        yield m.group(),True
+        i=m.end()
+    if i<len(text):
+        yield text[i:],False
+
+def inline(s):
+    return ''.join(SPAN+x+'</span>' if latin and x else x for x,latin in runs(s))
+
+def render(src):
+    out=[OPEN,'']
+    code=False
+    for raw in src.splitlines():
+        if raw in (OPEN,LEFT,'</div>'):
+            continue
+        line=plain(raw)
+        if not line:
+            if out[-1]: out.append('')
+            continue
+        if line.startswith('```'):
+            code=not code
+            out.append(line)
+        elif code or line.startswith(('<!--','![','|---')):
+            out.append(line)
+        elif line.startswith('|'):
+            out.append('|'.join(inline(cell) for cell in line.split('|')))
+        elif not FA.search(line):
+            out.extend([LEFT,'',line,'','</div>',''])
         else:
-            prefix=re.match(r'^(?:#+ |[- >] )?',line)[0]
-            out.append(prefix+isolate(line[len(prefix):]))
-    p.write_text('\n'.join(out)+'\n')
+            out.append(inline(line))
+    return '\n'.join(out).rstrip()+'\n\n</div>\n'
+
+if __name__=='__main__':
+    for page in Path('fa').rglob('*.md'):
+        current=page.read_text()
+        result=render(current)
+        assert render(result)==result,page
+        if '--check' in sys.argv:
+            assert current==result,page
+        elif result!=current:
+            page.write_text(result)

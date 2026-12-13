@@ -43,7 +43,7 @@ for _, items in groupby(units, lambda u: u["id"].rsplit("-", 1)[0]):
     report(group, group[0]["title"])
 report(units, "مجموع")
 target = Path("PROGRESS.md")
-output = "\n".join(rows) + "\n"
+output = '<div dir="rtl" align="right">\n\n' + "\n".join(rows) + "\n\n</div>\n"
 if "--check" in sys.argv:
     assert target.read_text() == output, "Run python tools/progress.py"
 else:
@@ -58,12 +58,8 @@ for term in terms:
     assert term["first_unit"] in ids or (term["status"] == "proposed" and not term["first_unit"]), term
 
 import re
+from rtl import render
 for page in Path('fa').rglob('*.md'):
-    for number,line in enumerate(page.read_text().splitlines(),1):
-        if line.startswith(('![','<!--','    ')): continue
-        if re.search('[آ-ی]',line):
-            assert '\u200f' in line, (page,number)
-            assert line.count('\u2066') == line.count('\u2069'), (page,number)
-            assert not re.search('[A-Za-z]',re.sub('\u2066[^\u2069]+\u2069','', ' '.join(x for x in line.split('|') if re.search('[آ-ی]',x)))),(page,number)
+    assert render(page.read_text()) == page.read_text(), page
 refs = Path('fa/01/references.md').read_text()
 assert list(map(int,re.findall(r'^\[(\d+)\]',refs,re.M)))==list(range(1,63))

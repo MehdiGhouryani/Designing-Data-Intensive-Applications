@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 # طراحی برنامه‌های داده‌محور | مدیریت ترجمهٔ فارسی
 
 **Designing Data-Intensive Applications · Second Edition**  
@@ -5,7 +7,7 @@ Martin Kleppmann & Chris Riccomini
 
 برگردان فارسی و مصور ویرایش دوم • **پیش‌نویس در حال تکمیل**
 
-[دریافت PDF](editions/DDIA-fa.pdf) · [دریافت Word](editions/DDIA-fa.docx) · [داشبورد پیشرفت](PROGRESS.md)
+[نسخهٔ موبایل](editions/DDIA-fa-mobile.pdf) · [دریافت PDF](editions/DDIA-fa.pdf) · [دریافت Word](editions/DDIA-fa.docx) · [داشبورد پیشرفت](PROGRESS.md)
 
 ## مطالعهٔ آنلاین
 
@@ -35,7 +37,7 @@ Martin Kleppmann & Chris Riccomini
 
 ## وضعیت کار
 
-نسخهٔ ۴۱ صفحه‌ای شامل پیش‌نویس پیشگفتار و فصل اول با منابع است. فصل دوم از صفحهٔ چاپی ۳۳ آغاز می‌شود. برای مطالعه با صفحه‌آرایی ثابت روی گوشی از PDF استفاده کنید.
+نسخهٔ ۴۱ صفحه‌ای شامل پیش‌نویس پیشگفتار و فصل اول با منابع است. فصل دوم از صفحهٔ چاپی ۳۳ آغاز می‌شود. برای مطالعه روی گوشی، نسخهٔ ۵۹ صفحه‌ای موبایل با ستون باریک و جدول‌های ردیفی را باز کنید.
 
 [فهرست کارها](units.csv) · [شیوه‌نامه](GUIDE.md) · [واژه‌نامهٔ کاری](terms.csv) · [برنامهٔ تصویری](VISUALS.md)
 
@@ -79,6 +81,9 @@ python3 tools/end.py
 python3 tools/rtl.py
 python3 tools/progress.py --check
 python3 tools/build.py
+python3 tools/build.py --mobile
 ```
 
 خروجی در dist ساخته می‌شود. پس از بازبینی هر صفحه، فایل‌های تأییدشده را به editions منتقل کنید. ابزار ساخت فعلی برای متن، جدول و نمودارهای دفتر اول تنظیم شده است؛ پشتیبانی از قالب‌های پیچیده‌تر هم‌زمان با رسیدن به آن بخش‌ها توسعه می‌یابد.
+
+</div>

@@ -1,12 +1,14 @@
 """Render the Persian Markdown subset to DOCX, then export PDF with LibreOffice."""
 from pathlib import Path
-import subprocess, shutil
+import subprocess, shutil, sys
+from rtl import plain, runs, FA
+mobile = "--mobile" in sys.argv
 from docx import Document
 def manuscript():
     files = ['fa/preface.md', *sorted(Path('fa').glob('[0-9][0-9]/*.md')), 'fa/terms.md']
     for path in files:
         for line in Path(path).read_text().splitlines():
-            line=re.sub(r'[\u200f\u2066\u2069]', '',line)
+            line=plain(line)
             if not line.strip() or line.startswith('|---'):
                 continue
             if Path(path).name=='references.md' and line.startswith('['):
@@ -33,28 +35,44 @@ from docx.oxml import OxmlElement as E
 from docx.oxml.ns import qn
 import re
 d=Document();s=d.sections[0];s.page_width=Cm(21);s.page_height=Cm(29.7);s.left_margin=s.right_margin=Cm(1.95);s.top_margin=s.bottom_margin=Cm(1.95)
+if mobile:
+ s.page_width=Cm(12.6);s.page_height=Cm(23)
+ s.left_margin=s.right_margin=Cm(.75)
+ s.top_margin=s.bottom_margin=Cm(1.35)
+ s.header_distance=s.footer_distance=Cm(.52)
 def tag(e,n,**kw):
  a=E('w:'+n);e.append(a)
  for k,v in kw.items():a.set(qn('w:'+k),str(v))
  return a
 def put(p,t,z=11.5,c='203550',b=False,l=False):
  pp=p._p.get_or_add_pPr()
- if not l:tag(pp,'bidi')
+ rtl=not l and bool(FA.search(t))
+ if rtl:tag(pp,'bidi')
  p.alignment=0
  f=p.paragraph_format;f.line_spacing=Pt(z*1.43);f.space_after=Pt(2)
- for x in re.split(r'([a-zA-Z0-9][a-zA-Z0-9./:@’_-]*(?: [a-zA-Z0-9./@_-]+)*)',t) if not l else [t]:
+ for x,en in runs(t):
   if not x:continue
-  en=l or re.match('[A-Za-z0-9]',x)
   r=p.add_run(x);r.font.name='DejaVu Sans Mono' if l else 'DejaVu Sans';r.font.size=Pt(z if l else z*.8);r.font.color.rgb=RGBColor.from_string(c);r.bold=b
   pr=r._r.get_or_add_rPr();pr.rFonts.set(qn('w:cs'),'Noto Naskh Arabic');tag(pr,'szCs',val=int(z*2))
   if b:tag(pr,'bCs')
   if not en:tag(pr,'rtl')
   else:tag(pr,'rtl',val='0')
-put(s.header.paragraphs[0],'طراحی برنامه‌های داده‌محور      /      ویرایش دوم                                        دفتر  ۰۱',10,'087972',True)
-p=s.footer.paragraphs[0];put(p,'برگردان فارسی      •      پیشگفتار و فصل اول                  /      ',10,'087972');tag(p._p,'fldSimple',instr='PAGE')
+put(s.header.paragraphs[0],'طراحی برنامه‌های داده‌محور   /   ویرایش دوم',10,'087972',True)
+p=s.footer.paragraphs[0];put(p,'برگردان فارسی   /   ',10,'087972');tag(p._p,'fldSimple',instr='PAGE')
 table=None
 for line in manuscript():
  a=line[0];t=line[1:].strip()
+ if a=='|' and mobile:
+  cells=t.split('|')
+  if table is None:
+   table=cells
+  else:
+   for i,(name,value) in enumerate(zip(table,cells)):
+    q=d.add_paragraph()
+    if i==0:tag(q._p.get_or_add_pPr(),'shd',fill='DAEEEB')
+    put(q,value if i==0 else name+'  •  '+value,11,'104D53',i==0)
+    q.paragraph_format.keep_with_next=i<len(cells)-1
+  continue
  if a=='|':
   cells=t.split('|')
   if table is None:
@@ -72,17 +90,20 @@ for line in manuscript():
   continue
  if a=='~':
   file, alt=t.split('|')
-  shape=p.add_run().add_picture(file,width=Cm(12 if file.endswith('01-03.png') else 15.7))
+  shape=p.add_run().add_picture(file,width=Cm(11 if mobile else 12 if file.endswith('01-03.png') else 15.7))
   shape._inline.docPr.set('descr',alt)
-  p.paragraph_format.keep_with_next=True
+  p.paragraph_format.keep_with_next=False
   continue
  if a in '#+!@':p.paragraph_format.keep_with_next=True
- if a=='@' or t=='قراردادهای نگارشی کتاب':p.paragraph_format.page_break_before=True
+ if (a=='@' and (not mobile or t.startswith(('فصل ۱    /    صفحه‌های ۱ و ۲','پیوست','فصل ۱    /    صفحه‌های ۲۶')))) or t=='قراردادهای نگارشی کتاب':p.paragraph_format.page_break_before=True
  if a=='#':p.style='Heading 1';p.paragraph_format.space_before=Pt(5)
  if a=='!':tag(p._p.get_or_add_pPr(),'shd',fill='FCF1D8')
  if a=='>':put(p,t,9,'085E73',False,True);continue
  if a in '#+!@':put(p,t,{'#':18,'+':13,'!':11,'@':10}[a],'143451' if a=='#' else ('845119' if a=='!' else '087972'),True)
  else:put(p,line.strip())
-d.save('dist/DDIA-fa.docx')
-subprocess.run([shutil.which('soffice') or 'libreoffice','--headless','--convert-to','pdf','--outdir','dist','dist/DDIA-fa.docx'],check=True)
-assert Path('dist/DDIA-fa.pdf').stat().st_size>0
+stem='DDIA-fa-mobile' if mobile else 'DDIA-fa'
+doc=Path('dist')/(stem+'.docx')
+d.save(doc)
+doc.with_suffix('.pdf').unlink(missing_ok=True)
+subprocess.run([shutil.which('soffice') or 'libreoffice','--headless','--convert-to','pdf','--outdir','dist',str(doc)],check=True)
+assert doc.with_suffix('.pdf').stat().st_size>0
