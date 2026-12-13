@@ -163,3 +163,157 @@ t(1247,476,'برنامهٔ',30,white)
 t(1247,541,'وب',31,white)
 t(800,795,'فراخوانی ششم، پایان درخواست را به تأخیر می‌اندازد.',35,orange)
 save(7)
+
+# Translator diagrams. All coordinates refer to a 1600-pixel canvas.
+def tag(x,y,w,s,bg=ink,fg=white,z=35):
+    box(x-w//2,y-46,w,92,bg,18)
+    t(x,y,s,z,fg)
+
+def link(x,y,u,v,col=ink):
+    c.D.line((x,y,u,v),col,7)
+
+start(442)
+for y,copy in [(115,False),(327,True)]:
+    tag(221,y,384,'دو دیسک' if copy else 'یک دیسک')
+    c.disk(568,y,orange)
+    link(533,y-40,603,y+30,white)
+    link(603,y-40,533,y+30,white)
+    if copy:
+        c.disk(814,y,sea)
+    arrow(923,1068,y)
+    tag(1320,y,464,'خواندن از نسخهٔ سالم' if copy else 'توقف خواندن',sea if copy else orange)
+save(8)
+
+start(428)
+for j,s in enumerate(['گیرندهٔ اول','گیرندهٔ دوم','گیرندهٔ سوم']):
+    x=276+524*j
+    tag(x,78,472,s)
+    for i in range(2):
+        ok=(j==2)==bool(i)
+        tag(x,207+i*125,470,('ماشین دوم' if i else 'ماشین اول') if ok else ('در انتظار' if not i else 'بدون ارسال دوباره'),mint if ok else white,sea if ok else ink)
+save(9)
+
+start(540)
+for i in range(3):
+    x=275+525*i
+    tag(x,77,465,['مرحلهٔ اول','مرحلهٔ دوم','مرحلهٔ سوم'][i])
+    for j in range(3):
+        y=208+j*122
+        box(x-230,y-48,460,96,sand if i==j else mint)
+        t(x-160,y,'ABC'[j],38)
+        t(x+37,y,'راه‌اندازی مجدد' if i==j else 'در حال خدمت',34,orange if i==j else sea)
+save(10)
+
+start(396)
+for j,(title,a,b) in enumerate([('تشخیص','اولین نشانهٔ مشکل','چه بود؟'),('بازیابی','چه چیزی بازگشت را','کند کرد؟'),('پیشگیری','چه تغییری مانع','تکرار حادثه می‌شود؟')]):
+    x=265+535*j
+    box(x-230,32,460,332,white)
+    tag(x,83,460,title,[ink,orange,sea][j])
+    t(x,216,a,36)
+    t(x,294,b,36)
+    if j<2: arrow(x+236,x+300,202)
+save(11)
+
+start(460)
+for x,title in [(660,'کاربران هم‌زمان'),(1280,'حجم دادهٔ هر کاربر')]:
+    t(x,64,title,38)
+    for i in range(2):
+        y=161+i*164
+        many=(x==660)==(i==0)
+        for j in range(10):
+            box(x-255+j*52,y-28,41,56,sea if many or j==0 else '#DCE5EA',8)
+        t(x,y+66,'ده برابر' if many else 'ثابت',30,sea if many else ink)
+tag(182,161,307,'حالت اول')
+tag(182,325,307,'حالت دوم')
+save(12)
+
+start(380)
+tag(230,190,395,'دو برابر شدن بار')
+for y,a,b in [(94,'منابع ثابت','کارایی چقدر است؟'),(286,'کارایی ثابت','چقدر منابع لازم است؟')]:
+    link(428,190,502,190)
+    link(502,190,502,y)
+    arrow(502,589,y,ink)
+    tag(790,y,380,a,mint,sea)
+    arrow(995,1080,y)
+    tag(1322,y,460,b,sea)
+save(13)
+
+start(612)
+for k,h in enumerate(['حافظهٔ مشترک','دیسک مشترک','بدون اشتراک']):
+    x=273+k*527
+    box(x-248,16,496,580,white)
+    tag(x,78,458,h)
+    for d in [-113,113]:
+        u=x+d
+        r=u if k else x
+        v=u if k==2 else x
+        link(u,201,r,350)
+        link(r,350,v,495,sea)
+        tag(u,206,202,'CPU',mint,sea)
+    for u in ([x] if not k else [x-113,x+113]):
+        tag(u,349,202,'RAM',sand,orange)
+    for u in ([x] if k<2 else [x-113,x+113]):
+        c.disk(u,507,sea)
+save(14)
+
+start(455)
+for i,(a,b) in enumerate([('۶ میلیون درخواست','6,000,000 x 1 kB'),('۳ درخواست','3 x 2 GB')]):
+    y=120+i*215
+    t(344,y-50,a,37)
+    t(344,y+33,b,37,sea)
+    n=36 if not i else 3
+    for j in range(n):
+        box(669+j*540//n,y-46,540//n-4,92,ink if not i else sea,3)
+    t(1395,y,'6 GB',44)
+save(15)
+
+start(427)
+for i,(a,b) in enumerate([('تیم عملیات','چطور سرویس را سر پا نگه داریم؟'),('مهندس تازه‌وارد','این طراحی چطور کار می‌کند؟'),('توسعه‌دهنده','چطور قابلیت تازه‌ای اضافه کنیم؟')]):
+    y=77+i*136
+    tag(292,y,516,a,[sea,ink,orange][i])
+    tag(1080,y,965,b,white,ink,38)
+save(16)
+
+start(403)
+tag(225,200,396,'هشدار پایش')
+for y,a,b,col in [(100,'مشکل شناخته‌شده','بازیابی خودکار',sea),(300,'وضعیت استثنایی','بررسی تیم عملیات',orange)]:
+    link(423,200,548,y,col)
+    tag(783,y,463,a,white,col)
+    arrow(1030,1100,y,col)
+    tag(1336,y,449,b,col)
+save(17)
+
+start(432)
+tag(800,81,1510,'SELECT name FROM users WHERE id = 42;')
+for i,s in enumerate(['دسترسی به دیسک','ساختارهای حافظه','درخواست‌های هم‌زمان']):
+    x=285+i*515
+    link(x,128,x,275,sea)
+    tag(x,314,486,s,mint,sea)
+tag(800,212,1510,'پایگاه داده',sea)
+save(18)
+
+start(475)
+for i in range(2):
+    y=88+i*230
+    tag(263,y,439,'پایگاه قبلی')
+    arrow(484,1118,y,ink)
+    tag(1341,y,440,'پایگاه جدید',sea)
+    col=orange if i else sea
+    link(1341,y+46,1341,y+115,col)
+    link(1341,y+115,263,y+115,col)
+    if not i:
+        c.D.polygon([(263,y+49),(244,y+80),(282,y+80)],col)
+        link(263,y+74,263,y+115,col)
+    else:
+        link(243,y+93,283,y+135,col)
+        link(243,y+135,283,y+93,col)
+    tag(800,y+115,545,'برگشت ممکن نیست' if i else 'امکان بازگشت',c.paper,col)
+save(19)
+
+start(540)
+for i,(a,b) in enumerate([('کارایی','پست چقدر زود دیده می‌شود؟'),('قابلیت اطمینان','اگر یک گره از کار بیفتد چه می‌شود؟'),('مقیاس‌پذیری','اگر بار ده برابر شود چه می‌شود؟'),('نگهداشت‌پذیری','تغییر جریان پست‌ها چقدر آسان است؟')]):
+    x,y=405+i%2*790,133+i//2*270
+    box(x-381,y-115,762,230,white)
+    tag(x,y-58,737,a,[ink,sea,sea,ink][i])
+    t(x,y+53,b,35)
+save(20)

@@ -67,8 +67,10 @@ def put(p,t,z=11.5,c='203550',b=False,l=False):
   else:tag(pr,'rtl',val='0')
 put(s.header.paragraphs[0],'طراحی برنامه‌های داده‌محور   /   ویرایش دوم',10,'087972',True)
 p=s.footer.paragraphs[0];put(p,'برگردان فارسی   /   ',10,'087972');tag(p._p,'fldSimple',instr='PAGE')
+chapter_two=False
 table=None
 for line in manuscript():
+ if line.startswith('@فصل ۲ '): chapter_two=True
  a=line[0];t=line[1:].strip()
  if a=='|' and mobile:
   cells=t.split('|')
@@ -110,9 +112,10 @@ for line in manuscript():
   p.paragraph_format.keep_with_next=False
   continue
  if a in '#+!@':p.paragraph_format.keep_with_next=True
- if (a=='@' and (not mobile or t.startswith(('فصل ۲    /    صفحه‌های ۳۳','فصل ۱    /    صفحه‌های ۱ و ۲','پیوست','فصل ۱    /    صفحه‌های ۲۶')))):p.paragraph_format.page_break_before=True
+ if (a=='@' and (not mobile or t.startswith(('فصل ۲    /    صفحه‌های ۳۳','فصل ۱    /    صفحه‌های ۱ و ۲','پیوست','فصل ۱    /    صفحه‌های ۲۶','فصل ۲    /    صفحه‌های ۵۷')))):p.paragraph_format.page_break_before=True
  if a=='+' and not t.startswith(('توماس','مارتین')):p.style='Heading 2';p.paragraph_format.space_before=Pt(4)
  if t=='محاسبهٔ صدک‌ها' and mobile:p.paragraph_format.page_break_before=True
+ if t=='جمع‌بندی' and a=='#' and chapter_two and not mobile:p.paragraph_format.page_break_before=True
  if a=='#':p.style='Heading 1';p.paragraph_format.space_before=Pt(5)
  if a=='!':tag(p._p.get_or_add_pPr(),'shd',fill='E5F3F2' if 'مترجم' in t else 'FCF1D8')
  if a=='>':put(p,t,9,'085E73',False,True);continue

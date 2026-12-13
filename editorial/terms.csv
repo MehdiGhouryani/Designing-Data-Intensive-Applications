@@ -12,7 +12,7 @@ Cache,ذخیرهٔ موقت برای استفادهٔ دوباره,01-00,draft
 Stream Processing,پردازش جریان داده,01-00,draft
 Stateless,بدون نگهداری وضعیت بین درخواست‌ها,01-00,draft
 Replication,تکثیر داده میان گره‌ها,,proposed
-Sharding,تقسیم داده میان گره‌ها,,proposed
+Sharding,تقسیم داده میان گره‌ها,02-14,draft
 Throughput,حجم کار انجام‌شده در واحد زمان,01-02,draft
 Eventual Consistency,سازگاری نهایی,,proposed
 Write-Ahead Log,ثبت تغییر پیش از اعمال در فایل اصلی داده,,proposed
@@ -89,3 +89,32 @@ Tail Latencies,تأخیرهای دُم توزیع,02-06,draft
 Tail Latency Amplification,تشدید تأخیرهای دُم توزیع,02-07,draft
 SLO,هدف سطح خدمت,02-07,draft
 SLA,توافق‌نامهٔ سطح خدمت,02-07,draft
+Reliability,قابلیت اطمینان,02-08,draft
+Fault,خطا در یک جزء,02-08,draft
+Failure,ناکامی در ارائهٔ خدمت,02-08,draft
+Fault Tolerance,تحمل خطا,02-09,draft
+SPOF,نقطهٔ منفرد خرابی,02-09,draft
+Exactly-once Semantics,اعمال اثر هر عملیات دقیقاً یک بار,02-09,draft
+Fault Injection,تزریق خطا,02-09,draft
+Chaos Engineering,مهندسی آشوب,02-09,draft
+Redundancy,افزونگی,02-10,draft
+Availability Zone,ناحیهٔ دسترس‌پذیری,02-10,draft
+Rolling Upgrade,ارتقای تدریجی,02-10,draft
+Cascading Failures,خرابی‌های زنجیره‌ای,02-10,draft
+Property Testing,آزمودن ویژگی‌های مورد انتظار با ورودی‌های تصادفی,02-11,draft
+Blameless Postmortem,بررسی حادثه بدون سرزنش,02-11,draft
+Scalability,مقیاس‌پذیری,02-12,draft
+Linear Scalability,مقیاس‌پذیری خطی,02-13,draft
+Vertical Scaling,افزایش مقیاس عمودی,02-14,draft
+Shared-Memory,حافظهٔ مشترک,02-14,draft
+Shared-Disk,دیسک مشترک,02-14,draft
+Shared-Nothing,بدون اشتراک,02-14,draft
+Horizontal Scaling,افزایش مقیاس افقی,02-14,draft
+Autoscaling,تنظیم خودکار منابع متناسب با تقاضا,02-15,draft
+Maintainability,نگهداشت‌پذیری,02-16,draft
+Operability,سهولت بهره‌برداری,02-16,draft
+Simplicity,سادگی,02-16,draft
+Evolvability,تکامل‌پذیری,02-16,draft
+Abstraction,انتزاع,02-18,draft
+Agile,چابک,02-19,draft
+Refactoring,بازآرایی کد,02-19,draft

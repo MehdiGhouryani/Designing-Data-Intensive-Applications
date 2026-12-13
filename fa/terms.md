@@ -1,6 +1,6 @@
 <div dir="rtl" align="right">
 
-<!-- page پیوست مترجم    /    دفتر ۱ -->
+<!-- page پیوست مترجم    /    فصل‌های اول و دوم -->
 
 # واژه‌نامهٔ ثابت و شیوهٔ نگارش
 
@@ -21,7 +21,7 @@
 |<span dir="ltr">Stream Processing</span>|پردازش پیوستهٔ جریان رویدادها|
 |<span dir="ltr">Batch Processing</span>|پردازش دسته‌ای مجموعه‌ای از داده‌ها|
 
-## اصطلاحات پیشنهادی برای ادامهٔ ترجمه
+## اصطلاحات تکمیلی
 
 |اصطلاح|معنای مورد استفاده در ترجمه|
 |---|---|
@@ -30,6 +30,70 @@
 |<span dir="ltr">Throughput</span>|تعداد عملیات یا حجم کار انجام‌شده در واحد زمان|
 |<span dir="ltr">Eventual Consistency</span>|اگر نوشتن متوقف شود، نسخه‌ها سرانجام به وضعیت یکسانی می‌رسند.|
 |<span dir="ltr">Write-Ahead Log</span>|گزارشی که تغییرات پیش از اعمال در فایل‌های اصلی داده در آن ثبت می‌شوند|
+
+## اصطلاحات فصل دوم
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Functional Requirements</span>|نیازمندی‌های کارکردی|
+|<span dir="ltr">Nonfunctional Requirements</span>|نیازمندی‌های غیرکارکردی|
+|<span dir="ltr">Home Timeline</span>|جریان پست‌های صفحهٔ اصلی|
+|<span dir="ltr">Polling</span>|پرس‌وجوی دوره‌ای|
+|<span dir="ltr">Fan-out</span>|ضریب گسترش درخواست‌ها|
+|<span dir="ltr">Materialization</span>|پیش‌محاسبه و ذخیرهٔ نتیجهٔ پرس‌وجو|
+|<span dir="ltr">Response Time</span>|زمان پاسخ از دید کلاینت|
+|<span dir="ltr">Retry Storm</span>|طوفان تلاش‌های مجدد|
+|<span dir="ltr">Metastable Failure</span>|خرابی شبه‌پایدار|
+|<span dir="ltr">Exponential Backoff</span>|افزایش نمایی فاصلهٔ تلاش‌ها|
+|<span dir="ltr">Circuit Breaker</span>|مدارشکن|
+|<span dir="ltr">Token Bucket</span>|سطل توکن|
+|<span dir="ltr">Load Shedding</span>|کاستن از بار|
+|<span dir="ltr">Backpressure</span>|فشار برگشتی|
+|<span dir="ltr">Latency</span>|زمانی که درخواست در حال پردازش فعال نیست|
+|<span dir="ltr">Service Time</span>|زمان خدمت‌دهی|
+|<span dir="ltr">Queueing Delay</span>|تأخیر صف|
+|<span dir="ltr">Head-of-Line Blocking</span>|انسداد در ابتدای صف|
+|<span dir="ltr">Jitter</span>|نوسان تأخیر شبکه|
+|<span dir="ltr">Percentile</span>|صدک|
+|<span dir="ltr">Median</span>|میانه|
+|<span dir="ltr">Tail Latencies</span>|تأخیرهای دُم توزیع|
+|<span dir="ltr">Tail Latency Amplification</span>|تشدید تأخیرهای دُم توزیع|
+|<span dir="ltr">SLO</span>|هدف سطح خدمت|
+|<span dir="ltr">SLA</span>|توافق‌نامهٔ سطح خدمت|
+|<span dir="ltr">Reliability</span>|قابلیت اطمینان|
+|<span dir="ltr">Fault</span>|خطا در یک جزء|
+|<span dir="ltr">Failure</span>|ناکامی در ارائهٔ خدمت|
+|<span dir="ltr">Fault Tolerance</span>|تحمل خطا|
+|<span dir="ltr">SPOF</span>|نقطهٔ منفرد خرابی|
+|<span dir="ltr">Exactly-once Semantics</span>|اعمال اثر هر عملیات دقیقاً یک بار|
+|<span dir="ltr">Fault Injection</span>|تزریق خطا|
+|<span dir="ltr">Chaos Engineering</span>|مهندسی آشوب|
+|<span dir="ltr">Redundancy</span>|افزونگی|
+|<span dir="ltr">Availability Zone</span>|ناحیهٔ دسترس‌پذیری|
+|<span dir="ltr">Rolling Upgrade</span>|ارتقای تدریجی|
+|<span dir="ltr">Cascading Failures</span>|خرابی‌های زنجیره‌ای|
+|<span dir="ltr">Property Testing</span>|آزمودن ویژگی‌های مورد انتظار با ورودی‌های تصادفی|
+|<span dir="ltr">Blameless Postmortem</span>|بررسی حادثه بدون سرزنش|
+|<span dir="ltr">Scalability</span>|مقیاس‌پذیری|
+|<span dir="ltr">Linear Scalability</span>|مقیاس‌پذیری خطی|
+|<span dir="ltr">Vertical Scaling</span>|افزایش مقیاس عمودی|
+|<span dir="ltr">Shared-Memory</span>|حافظهٔ مشترک|
+|<span dir="ltr">Shared-Disk</span>|دیسک مشترک|
+|<span dir="ltr">Shared-Nothing</span>|بدون اشتراک|
+|<span dir="ltr">Horizontal Scaling</span>|افزایش مقیاس افقی|
+|<span dir="ltr">Autoscaling</span>|تنظیم خودکار منابع متناسب با تقاضا|
+
+## نگهداشت و تغییر سیستم
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Maintainability</span>|نگهداشت‌پذیری|
+|<span dir="ltr">Operability</span>|سهولت بهره‌برداری|
+|<span dir="ltr">Simplicity</span>|سادگی|
+|<span dir="ltr">Evolvability</span>|تکامل‌پذیری|
+|<span dir="ltr">Abstraction</span>|انتزاع|
+|<span dir="ltr">Agile</span>|چابک|
+|<span dir="ltr">Refactoring</span>|بازآرایی کد|
 
 > مثال مترجم   •   تفاوت تقسیم داده و تکثیر آن
 
@@ -42,6 +106,6 @@
 
 ---
 
-[بخش قبل](02/07.md) · [فهرست کتاب](README.md)
+[بخش قبل](02/references.md) · [فهرست کتاب](README.md)
 
 </div>
