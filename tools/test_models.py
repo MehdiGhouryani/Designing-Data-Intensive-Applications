@@ -321,3 +321,34 @@ new_value, changed = compare_and_set(3, 3, 4)
 assert changed and new_value == 4
 same_value, changed = compare_and_set(3, 2, 4)
 assert not changed and same_value == 3
+
+
+# Chapter 6: follower catch-up replays only changes after its snapshot position.
+leader_log = [("set", "a", 1), ("set", "b", 2), ("set", "c", 3)]
+follower_position = 1
+follower_state = {"a": 1}
+for operation, key, value in leader_log[follower_position:]:
+    if operation == "set":
+        follower_state[key] = value
+assert follower_state == {"a": 1, "b": 2, "c": 3}
+
+# Failover should prefer the follower with the highest replicated log position.
+replica_lsn = {"follower-A": 140, "follower-B": 155, "follower-C": 149}
+new_leader = max(replica_lsn, key=replica_lsn.get)
+assert new_leader == "follower-B"
+
+# Read-your-writes: route to a replica only if it has reached the client's write version.
+client_write_version = 12
+replica_versions = {"nearby": 10, "current": 12}
+eligible = [name for name, version in replica_versions.items() if version >= client_write_version]
+assert eligible == ["current"]
+
+# Monotonic reads: the next read must not return a version older than the last observed.
+last_seen_version = 17
+next_replica_version = 19
+assert next_replica_version >= last_seen_version
+
+# Consistent prefix reads preserve causal order.
+causal_writes = ["question", "answer"]
+observed_writes = list(causal_writes)
+assert observed_writes.index("question") < observed_writes.index("answer")

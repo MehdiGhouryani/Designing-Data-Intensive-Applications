@@ -550,6 +550,31 @@
 |<span dir="ltr">Turbopuffer</span>|موتور جست‌وجوی برداری بومی ابر|
 |<span dir="ltr">Safekeepers</span>|خدمت ذخیره‌سازی گزارش پیش‌نوشت در معماری <span dir="ltr">Neon</span>|
 
+## خرابی گره‌ها و تأخیر تکثیر
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Fencing</span>|سازوکاری برای جلوگیری از ادامهٔ فعالیت رهبر قدیمی پس از واگذاری رهبری|
+|<span dir="ltr">Split Brain</span>|وضعیتی که در آن بیش از یک گره خود را رهبر می‌داند|
+|<span dir="ltr">Statement-Based Replication</span>|تکثیری که در آن دستورهای نوشتن اجراشده برای پیروها فرستاده می‌شوند|
+|<span dir="ltr">Write-Ahead Log Shipping</span>|تکثیر با ارسال گزارش پیش‌نوشت فیزیکی موتور ذخیره‌سازی|
+|<span dir="ltr">Logical Log</span>|گزارشی مستقل از قالب فیزیکی موتور ذخیره‌سازی که تغییرهای داده را توصیف می‌کند|
+|<span dir="ltr">Row-Based Replication</span>|تکثیر تغییرها در سطح سطرهای جدول|
+|<span dir="ltr">State Machine Replication</span>|تکثیر با اجرای قطعی دستورها در ترتیب یکسان روی همهٔ نسخه‌ها|
+|<span dir="ltr">Deterministic Execution</span>|اجرایی که ورودی‌های یکسان همواره خروجی یکسان تولید می‌کنند|
+|<span dir="ltr">Change Data Capture</span>|ثبت و انتشار تغییرهای پایگاه داده برای مصرف سیستم‌های بیرونی|
+|<span dir="ltr">Read-After-Write Consistency</span>|تضمین مشاهدهٔ نوشتن خود کاربر در خواندن بعدی|
+|<span dir="ltr">Read-Your-Writes Consistency</span>|نام دیگر سازگاری خواندن پس از نوشتن|
+|<span dir="ltr">Monotonic Reads</span>|تضمین اینکه خواندن‌های پیاپی کاربر در زمان به عقب برنگردند|
+|<span dir="ltr">Consistent Prefix Reads</span>|تضمین مشاهدهٔ نوشتن‌های دارای ترتیب علّی در همان ترتیب|
+|<span dir="ltr">Causal Dependency</span>|رابطه‌ای که نشان می‌دهد یک رویداد بر اساس رویداد دیگری رخ داده است|
+|<span dir="ltr">Linearizability</span>|تضمین سازگاری قوی که عملیات را گویی به ترتیب واحد و اتمی انجام شده‌اند نشان می‌دهد|
+|<span dir="ltr">ACID Transaction</span>|تراکنشی با تضمین‌های اتمی بودن، سازگاری، جداسازی و دوام|
+|<span dir="ltr">Read Scaling</span>|افزایش ظرفیت خواندن با توزیع پرس‌وجوها میان نسخه‌های تکثیرشده|
+|<span dir="ltr">Region</span>|مجموعه‌ای از یک یا چند مرکز داده در یک موقعیت جغرافیایی|
+|<span dir="ltr">Follower Failure</span>|ازکارافتادگی نسخهٔ پیرو در سیستم تکثیر|
+|<span dir="ltr">Leader Failure</span>|ازکارافتادگی گرهٔ رهبر در سیستم تکثیر|
+
 <!-- reader-nav -->
 
 ---
