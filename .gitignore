@@ -1,0 +1,8 @@
+dist/
+*.pdf
+*.docx
+__pycache__/
+.env
+fa/
+private/
+upload/
