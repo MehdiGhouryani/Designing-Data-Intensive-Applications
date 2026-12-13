@@ -598,10 +598,10 @@
 |<span dir="ltr">Local-First Software</span>|نرم‌افزار مشارکتی‌ای که داده و قابلیت کارکرد آن به سرویس آنلاین واحد وابسته نیست|
 |<span dir="ltr">Real-Time Collaboration</span>|همکاری هم‌زمان چند کاربر روی یک سند یا دادهٔ مشترک|
 |<span dir="ltr">Netcode</span>|روش‌ها و زیرساخت همگام‌سازی وضعیت در بازی‌های چندنفره|
-|<span dir="ltr">Automerge</span>|کتابخانهٔ متن‌باز همگام‌سازی داده با CRDT|
-|<span dir="ltr">Yjs</span>|چارچوب CRDT برای همکاری بلادرنگ روی داده‌های مشترک|
-|<span dir="ltr">ShareDB</span>|چارچوب همکاری بلادرنگ مبتنی بر Operational Transformation|
-|<span dir="ltr">PouchDB</span>|پایگاه دادهٔ جاوااسکریپتی با قابلیت همگام‌سازی با CouchDB|
+|<span dir="ltr">Automerge</span>|کتابخانهٔ متن‌باز همگام‌سازی داده با <span dir="ltr">CRDT</span>|
+|<span dir="ltr">Yjs</span>|چارچوب <span dir="ltr">CRDT</span> برای همکاری بلادرنگ روی داده‌های مشترک|
+|<span dir="ltr">ShareDB</span>|چارچوب همکاری بلادرنگ مبتنی بر <span dir="ltr">Operational Transformation</span>|
+|<span dir="ltr">PouchDB</span>|پایگاه دادهٔ جاوااسکریپتی با قابلیت همگام‌سازی با <span dir="ltr">CouchDB</span>|
 |<span dir="ltr">CouchDB</span>|پایگاه دادهٔ سندی با پشتیبانی از تکثیر چندرهبر|
 |<span dir="ltr">Google Firestore</span>|پایگاه دادهٔ سندی ابری با همگام‌سازی کلاینت|
 |<span dir="ltr">Realm</span>|پایگاه دادهٔ محلی با قابلیت همگام‌سازی|
@@ -620,18 +620,18 @@
 |<span dir="ltr">Concurrent Write</span>|نوشتنی که بدون آگاهی از نوشتن هم‌زمان دیگر انجام می‌شود|
 |<span dir="ltr">Conflict Avoidance</span>|طراحی سیستم برای جلوگیری از ایجاد نوشتن‌های متعارض|
 |<span dir="ltr">Last-Write-Wins</span>|سیاست حل تعارض که مقدار دارای بزرگ‌ترین برچسب زمانی را نگه می‌دارد|
-|<span dir="ltr">LWW</span>|مخفف Last-Write-Wins|
+|<span dir="ltr">LWW</span>|مخفف <span dir="ltr">Last-Write-Wins</span>|
 |<span dir="ltr">Sibling</span>|یکی از چند مقدار متعارض که برای یک رکورد نگهداری می‌شوند|
 |<span dir="ltr">Manual Conflict Resolution</span>|حل تعارض با انتخاب یا ادغام مقدارهای متعارض توسط کاربر یا برنامه|
 |<span dir="ltr">Strong Eventual Consistency</span>|سازگاری نهایی همراه با تضمین همگرایی همهٔ نسخه‌ها به وضعیت یکسان|
 |<span dir="ltr">Conflict-Free Replicated Data Type</span>|نوع‌داده‌ای که عملیات آن به‌گونه‌ای طراحی شده‌اند که نسخه‌ها بتوانند بدون تعارض همگرا شوند|
-|<span dir="ltr">CRDT</span>|مخفف Conflict-Free Replicated Data Type|
+|<span dir="ltr">CRDT</span>|مخفف <span dir="ltr">Conflict-Free Replicated Data Type</span>|
 |<span dir="ltr">Operational Transformation</span>|روش تبدیل عملیات هم‌زمان برای حفظ معنای ویرایش‌ها و همگرایی نسخه‌ها|
-|<span dir="ltr">OT</span>|مخفف Operational Transformation|
+|<span dir="ltr">OT</span>|مخفف <span dir="ltr">Operational Transformation</span>|
 |<span dir="ltr">Logical Clock</span>|ساعتی مبتنی بر ترتیب منطقی رویدادها، نه زمان واقعی ساعت|
 |<span dir="ltr">Home Region</span>|منطقهٔ اصلی‌ای که درخواست‌های یک کاربر یا رکورد به آن هدایت می‌شوند|
 |<span dir="ltr">Conflict Resolution</span>|فرایند انتخاب یا ادغام نوشتن‌های ناسازگار|
-|<span dir="ltr">Riak</span>|پایگاه دادهٔ توزیع‌شده با تکثیر بدون رهبر و مدل Dynamo|
+|<span dir="ltr">Riak</span>|پایگاه دادهٔ توزیع‌شده با تکثیر بدون رهبر و مدل <span dir="ltr">Dynamo</span>|
 |<span dir="ltr">Azure Cosmos DB</span>|پایگاه دادهٔ توزیع‌شدهٔ ابری مایکروسافت|
 |<span dir="ltr">Unique ID</span>|شناسه‌ای که برای هر رکورد یا موجودیت یکتا است|
 
@@ -639,6 +639,6 @@
 
 ---
 
-[بخش قبل](06/03.md) · [فهرست کتاب](README.md)
+[بخش قبل](06/11.md) · [فهرست کتاب](README.md)
 
 </div>
