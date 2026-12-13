@@ -112,6 +112,7 @@ for line in manuscript():
  if a in '#+!@':p.paragraph_format.keep_with_next=True
  if (a=='@' and (not mobile or t.startswith(('فصل ۲    /    صفحه‌های ۳۳','فصل ۱    /    صفحه‌های ۱ و ۲','پیوست','فصل ۱    /    صفحه‌های ۲۶')))):p.paragraph_format.page_break_before=True
  if a=='+' and not t.startswith(('توماس','مارتین')):p.style='Heading 2';p.paragraph_format.space_before=Pt(4)
+ if t=='محاسبهٔ صدک‌ها' and mobile:p.paragraph_format.page_break_before=True
  if a=='#':p.style='Heading 1';p.paragraph_format.space_before=Pt(5)
  if a=='!':tag(p._p.get_or_add_pPr(),'shd',fill='E5F3F2' if 'مترجم' in t else 'FCF1D8')
  if a=='>':put(p,t,9,'085E73',False,True);continue
