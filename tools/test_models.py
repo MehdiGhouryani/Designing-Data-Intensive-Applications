@@ -110,3 +110,29 @@ assert [a | b for a,b in zip(bitmap_30,bitmap_31)] == [1,1,1,0,1,1,0,1]
 
 store_matches = [0,1,1,0,0,1,0,1]
 assert [a & b for a,b in zip(bitmap_30,store_matches)] == [0,0,1,0,0,1,0,0]
+
+
+# Check a materialized aggregate and summaries along each cube dimension.
+warehouse = sqlite3.connect(':memory:')
+warehouse.executescript("""
+CREATE TABLE fact_sales(date_key INTEGER, product_sk INTEGER, store_sk INTEGER, net_price REAL);
+INSERT INTO fact_sales VALUES
+ (1,30,7,120),(1,31,7,80),(2,30,8,100),(2,31,7,90),(2,32,8,60);
+CREATE TABLE daily_product_cube AS
+ SELECT date_key, product_sk, SUM(net_price) AS sales
+ FROM fact_sales GROUP BY date_key, product_sk;
+""")
+cube_cells = {(date_key, product_sk): sales for date_key, product_sk, sales in
+              warehouse.execute('SELECT date_key, product_sk, sales FROM daily_product_cube')}
+assert cube_cells == {(1,30):120,(1,31):80,(2,30):100,(2,31):90,(2,32):60}
+by_date = dict(warehouse.execute('SELECT date_key, SUM(sales) FROM daily_product_cube GROUP BY date_key'))
+by_product = dict(warehouse.execute('SELECT product_sk, SUM(sales) FROM daily_product_cube GROUP BY product_sk'))
+assert by_date == {1:200,2:250}
+assert by_product == {30:220,31:170,32:60}
+# A stored aggregate is stale until it is refreshed after new source data arrives.
+warehouse.execute('INSERT INTO fact_sales VALUES (1,30,7,50)')
+assert warehouse.execute('SELECT sales FROM daily_product_cube WHERE date_key=1 AND product_sk=30').fetchone() == (120.0,)
+warehouse.execute('DELETE FROM daily_product_cube')
+warehouse.execute('INSERT INTO daily_product_cube SELECT date_key, product_sk, SUM(net_price) FROM fact_sales GROUP BY date_key, product_sk')
+assert warehouse.execute('SELECT sales FROM daily_product_cube WHERE date_key=1 AND product_sk=30').fetchone() == (170.0,)
+warehouse.close()

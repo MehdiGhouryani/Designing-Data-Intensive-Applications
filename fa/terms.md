@@ -285,6 +285,19 @@
 |<span dir="ltr">Tight Inner Loop</span>|حلقهٔ داخلی کوتاه با دستورهای کم و سربار اندک|
 |<span dir="ltr">Bitwise AND</span>|عملگر و بیتی برای ترکیب بیت‌های متناظر|
 
+## نماهای مادی‌شده و مکعب‌های داده
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Materialized View</span>|نمایی که نتیجهٔ پرس‌وجو را به‌صورت دادهٔ واقعی ذخیره می‌کند|
+|<span dir="ltr">Virtual View</span>|نمایی که تعریف پرس‌وجو را نگه می‌دارد و هنگام خواندن اجرا می‌شود|
+|<span dir="ltr">Materialized Aggregate</span>|نتیجهٔ ذخیره‌شدهٔ یک تابع تجمیعی روی داده‌ها|
+|<span dir="ltr">Data Cube</span>|شبکه‌ای از مقدارهای تجمیع‌شده بر اساس چند بُعد|
+|<span dir="ltr">OLAP Cube</span>|مکعب داده برای تحلیل و تجمیع چندبُعدی|
+|<span dir="ltr">Materialized View Maintenance</span>|فرایند به‌روز نگه داشتن نمای مادی‌شده پس از تغییر دادهٔ اصلی|
+|<span dir="ltr">Aggregate Function</span>|تابعی مانند SUM یا COUNT که چند مقدار را به یک نتیجه تبدیل می‌کند|
+|<span dir="ltr">Precomputation</span>|محاسبهٔ نتیجه پیش از زمان درخواست برای استفادهٔ دوباره|
+
 <!-- reader-nav -->
 
 ---

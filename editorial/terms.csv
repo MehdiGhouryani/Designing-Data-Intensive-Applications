@@ -37,7 +37,7 @@ NLP,پردازش زبان طبیعی,01-03,draft
 Reverse ETL,انتقال معکوس از بخش تحلیلی به بخش عملیاتی,01-03,draft
 System of Record,سیستم مرجع,01-04,draft
 Source of Truth,منبع حقیقت,01-04,draft
-Materialized View,نمای ذخیره‌شده,01-04,draft
+Materialized View,نمایی که نتیجهٔ پرس‌وجو را به‌صورت دادهٔ واقعی ذخیره می‌کند,01-04,draft
 Self-Hosting,میزبانی شخصی,01-05,draft
 On-Premises,استقرار در محل,01-05,draft
 VM,ماشین مجازی,01-05,draft
@@ -266,3 +266,10 @@ Cache Miss,نیافتن دادهٔ موردنیاز در حافظهٔ کش,04-11
 Branch Misprediction,پیش‌بینی نادرست مسیر انشعاب در پردازنده,04-11,draft
 Tight Inner Loop,حلقهٔ داخلی کوتاه با دستورهای کم و سربار اندک,04-11,draft
 Bitwise AND,عملگر و بیتی برای ترکیب بیت‌های متناظر,04-11,draft
+Virtual View,نمایی که تعریف پرس‌وجو را نگه می‌دارد و هنگام خواندن اجرا می‌شود,04-12,draft
+Materialized Aggregate,نتیجهٔ ذخیره‌شدهٔ یک تابع تجمیعی روی داده‌ها,04-12,draft
+Data Cube,شبکه‌ای از مقدارهای تجمیع‌شده بر اساس چند بُعد,04-12,draft
+OLAP Cube,مکعب داده برای تحلیل و تجمیع چندبُعدی,04-12,draft
+Materialized View Maintenance,فرایند به‌روز نگه داشتن نمای مادی‌شده پس از تغییر دادهٔ اصلی,04-12,draft
+Aggregate Function,تابعی مانند SUM یا COUNT که چند مقدار را به یک نتیجه تبدیل می‌کند,04-12,draft
+Precomputation,محاسبهٔ نتیجه پیش از زمان درخواست برای استفادهٔ دوباره,04-12,draft
