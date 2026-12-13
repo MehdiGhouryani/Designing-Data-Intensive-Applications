@@ -317,3 +317,66 @@ t(1200,525,'یک حرف اختلاف',25,sea)
 t(1120,565,'helo',25,ink); t(1300,565,'hello',25,ink)
 t(1200,615,'فاصلهٔ ویرایشی برابر ۱ است',25,ink)
 save('04-14')
+
+
+# Semantic embedding space: meaning can be close even when words differ.
+start(680)
+card(16,15,1568,650,'نزدیکی معنایی در فضای برداری')
+t(800,145,'هر نقطه یک سند یا پرس‌وجو را نشان می‌دهد',28,sea)
+x1,y1,x2,y2=220,220,1380,545
+for i in range(7):
+    x=x1+i*193
+    c.D.line((x,y1,x,y2),fill='#D5E1E8',width=2)
+for i in range(5):
+    y=y1+i*80
+    c.D.line((x1,y,x2,y),fill='#D5E1E8',width=2)
+# Similar documents cluster near the query; labels are kept outside the cluster.
+points=[(650,370,orange),(735,340,sea),(770,420,sea),(1190,470,ink)]
+for x,y,color in points:
+    c.D.ellipse((x-14,y-14,x+14,y+14),fill=color)
+box(390,260,220,52,white,10); t(500,286,'پرس‌وجو: بستن حساب',22,orange)
+box(740,250,170,52,white,10); t(825,276,'لغو اشتراک',22,sea)
+box(760,455,190,52,white,10); t(855,481,'خاتمهٔ قرارداد',22,sea)
+box(1080,520,240,52,white,10); t(1200,546,'طرح‌وارهٔ ستاره‌ای',22,ink)
+c.D.line((610,286,638,355),fill=orange,width=3)
+c.D.line((825,302,741,326),fill=sea,width=3)
+c.D.line((855,455,779,433),fill=sea,width=3)
+c.D.line((1200,520,1190,486),fill=ink,width=3)
+t(800,605,'سندهای نزدیک از نظر معنا ممکن است واژه‌های متفاوتی داشته باشند',25,sea)
+save('04-15')
+
+# Comparison of flat, IVF, and HNSW vector indexes.
+start(760)
+t(800,58,'سه ساختار رایج برای نمایه‌سازی بردارها',42)
+card(16,125,500,575,'نمایهٔ تخت',sea)
+card(550,125,500,575,'نمایهٔ IVF',ink)
+card(1084,125,500,575,'نمایهٔ HNSW',orange)
+# Flat: every point is scanned.
+for i in range(4):
+    for j in range(4):
+        x=105+j*92; y=260+i*70
+        c.D.ellipse((x-10,y-10,x+10,y+10),fill=orange)
+t(266,570,'بررسی همهٔ بردارها',27,sea)
+t(266,620,'دقیق، اما کندتر',25,ink)
+# IVF: clusters and centroids.
+for cx,cy in [(680,300),(890,300),(780,470)]:
+    for dx,dy in [(-45,-25),(-15,30),(25,-30),(48,24),(-50,35)]:
+        c.D.ellipse((cx+dx-8,cy+dy-8,cx+dx+8,cy+dy+8),fill=mint)
+    c.D.ellipse((cx-14,cy-14,cx+14,cy+14),fill=orange)
+c.D.ellipse((900,250,930,280),outline=sea,width=5)
+t(800,570,'انتخاب چند خوشه برای کاوش',25,ink)
+t(800,620,'سریع‌تر؛ نتیجهٔ تقریبی',25,sea)
+# HNSW: sparse top graph, denser lower graph.
+for layer,(y,coords) in enumerate([
+    (260,[(1190,260),(1370,260),(1530,260)]),
+    (390,[(1160,390),(1250,390),(1350,390),(1450,390),(1540,390)]),
+    (535,[(1140,535),(1200,535),(1260,535),(1320,535),(1380,535),(1440,535),(1500,535),(1560,535)])
+]):
+    for a,b in zip(coords,coords[1:]):
+        c.D.line((a[0],a[1],b[0],b[1]),fill=sea,width=3)
+    for x,y0 in coords:
+        c.D.ellipse((x-9,y0-9,x+9,y0+9),fill=orange if x==coords[0][0] else mint)
+c.D.line((1190,269,1160,381),fill=orange,width=4)
+c.D.line((1160,399,1140,526),fill=orange,width=4)
+t(1335,620,'حرکت از لایهٔ خلوت به متراکم',23,ink)
+save('04-15-indexes')

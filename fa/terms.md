@@ -327,6 +327,28 @@
 |<span dir="ltr">GIN Index</span>|نوعی نمایهٔ معکوس در PostgreSQL برای فهرست‌های شناسه و داده‌های چندمقداری|
 |<span dir="ltr">Tokenization</span>|تقسیم متن به واژه‌ها یا واحدهای قابل جست‌وجو|
 
+## جست‌وجوی معنایی و نمایه‌های برداری
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Vector Embedding</span>|برداری از مقدارهای اعشاری که جایگاه معنایی یک سند را در فضای چندبُعدی نشان می‌دهد|
+|<span dir="ltr">Semantic Search</span>|جست‌وجوی سندها بر اساس نزدیکی معنایی به پرس‌وجو|
+|<span dir="ltr">Embedding Model</span>|مدلی که متن یا دادهٔ دیگر را به بردار تعبیه‌شده تبدیل می‌کند|
+|<span dir="ltr">Vector Index</span>|نمایه‌ای برای یافتن بردارهای نزدیک به بردار پرس‌وجو|
+|<span dir="ltr">Cosine Similarity</span>|معیار شباهت دو بردار بر اساس زاویهٔ میان آن‌ها|
+|<span dir="ltr">Euclidean Distance</span>|فاصلهٔ مستقیم میان دو بردار در فضای چندبُعدی|
+|<span dir="ltr">Flat Index</span>|نمایه‌ای که برای جست‌وجو همهٔ بردارها را بررسی می‌کند|
+|<span dir="ltr">Inverted File Index</span>|نمایه‌ای که فضای برداری را به بخش‌هایی با مرکز خوشه تقسیم می‌کند|
+|<span dir="ltr">Centroid</span>|مرکز یک خوشه از بردارها در فضای برداری|
+|<span dir="ltr">Probe</span>|تعداد بخش‌هایی از نمایهٔ IVF که هنگام جست‌وجو بررسی می‌شوند|
+|<span dir="ltr">HNSW</span>|نمایهٔ گرافی چندلایه برای جست‌وجوی تقریبی نزدیک‌ترین بردارها|
+|<span dir="ltr">Multimodal Model</span>|مدلی که می‌تواند بیش از یک نوع داده مانند متن و تصویر را پردازش کند|
+|<span dir="ltr">Retrieval-Augmented Generation</span>|ترکیب بازیابی اطلاعات با تولید متن توسط مدل زبانی|
+|<span dir="ltr">Faiss</span>|کتابخانه‌ای برای جست‌وجو و نمایه‌سازی بردارها|
+|<span dir="ltr">pgvector</span>|افزونهٔ PostgreSQL برای ذخیره و جست‌وجوی بردارها|
+|<span dir="ltr">Word2Vec</span>|مدلی برای تولید نمایش برداری واژه‌ها|
+|<span dir="ltr">BERT</span>|مدل زبانی مبتنی بر شبکهٔ عصبی برای درک متن|
+
 <!-- reader-nav -->
 
 ---

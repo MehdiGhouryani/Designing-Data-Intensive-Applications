@@ -159,3 +159,16 @@ assert postings['سیب'] & postings['قرمز'] == {1}
 def trigrams(value):
     return [value[i:i+3] for i in range(len(value)-2)]
 assert trigrams('hello') == ['hel','ell','llo']
+
+
+# Check that semantically related example embeddings are closer than an unrelated one.
+from math import sqrt
+agriculture = [0.38,0.83,0.41]
+vegetables = [0.36,0.64,0.67]
+star_schemas = [0.85,0.10,-0.52]
+def euclidean(a,b):
+    return sqrt(sum((x-y)**2 for x,y in zip(a,b)))
+def cosine(a,b):
+    return sum(x*y for x,y in zip(a,b))/(sqrt(sum(x*x for x in a))*sqrt(sum(y*y for y in b)))
+assert euclidean(agriculture,vegetables) < euclidean(agriculture,star_schemas)
+assert cosine(agriculture,vegetables) > cosine(agriculture,star_schemas)
