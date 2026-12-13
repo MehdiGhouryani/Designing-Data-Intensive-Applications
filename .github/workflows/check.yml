@@ -40,9 +40,14 @@ jobs:
           python tools/rtl.py --check
           python tools/navigation.py --check
           python tools/progress.py --check
+      - name: Copy generated editions into the download folder
+        run: |
+          cp dist/DDIA-fa.pdf editions/DDIA-fa.pdf
+          cp dist/DDIA-fa.docx editions/DDIA-fa.docx
+          cp dist/DDIA-fa-mobile.pdf editions/DDIA-fa-mobile.pdf
       - name: Publish generated editions and figures
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Build updated Persian reading editions"
-          file_pattern: "editions/* figures/04-05.png figures/04-06.png figures/04-07.png editorial/PROGRESS.md fa/README.md fa/04/*.md"
+          file_pattern: "editions/* figures/04-*.png editorial/PROGRESS.md fa/README.md fa/04/*.md README.md"
