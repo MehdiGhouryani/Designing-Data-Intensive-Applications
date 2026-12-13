@@ -13,7 +13,7 @@ Stream Processing,پردازش جریان داده,01-00,draft
 Stateless,بدون نگهداری وضعیت بین درخواست‌ها,01-00,draft
 Replication,تکثیر داده میان گره‌ها,,proposed
 Sharding,تقسیم داده میان گره‌ها,,proposed
-Throughput,حجم کار انجام‌شده در واحد زمان,,proposed
+Throughput,حجم کار انجام‌شده در واحد زمان,01-02,draft
 Eventual Consistency,سازگاری نهایی,,proposed
 Write-Ahead Log,ثبت تغییر پیش از اعمال در فایل اصلی داده,,proposed
 BI,هوش تجاری,01-01,draft
@@ -21,3 +21,20 @@ ML,یادگیری ماشین,01-01,draft
 AI,هوش مصنوعی,01-01,draft
 Operational Systems,سیستم‌های عملیاتی,01-01,draft
 Analytical Systems,سیستم‌های تحلیلی,01-01,draft
+Transaction,تراکنش,01-02,draft
+Point Query,پرس‌وجوی نقطه‌ای,01-02,draft
+OLTP,پردازش برخط تراکنش‌ها,01-02,draft
+OLAP,پردازش تحلیلی برخط,01-02,draft
+ETL,استخراج و تبدیل و بارگذاری,01-02,draft
+ELT,استخراج و بارگذاری و تبدیل,01-03,draft
+Data Warehouse,انبار داده,01-03,draft
+Data Lake,دریاچهٔ داده,01-03,draft
+Data Pipeline,خط لولهٔ داده,01-03,draft
+Schema,طرح‌واره,01-03,draft
+HTAP,پردازش ترکیبی تراکنشی و تحلیلی,01-03,draft
+Feature Engineering,مهندسی ویژگی,01-03,draft
+NLP,پردازش زبان طبیعی,01-03,draft
+Reverse ETL,انتقال معکوس از بخش تحلیلی به بخش عملیاتی,01-03,draft
+System of Record,سیستم مرجع,01-04,draft
+Source of Truth,منبع حقیقت,01-04,draft
+Materialized View,نمای ذخیره‌شده,01-04,draft

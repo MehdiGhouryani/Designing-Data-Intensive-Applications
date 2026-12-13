@@ -62,7 +62,7 @@ for line in manuscript():
  table=None;p=d.add_paragraph()
  if a=='~':
   file, alt=t.split('|')
-  shape=p.add_run().add_picture(file,width=Cm(15.7))
+  shape=p.add_run().add_picture(file,width=Cm(12 if file.endswith('01-03.png') else 15.7))
   shape._inline.docPr.set('descr',alt)
   p.paragraph_format.keep_with_next=True
   continue
