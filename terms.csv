@@ -38,3 +38,16 @@ Reverse ETL,انتقال معکوس از بخش تحلیلی به بخش عمل�
 System of Record,سیستم مرجع,01-04,draft
 Source of Truth,منبع حقیقت,01-04,draft
 Materialized View,نمای ذخیره‌شده,01-04,draft
+Self-Hosting,میزبانی شخصی,01-05,draft
+On-Premises,استقرار در محل,01-05,draft
+VM,ماشین مجازی,01-05,draft
+IaaS,زیرساخت به‌عنوان خدمت,01-05,draft
+Vendor Lock-in,وابستگی به عرضه‌کننده و دشواری تغییر آن,01-06,draft
+RDMA,دسترسی مستقیم به حافظه از راه دور,01-07,draft
+Instance,نمونهٔ پردازشی,01-07,draft
+RAID,آرایهٔ افزونه‌ای از دیسک‌های مستقل,01-07,draft
+Multitenant,چندمستأجری,01-07,draft
+DBA,مدیر پایگاه داده,01-08,draft
+Sysadmin,مدیر سیستم,01-08,draft
+DevOps,رویکرد مسئولیت مشترک توسعه و عملیات,01-08,draft
+SRE,مهندس قابلیت اطمینان سایت,01-08,draft
