@@ -6,7 +6,7 @@ from itertools import groupby
 
 with open("editorial/units.csv", encoding="utf8") as stream:
     units = list(csv.DictReader(stream))
-assert len(units) == len({u["id"] for u in units}) == 245
+assert len(units) == len({u["id"] for u in units}) == 248
 pages = [int(u["pdf_start"]) for u in units]
 assert pages == sorted(pages) and 1 <= min(pages) <= max(pages) <= 673
 for u in units:

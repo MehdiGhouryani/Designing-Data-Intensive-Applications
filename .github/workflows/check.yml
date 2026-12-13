@@ -1,12 +1,48 @@
-name: Check translation tracker
-on: [push, pull_request]
+name: Build and check Persian editions
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 permissions:
-  contents: read
+  contents: write
 jobs:
-  progress:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/progress.py --check
-      - run: python3 tools/test_rtl.py
-      - run: python3 tools/navigation.py --check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install document and font dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fontconfig fonts-noto-core fonts-dejavu-core libreoffice poppler-utils
+          python -m pip install -r tools/requirements.txt
+      - name: Generate chapter four illustrations
+        run: |
+          python tools/ch4.py
+          python tools/ch4_extra.py
+      - name: Normalize reading direction and navigation
+        run: |
+          python tools/rtl.py
+          python tools/navigation.py
+          python tools/progress.py
+      - name: Build standard and mobile editions
+        run: |
+          python tools/build.py
+          python tools/build.py --mobile
+      - name: Run editorial and document checks
+        run: |
+          python tools/test_rtl.py
+          python tools/test_models.py
+          python tools/test_editions.py
+          python tools/rtl.py --check
+          python tools/navigation.py --check
+          python tools/progress.py --check
+      - name: Publish generated editions and figures
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Build updated Persian reading editions"
+          file_pattern: "editions/* figures/04-05.png figures/04-06.png figures/04-07.png editorial/PROGRESS.md fa/README.md fa/04/*.md"

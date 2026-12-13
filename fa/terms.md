@@ -209,6 +209,32 @@
 |<span dir="ltr">Replication</span>|سفارش‌های ۱ تا ۱۰۰|سفارش‌های ۱ تا ۱۰۰|
 |<span dir="ltr">Sharding</span>|سفارش‌های ۱ تا ۵۰|سفارش‌های ۵۱ تا ۱۰۰|
 
+## نمایه‌ها و ذخیرهٔ رکوردها
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Primary Key</span>|کلید اصلی که هر ردیف را به‌طور یکتا مشخص می‌کند|
+|<span dir="ltr">Row Identifier</span>|شناسهٔ یک ردیف در جدول یا سند|
+|<span dir="ltr">Postings List</span>|فهرست شناسه‌های ردیف‌هایی که با یک مدخل نمایه منطبق‌اند|
+|<span dir="ltr">Clustered Index</span>|نمایه‌ای که دادهٔ اصلی را در ساختار خود نگه می‌دارد|
+|<span dir="ltr">Heap File</span>|فایل ردیف‌ها که بر اساس کلید خاصی مرتب نشده است|
+|<span dir="ltr">Covering Index</span>|نمایه‌ای که همهٔ ستون‌های لازم برای پاسخ به یک پرس‌وجو را دارد|
+|<span dir="ltr">Included Columns</span>|ستون‌هایی که برای پوشش دادن پرس‌وجو به نمایه افزوده می‌شوند|
+|<span dir="ltr">Forwarding Pointer</span>|ارجاعی به محل تازهٔ رکوردی که جابه‌جا شده است|
+
+## پایگاه‌های دادهٔ درون‌حافظه‌ای
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">In-memory Database</span>|پایگاه داده‌ای که داده‌های فعال و مسیر اصلی خواندن آن در حافظهٔ اصلی است|
+|<span dir="ltr">Battery-backed RAM</span>|حافظهٔ رم با پشتیبانی باتری برای حفظ داده هنگام قطع برق|
+|<span dir="ltr">Append-only Log</span>|دفتر ثبت تغییرات که فقط به انتهای آن داده افزوده می‌شود|
+|<span dir="ltr">Replica</span>|نسخهٔ تکثیرشده از وضعیت داده در گره‌ای دیگر|
+|<span dir="ltr">Priority Queue</span>|ساختاری که عناصر را بر اساس اولویت بیرون می‌دهد|
+|<span dir="ltr">Operating System Cache</span>|حافظهٔ موقت سیستم‌عامل برای بلوک‌های خوانده‌شده از دیسک|
+|<span dir="ltr">Durability</span>|قابلیت حفظ داده پس از خرابی یا قطع برق|
+|<span dir="ltr">Weak Durability</span>|تضمین دوام محدود که ممکن است آخرین تغییرها را از دست بدهد|
+
 <!-- reader-nav -->
 
 ---
