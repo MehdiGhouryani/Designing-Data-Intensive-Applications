@@ -312,6 +312,21 @@
 |<span dir="ltr">Longitude</span>|طول جغرافیایی|
 |<span dir="ltr">Geospatial Data</span>|داده‌ای که موقعیت یا شکل جغرافیایی را توصیف می‌کند|
 
+## جست‌وجوی متن کامل
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Full-Text Search</span>|جست‌وجوی سندها بر اساس واژه‌هایی که در متن آن‌ها ظاهر شده‌اند|
+|<span dir="ltr">Information Retrieval</span>|بازیابی سندها و اطلاعات مرتبط با یک پرس‌وجو|
+|<span dir="ltr">Inverted Index</span>|نگاشت هر واژه به فهرست شناسهٔ سندهایی که آن واژه را دارند|
+|<span dir="ltr">N-gram</span>|زیررشته‌ای با طول ثابت از یک متن|
+|<span dir="ltr">Trigram</span>|زیررشته‌ای سه‌نویسه‌ای از متن|
+|<span dir="ltr">Edit Distance</span>|کمترین تعداد درج و حذف و جایگزینی برای تبدیل یک رشته به رشتهٔ دیگر|
+|<span dir="ltr">Finite State Automaton</span>|مدل محاسباتی متناهی برای تشخیص دنباله‌های نویسه‌ای|
+|<span dir="ltr">Levenshtein Automaton</span>|خودکاری برای جست‌وجوی واژه‌ها در فاصلهٔ ویرایشی مشخص|
+|<span dir="ltr">GIN Index</span>|نوعی نمایهٔ معکوس در PostgreSQL برای فهرست‌های شناسه و داده‌های چندمقداری|
+|<span dir="ltr">Tokenization</span>|تقسیم متن به واژه‌ها یا واحدهای قابل جست‌وجو|
+
 <!-- reader-nav -->
 
 ---

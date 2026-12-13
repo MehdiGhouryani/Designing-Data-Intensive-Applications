@@ -151,3 +151,11 @@ INSERT INTO restaurants VALUES
 """)
 assert {row[0] for row in geo.execute(geo_query)} == {'A','D'}
 geo.close()
+
+
+# Verify inverted-index intersection and trigram generation.
+postings = {'سیب': {1,2}, 'قرمز': {1,3}, 'گلابی': {3}}
+assert postings['سیب'] & postings['قرمز'] == {1}
+def trigrams(value):
+    return [value[i:i+3] for i in range(len(value)-2)]
+assert trigrams('hello') == ['hel','ell','llo']
