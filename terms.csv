@@ -1,0 +1,18 @@
+term,fa_hint,first_unit,status
+Backend,بخش سمت سرور,preface-01,draft
+SQL,زبان پرس‌وجوی ساخت‌یافته,preface-01,draft
+TCP,پروتکل انتقال مطمئن جریان بایت‌ها,preface-01,draft
+HTTP,پروتکل تبادل درخواست و پاسخ,preface-01,draft
+Cloud Native,طراحی متناسب با امکانات محیط ابری,preface-02,draft
+DataFrame,ساختار جدولی داده,preface-02,draft
+Batch Processing,پردازش دسته‌ای,preface-02,draft
+Object Storage,ذخیره‌سازی اشیا,preface-02,draft
+Frontend,بخش سمت کاربر,01-00,draft
+Cache,ذخیرهٔ موقت برای استفادهٔ دوباره,01-00,draft
+Stream Processing,پردازش جریان داده,01-00,draft
+Stateless,بدون نگهداری وضعیت بین درخواست‌ها,01-00,draft
+Replication,تکثیر داده میان گره‌ها,,proposed
+Sharding,تقسیم داده میان گره‌ها,,proposed
+Throughput,حجم کار انجام‌شده در واحد زمان,,proposed
+Eventual Consistency,سازگاری نهایی,,proposed
+Write-Ahead Log,ثبت تغییر پیش از اعمال در فایل اصلی داده,,proposed
