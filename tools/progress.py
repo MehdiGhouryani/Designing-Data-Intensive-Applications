@@ -15,6 +15,15 @@ for u in units:
     assert u["visual"] in ("todo", "draft", "verified"), key
     if state != "todo":
         assert u["draft_id"].strip(), key
+        assert u["visual"] != "todo", key
+        group, number = key.rsplit("-", 1)
+        page = Path("fa", group, number+".md") if group.isdigit() else Path("fa", group+".md")
+        figure = Path("figures", key+".png")
+        import os
+        link = Path(os.path.relpath(figure, page.parent)).as_posix()
+        assert figure.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), key
+        assert any(line.startswith("![") and line.index("]") > 2 and line.endswith(f"]({link})")
+                   for line in page.read_text().splitlines() if "](" in line), key
     if state in ("technical", "edited", "ready"):
         assert u["review"].strip(), key
     if state == "ready":
@@ -22,11 +31,12 @@ for u in units:
 
 rows = ["# پیشرفت بر اساس فهرست ویرایش دوم", "",
         "هر مدخل از تیتر تا تیتر بعدی را در بر می‌گیرد. مدخل‌ها طول یکسان ندارند. شمارش آن‌ها درصد صفحات ترجمه‌شده نیست.",
-        "", "|بخش|آغاز در PDF|مدخل‌ها|دارای ترجمه|آمادهٔ انتشار|", "|---|---:|---:|---:|---:|"]
+        "", "|بخش|آغاز در PDF|مدخل‌ها|دارای ترجمه|دارای نمودار|تأیید نهایی|", "|---|---:|---:|---:|---:|---:|"]
 def report(group, name):
     translated = sum(u["status"] != "todo" for u in group)
+    illustrated = sum(u["visual"] != "todo" for u in group)
     ready = sum(u["status"] == "ready" for u in group)
-    rows.append(f'|{name}|{group[0]["pdf_start"]}|{len(group)}|{translated}|{ready}|')
+    rows.append(f'|{name}|{group[0]["pdf_start"]}|{len(group)}|{translated}|{illustrated}|{ready}|')
 
 for _, items in groupby(units, lambda u: u["id"].rsplit("-", 1)[0]):
     group = list(items)

@@ -16,3 +16,8 @@ Sharding,تقسیم داده میان گره‌ها,,proposed
 Throughput,حجم کار انجام‌شده در واحد زمان,,proposed
 Eventual Consistency,سازگاری نهایی,,proposed
 Write-Ahead Log,ثبت تغییر پیش از اعمال در فایل اصلی داده,,proposed
+BI,هوش تجاری,01-01,draft
+ML,یادگیری ماشین,01-01,draft
+AI,هوش مصنوعی,01-01,draft
+Operational Systems,سیستم‌های عملیاتی,01-01,draft
+Analytical Systems,سیستم‌های تحلیلی,01-01,draft

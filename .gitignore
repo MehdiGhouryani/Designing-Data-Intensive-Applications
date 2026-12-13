@@ -3,6 +3,7 @@ dist/
 *.docx
 __pycache__/
 .env
-fa/
 private/
 upload/
+!editions/DDIA-fa.pdf
+!editions/DDIA-fa.docx
