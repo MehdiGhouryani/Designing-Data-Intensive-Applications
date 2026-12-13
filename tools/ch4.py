@@ -380,3 +380,21 @@ c.D.line((1190,269,1160,381),fill=orange,width=4)
 c.D.line((1160,399,1140,526),fill=orange,width=4)
 t(1335,620,'حرکت از لایهٔ خلوت به متراکم',23,ink)
 save('04-15-indexes')
+
+
+# Chapter four overview: OLTP, OLAP, and index families.
+start(700)
+card(16,15,1568,670,'نقشهٔ مفهومی فصل چهارم')
+card(40,135,740,340,'سیستم‌های OLTP',sea)
+card(820,135,740,340,'سیستم‌های OLAP',ink)
+for x,label,color in [(85,'درخواست‌های کوچک',sand),(315,'نمایهٔ کلید',mint),(545,'B-Tree و LSM',sand)]:
+    box(x,270,190,86,color,14); t(x+95,313,label,26,ink)
+arrow(277,315,313,sea); arrow(507,545,313,sea)
+for x,label,color in [(865,'پرس‌وجوهای حجیم',sand),(1095,'ذخیره‌سازی ستونی',mint),(1325,'JIT و پردازش برداری',sand)]:
+    box(x,270,190,86,color,14); t(x+95,313,label,25,ink)
+arrow(1057,1095,313,sea); arrow(1287,1325,313,sea)
+t(800,530,'نمایه‌های جست‌وجوی پیشرفته',30,sea)
+for x,label in [(180,'مکانی و چندبُعدی'),(620,'متن کامل'),(1060,'برداری و معنایی')]:
+    box(x,575,360,78,mint,14); t(x+180,614,label,27,ink)
+t(800,675,'ساختار مناسب به بار کاری و الگوی پرس‌وجو بستگی دارد',24,ink)
+save('04-16')
