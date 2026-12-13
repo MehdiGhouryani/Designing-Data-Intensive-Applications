@@ -457,3 +457,25 @@ siblings = {"milk", "eggs"}
 unversioned_write = "flour"
 siblings.add(unversioned_write)
 assert siblings == {"milk", "eggs", "flour"}
+
+
+# Chapter 7: deterministic partition assignment, tenant isolation, and hot-key spreading.
+def shard_for(partition_key, shard_count):
+    return hash(partition_key) % shard_count
+
+assert shard_for("tenant-42", 16) == shard_for("tenant-42", 16)
+assert 0 <= shard_for("tenant-42", 16) < 16
+
+# Tenant datasets remain isolated when assigned to separate logical shards.
+tenant_shards = {
+    "tenant-A": {"users": {1, 2}, "orders": {10}},
+    "tenant-B": {"users": {3}, "orders": {20, 21}},
+}
+assert tenant_shards["tenant-A"]["users"].isdisjoint(tenant_shards["tenant-B"]["users"])
+assert tenant_shards["tenant-A"]["orders"].isdisjoint(tenant_shards["tenant-B"]["orders"])
+
+# Splitting a hot key across deterministic suffixes distributes writes,
+# while reads must gather results from every suffix.
+hot_key_write_buckets = {f"celebrity:{i:02d}" for i in range(100)}
+assert len(hot_key_write_buckets) == 100
+assert all(key.startswith("celebrity:") for key in hot_key_write_buckets)
