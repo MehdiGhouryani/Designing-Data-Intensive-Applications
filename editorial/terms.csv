@@ -196,7 +196,7 @@ Trie,درخت پیشوندی,04-02,draft
 Skip List,فهرست پرشی,04-02,draft
 Memtable,نگاشت مرتب در حافظه,04-02,draft
 Segment,قطعه,04-02,draft
-Compaction,یکپارچه‌سازی و حذف داده‌های زائد,04-02,draft
+Compaction,ادغام و بازنویسی داده‌ها و حذف نسخه‌های منسوخ در موتور ذخیره‌سازی,04-02,draft
 Tombstone,نشان حذف,04-02,draft
 LSM-Tree,درخت ادغامی مبتنی بر ساختار لاگ,04-02,draft
 Checksum,مقدار وارسی صحت داده,04-02,draft
@@ -214,7 +214,7 @@ Random Writes,نوشتن تصادفی,04-04,draft
 Sequential Writes,نوشتن ترتیبی,04-04,draft
 Garbage Collection,جمع‌آوری زباله,04-04,draft
 Write Amplification,تقویت نوشتن,04-04,draft
-Snapshot,تصویر لحظه‌ای,04-04,draft
+Snapshot,تصویر یا نسخهٔ ثابت از وضعیت داده در یک زمان مشخص,04-04,draft
 Primary Key,کلید یکتای شناسایی هر ردیف یا موجودیت,04-05,draft
 Row Identifier,شناسهٔ ردیف در جدول یا سند,04-05,draft
 Postings List,فهرست شناسه‌های ردیف‌های منطبق با یک کلید,04-05,draft
@@ -382,7 +382,5 @@ Asynchronous Message,پیامی که بدون انتظار هم‌زمان بر�
 Shared Memory,حافظه‌ای که چند فرایند به‌طور مشترک به آن دسترسی دارند,05-07,draft
 Data Outlives Code,این واقعیت که دادهٔ ذخیره‌شده ممکن است از نسخهٔ کد تولیدکننده قدیمی‌تر باشد,05-08,draft
 Schema Migration,تبدیل داده‌های ذخیره‌شده از یک طرح‌واره به طرح‌وارهٔ دیگر,05-08,draft
-Compaction,ادغام و بازنویسی داده‌ها در موتور ذخیره‌سازی,05-08,draft
 Archival Storage,نگهداری بلندمدت و تغییرناپذیر داده برای مراجعهٔ آینده,05-08,draft
-Snapshot,تصویر یا نسخه‌ای ثابت از وضعیت داده در یک زمان مشخص,05-08,draft
 Parquet,قالب ذخیره‌سازی ستونی برای داده‌های تحلیلی,05-08,draft

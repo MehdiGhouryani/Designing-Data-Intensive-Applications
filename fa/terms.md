@@ -182,7 +182,7 @@
 |<span dir="ltr">Skip List</span>|فهرست پرشی|
 |<span dir="ltr">Memtable</span>|نگاشت مرتب در حافظه|
 |<span dir="ltr">Segment</span>|قطعه|
-|<span dir="ltr">Compaction</span>|یکپارچه‌سازی و حذف داده‌های زائد|
+|<span dir="ltr">Compaction</span>|ادغام و بازنویسی داده‌ها و حذف نسخه‌های منسوخ در موتور ذخیره‌سازی|
 |<span dir="ltr">Tombstone</span>|نشان حذف|
 |<span dir="ltr">LSM-Tree</span>|درخت ادغامی مبتنی بر ساختار لاگ|
 |<span dir="ltr">Checksum</span>|مقدار وارسی صحت داده|
@@ -200,7 +200,7 @@
 |<span dir="ltr">Sequential Writes</span>|نوشتن ترتیبی|
 |<span dir="ltr">Garbage Collection</span>|جمع‌آوری زباله|
 |<span dir="ltr">Write Amplification</span>|تقویت نوشتن|
-|<span dir="ltr">Snapshot</span>|تصویر لحظه‌ای|
+|<span dir="ltr">Snapshot</span>|تصویر یا نسخهٔ ثابت از وضعیت داده در یک زمان مشخص|
 
 > مثال مترجم   •   تفاوت تقسیم داده و تکثیر آن
 
@@ -451,9 +451,7 @@
 |<span dir="ltr">Shared Memory</span>|حافظه‌ای که چند فرایند به‌طور مشترک به آن دسترسی دارند|
 |<span dir="ltr">Data Outlives Code</span>|این واقعیت که دادهٔ ذخیره‌شده ممکن است از نسخهٔ کد تولیدکننده قدیمی‌تر باشد|
 |<span dir="ltr">Schema Migration</span>|تبدیل داده‌های ذخیره‌شده از یک طرح‌واره به طرح‌وارهٔ دیگر|
-|<span dir="ltr">Compaction</span>|ادغام و بازنویسی داده‌ها در موتور ذخیره‌سازی|
 |<span dir="ltr">Archival Storage</span>|نگهداری بلندمدت و تغییرناپذیر داده برای مراجعهٔ آینده|
-|<span dir="ltr">Snapshot</span>|تصویر یا نسخه‌ای ثابت از وضعیت داده در یک زمان مشخص|
 |<span dir="ltr">Parquet</span>|قالب ذخیره‌سازی ستونی برای داده‌های تحلیلی|
 
 <!-- reader-nav -->
