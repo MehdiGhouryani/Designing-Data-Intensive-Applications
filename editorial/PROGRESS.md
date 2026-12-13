@@ -12,7 +12,7 @@
 |Preface|19|8|8|1|0|
 |Chapter 1. Trade-Offs in Data Systems Architecture|25|15|15|15|0|
 |Chapter 2. Defining Nonfunctional Requirements|57|21|21|21|0|
-|Chapter 3. Data Models and Query Languages|89|17|0|0|0|
+|Chapter 3. Data Models and Query Languages|89|17|5|5|0|
 |Chapter 4. Storage and Retrieval|139|17|0|0|0|
 |Chapter 5. Encoding and Evolution|185|13|0|0|0|
 |Chapter 6. Replication|221|18|0|0|0|
@@ -28,6 +28,6 @@
 |Index|633|1|0|0|0|
 |About the Authors|672|1|0|0|0|
 |Colophon|672|1|0|0|0|
-|مجموع|1|245|44|37|0|
+|مجموع|1|245|49|42|0|
 
 </div>

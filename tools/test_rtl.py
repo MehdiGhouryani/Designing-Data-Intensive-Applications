@@ -4,7 +4,7 @@ from rtl import render, plain, runs
 class ReadingDirection(unittest.TestCase):
     def test_punctuation(self):
         self.assertEqual(list(runs('شبکهٔ IP.')), [('شبکهٔ ',False),('IP',True),('.',False)])
-        for term in ['Cloud Native','Batch Processing','DataFrame','TCP/IP','Local-first','KùzuDB','S3']:
+        for term in ['Cloud Native','Batch Processing','DataFrame','TCP/IP','N+1 Query','$lookup','Local-first','KùzuDB','S3']:
             text=f'متن {term} (توضیح فارسی)، ادامه.'
             self.assertIn(f'<span dir="ltr">{term}</span> (توضیح فارسی)،',render(text))
             self.assertIn(text,[plain(x) for x in render(text).splitlines()])

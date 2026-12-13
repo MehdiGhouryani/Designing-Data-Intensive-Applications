@@ -1,6 +1,6 @@
 <div dir="rtl" align="right">
 
-<!-- page پیوست مترجم    /    فصل‌های اول و دوم -->
+<!-- page پیوست مترجم    /    فصل‌های اول تا سوم -->
 
 # واژه‌نامهٔ ثابت و شیوهٔ نگارش
 
@@ -95,6 +95,33 @@
 |<span dir="ltr">Agile</span>|چابک|
 |<span dir="ltr">Refactoring</span>|بازآرایی کد|
 
+## مدل‌های داده و زبان‌های پرس‌وجو
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Declarative Query Language</span>|زبان پرس‌وجوی اعلانی|
+|<span dir="ltr">Relation</span>|رابطه یا جدول در مدل رابطه‌ای|
+|<span dir="ltr">Tuple</span>|چندتایی یا ردیف در مدل رابطه‌ای|
+|<span dir="ltr">RDBMS</span>|سیستم مدیریت پایگاه دادهٔ رابطه‌ای|
+|<span dir="ltr">NoSQL</span>|خانواده‌ای از ایده‌ها برای مدل داده و مقیاس‌پذیری|
+|<span dir="ltr">NewSQL</span>|ترکیب مقیاس‌پذیری نوین با مدل و تضمین‌های رابطه‌ای|
+|<span dir="ltr">Document Model</span>|مدل سندی که معمولاً داده را به شکل <span dir="ltr">JSON</span> نمایش می‌دهد|
+|<span dir="ltr">Impedance Mismatch</span>|ناسازگاری میان مدل اشیای برنامه و مدل رابطه‌ای|
+|<span dir="ltr">ORM</span>|نگاشت شی‌گرا-رابطه‌ای|
+|<span dir="ltr">N+1 Query</span>|یک پرس‌وجوی اصلی به‌علاوهٔ یک پرس‌وجو برای هر نتیجه|
+|<span dir="ltr">Data Locality</span>|هم‌مکانی داده‌های مرتبط برای دسترسی|
+|<span dir="ltr">Normalization</span>|عادی‌سازی و نگهداری هر واقعیت در یک محل|
+|<span dir="ltr">Denormalization</span>|تکرار کنترل‌شدهٔ داده برای آسان‌تر کردن خواندن|
+|<span dir="ltr">Entity</span>|موجودیتی با هویت و ویژگی‌های مستقل|
+|<span dir="ltr">Atomic Transaction</span>|تراکنشی که همهٔ تغییراتش با هم انجام می‌شوند یا هیچ‌کدام انجام نمی‌شوند|
+|<span dir="ltr">Hydrating the IDs</span>|تبدیل شناسه‌ها به اطلاعات خوانا با جست‌وجوی داده‌های مرجع|
+|<span dir="ltr">Event Sourcing</span>|ثبت تغییرات به‌صورت دنباله‌ای از رویدادها|
+|<span dir="ltr">Join</span>|پیوند ردیف‌های مرتبط بر پایهٔ یک شرط|
+|<span dir="ltr">Many-to-One</span>|چندبه‌یک|
+|<span dir="ltr">Many-to-Many</span>|چندبه‌چند|
+|<span dir="ltr">Join Table</span>|جدول واسط|
+|<span dir="ltr">Secondary Index</span>|نمایهٔ ثانویه|
+
 > مثال مترجم   •   تفاوت تقسیم داده و تکثیر آن
 
 |روش|گره اول|گره دوم|
@@ -106,6 +133,6 @@
 
 ---
 
-[بخش قبل](02/references.md) · [فهرست کتاب](README.md)
+[بخش قبل](03/04.md) · [فهرست کتاب](README.md)
 
 </div>

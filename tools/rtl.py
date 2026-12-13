@@ -5,7 +5,7 @@ import sys
 
 FA = re.compile(r'[آ-ی]')
 CONTROL = re.compile(r'[\u200e\u200f\u2066-\u2069\u202a-\u202e]')
-WORD = r'[A-Za-z0-9À-ÿ]+(?:[./:@’_-][A-Za-z0-9À-ÿ]+)*'
+WORD = r'\$?[A-Za-z0-9À-ÿ]+(?:[+./:@’_-][A-Za-z0-9À-ÿ]+)*'
 LATIN = re.compile(r'https?://[^\s|()]+[\w/]|'+WORD+r'(?: '+WORD+r')*')
 OPEN = '<div dir="rtl" align="right">'
 LEFT = '<div dir="ltr" align="left">'
