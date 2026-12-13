@@ -228,3 +228,34 @@ protobuf_example = (
     + protobuf_string_field(3, "hacking")
 )
 assert len(protobuf_example) == 33
+
+
+# Chapter 5: Avro reader/writer schema resolution by field name and defaults.
+writer_record = {
+    "userName": "Martin",
+    "favoriteNumber": 1337,
+    "interests": ["daydreaming", "hacking"],
+    "photoURL": "https://example.invalid/avatar.png",
+}
+reader_fields = {
+    "userID": 0,
+    "interests": [],
+    "userName": "",
+    "favoriteNumber": None,
+}
+resolved_record = {
+    name: writer_record[name] if name in writer_record else default
+    for name, default in reader_fields.items()
+}
+assert resolved_record["userName"] == "Martin"
+assert resolved_record["favoriteNumber"] == 1337
+assert resolved_record["userID"] == 0
+assert "photoURL" not in resolved_record
+
+# A relational schema can add a nullable column without rewriting old rows.
+schema_db = sqlite3.connect(":memory:")
+schema_db.execute("CREATE TABLE accounts (id INTEGER PRIMARY KEY)")
+schema_db.execute("INSERT INTO accounts (id) VALUES (1)")
+schema_db.execute("ALTER TABLE accounts ADD COLUMN status TEXT DEFAULT NULL")
+assert schema_db.execute("SELECT id, status FROM accounts").fetchone() == (1, None)
+schema_db.close()

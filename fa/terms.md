@@ -411,6 +411,51 @@
 |<span dir="ltr">sint32</span>|نوع عدد صحیح ۳۲بیتی با کدگذاری ZigZag|
 |<span dir="ltr">sint64</span>|نوع عدد صحیح ۶۴بیتی با کدگذاری ZigZag|
 
+## آورو و تکامل طرح‌واره
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Avro</span>|قالب باینری کدگذاری داده با طرح‌واره و حل اختلاف طرح‌وارهٔ نویسنده و خواننده|
+|<span dir="ltr">Avro IDL</span>|زبان تعریف طرح‌وارهٔ Avro برای ویرایش انسانی|
+|<span dir="ltr">Writer's Schema</span>|طرح‌واره‌ای که نویسنده هنگام کدگذاری داده به کار برده است|
+|<span dir="ltr">Reader's Schema</span>|طرح‌واره‌ای که برنامهٔ خواننده انتظار دارد داده با آن بازسازی شود|
+|<span dir="ltr">Schema Resolution</span>|فرایند تطبیق طرح‌وارهٔ نویسنده با طرح‌وارهٔ خواننده|
+|<span dir="ltr">Object Container File</span>|قالب فایل Avro برای ذخیرهٔ طرح‌واره و رکوردهای کدگذاری‌شده|
+|<span dir="ltr">Schema Version</span>|شناسهٔ نسخهٔ طرح‌واره برای بازیابی طرح‌وارهٔ متناظر|
+|<span dir="ltr">Union Type</span>|نوعی که مقدار را از میان چند نوع دادهٔ ممکن انتخاب می‌کند|
+|<span dir="ltr">Alias</span>|نام جایگزین برای تطبیق فیلدهای طرح‌واره|
+|<span dir="ltr">Dynamically Generated Schema</span>|طرح‌واره‌ای که هنگام اجرا از ساختار منبع داده تولید می‌شود|
+|<span dir="ltr">Apache Kafka</span>|سامانهٔ توزیع‌شدهٔ جریان رویداد و پیام|
+|<span dir="ltr">LinkedIn Espresso</span>|پایگاه دادهٔ توزیع‌شدهٔ مورد استفاده در LinkedIn|
+
+## مزیت‌های طرح‌واره
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">ASN.1</span>|زبان استاندارد تعریف ساختار داده و پروتکل|
+|<span dir="ltr">DER</span>|قالب کدگذاری متمایز برای داده‌های ASN.1|
+|<span dir="ltr">X.509</span>|استاندارد قالب گواهی دیجیتال|
+|<span dir="ltr">ODBC</span>|رابط استاندارد اتصال برنامه به پایگاه داده|
+|<span dir="ltr">JDBC</span>|رابط جاوا برای اتصال به پایگاه داده|
+|<span dir="ltr">Type Checking</span>|بررسی سازگاری نوع داده‌ها در زمان کامپایل یا اجرا|
+|<span dir="ltr">Schema Compatibility</span>|سازگاری نسخه‌های مختلف طرح‌واره برای خواندن و نوشتن داده|
+
+## جریان داده و پایگاه‌های داده
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Dataflow</span>|جریان داده میان فرایندها|
+|<span dir="ltr">Encoder</span>|فرایندی که داده را به دنبالهٔ بایت‌ها تبدیل می‌کند|
+|<span dir="ltr">Decoder</span>|فرایندی که دنبالهٔ بایت‌ها را به داده بازمی‌گرداند|
+|<span dir="ltr">Asynchronous Message</span>|پیامی که بدون انتظار هم‌زمان برای پاسخ فرستاده می‌شود|
+|<span dir="ltr">Shared Memory</span>|حافظه‌ای که چند فرایند به‌طور مشترک به آن دسترسی دارند|
+|<span dir="ltr">Data Outlives Code</span>|این واقعیت که دادهٔ ذخیره‌شده ممکن است از نسخهٔ کد تولیدکننده قدیمی‌تر باشد|
+|<span dir="ltr">Schema Migration</span>|تبدیل داده‌های ذخیره‌شده از یک طرح‌واره به طرح‌وارهٔ دیگر|
+|<span dir="ltr">Compaction</span>|ادغام و بازنویسی داده‌ها در موتور ذخیره‌سازی|
+|<span dir="ltr">Archival Storage</span>|نگهداری بلندمدت و تغییرناپذیر داده برای مراجعهٔ آینده|
+|<span dir="ltr">Snapshot</span>|تصویر یا نسخه‌ای ثابت از وضعیت داده در یک زمان مشخص|
+|<span dir="ltr">Parquet</span>|قالب ذخیره‌سازی ستونی برای داده‌های تحلیلی|
+
 <!-- reader-nav -->
 
 ---

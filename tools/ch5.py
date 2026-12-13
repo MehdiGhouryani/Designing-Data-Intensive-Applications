@@ -135,3 +135,99 @@ t(800,592,'فیلد تازه با برچسب تازه؛ کد قدیمی فیلد
 t(800,635,'شمارهٔ برچسب حذف‌شده را دوباره به کار نبرید؛ تغییر نوع داده ممکن است مقدار را ببُرد.',23,orange,False)
 t(800,715,'نام فیلد در دادهٔ باینری نیست؛ شمارهٔ برچسب و نوع داده برای خواندن کافی‌اند.',23,sea,False)
 save('05-04')
+
+
+# Avro writer/reader schema resolution and schema storage strategies.
+start(820)
+card(16,15,1568,790,'Avro: تطبیق طرح‌وارهٔ نویسنده و خواننده',sea,38)
+box(45,135,650,345,white,18)
+box(905,135,650,345,white,18)
+box(57,147,626,64,sea,14)
+box(917,147,626,64,orange,14)
+t(370,179,'طرح‌وارهٔ نویسنده',30,white)
+t(1230,179,'طرح‌وارهٔ خواننده',30,white)
+writer_fields=['userName: string','favoriteNumber: long','interests: array','photoURL: string']
+reader_fields=['userID: long (default)','interests: array','userName: string','favoriteNumber: int']
+for i,line in enumerate(writer_fields):
+    t(370,260+i*55,line,25,ink,False)
+for i,line in enumerate(reader_fields):
+    t(1230,260+i*55,line,25,ink,False)
+for y in (260,370,425):
+    arrow(710,890,y,sea)
+t(800,315,'تطبیق با نام فیلد',22,sea)
+t(800,480,'photoURL نادیده گرفته می‌شود',22,orange)
+box(45,520,1510,230,mint,18)
+t(800,560,'قالب نگهداری یا بازیابی طرح‌وارهٔ نویسنده',29,sea)
+for x,title,desc in [
+    (70,'فایل بزرگ','طرح‌واره یک‌بار در ابتدای فایل'),
+    (570,'پایگاه داده','شمارهٔ نسخه در ابتدای هر رکورد'),
+    (1070,'اتصال شبکه','مذاکره دربارهٔ نسخه هنگام اتصال')
+]:
+    box(x,600,450,112,white,14)
+    t(x+225,632,title,25,ink)
+    t(x+225,675,desc,21,sea,False)
+save('05-05')
+
+# Four practical benefits of schema-based binary encodings.
+start(700)
+card(16,15,1568,670,'مزیت‌های کدگذاری باینری مبتنی بر طرح‌واره',sea,38)
+benefits=[
+    (45,140,'فشردگی بیشتر','حذف نام فیلدها از دادهٔ کدگذاری‌شده',sea),
+    (825,140,'مستندسازی معتبر','طرح‌وارهٔ لازم برای کدگشایی، مستندات را به‌روز نگه می‌دارد',ink),
+    (45,390,'بررسی سازگاری','آزمودن تغییرات طرح‌واره پیش از استقرار',ink),
+    (825,390,'تولید کد','کنترل نوع داده در زمان کامپایل',sea)
+]
+for x,y,title,desc,color in benefits:
+    box(x,y,730,210,white,18)
+    box(x+12,y+12,706,68,color,14)
+    t(x+365,y+46,title,30,white)
+    t(x+365,y+145,desc,24,ink,False)
+t(800,645,'تعداد قالب‌های طرح‌وارهٔ هم‌زمان را کم نگه دارید تا عملیات ساده بماند.',24,orange,False)
+save('05-06')
+
+# Common dataflow paths between processes.
+start(690)
+card(16,15,1568,660,'جریان داده میان فرایندها',sea,40)
+box(55,160,360,165,mint,18)
+box(620,160,360,165,sand,18)
+box(1185,160,360,165,mint,18)
+t(235,220,'فرایند نویسنده',31,ink)
+t(235,270,'کدگذاری',25,sea)
+t(800,220,'دنبالهٔ بایت‌ها',31,ink)
+t(800,270,'ذخیره یا انتقال',25,orange)
+t(1365,220,'فرایند خواننده',31,ink)
+t(1365,270,'کدگشایی',25,sea)
+arrow(430,600,240,sea)
+arrow(995,1165,240,sea)
+for x,title,desc in [
+    (45,'پایگاه داده','نوشتن و خواندن'),
+    (435,'فراخوانی سرویس','درخواست و پاسخ'),
+    (825,'گردش کار','اجرای مرحله‌ای'),
+    (1215,'پیام ناهمگام','صف یا رویداد')
+]:
+    box(x,420,340,150,white,16)
+    t(x+170,462,title,27,sea)
+    t(x+170,520,desc,24,ink,False)
+t(800,630,'سازگاری به رابطهٔ میان نویسندهٔ داده و خوانندهٔ آن بستگی دارد.',25,ink,False)
+save('05-07')
+
+# Database values outlive application versions; archival copies use a consistent schema.
+start(760)
+card(16,15,1568,730,'پایگاه داده: داده از کد بیشتر عمر می‌کند',sea,38)
+box(45,135,1510,300,white,18)
+t(800,180,'داده‌های نوشته‌شده در زمان‌های متفاوت',30,sea)
+timeline=[(160,'۵ سال پیش','کد قدیمی',ink),(520,'ماه گذشته','نسخهٔ میانی',sea),(880,'امروز','کد جدید',orange),(1240,'آینده','خوانندهٔ جدید',ink)]
+for x,date,version,color in timeline:
+    box(x-120,250,240,105,mint if color==sea else sand,14)
+    t(x,280,date,25,color)
+    t(x,325,version,23,ink)
+for x in (280,640,1000):
+    arrow(x,x+100,300,sea)
+box(45,475,700,200,mint,18)
+box(855,475,700,200,sand,18)
+t(395,520,'مهاجرت و Compaction',28,sea)
+t(395,580,'بازنویسی تدریجی دادهٔ قدیمی',24,ink,False)
+t(1205,520,'ذخیره‌سازی آرشیوی',28,orange)
+t(1205,580,'نسخهٔ یکدست با طرح‌وارهٔ جدید',24,ink,False)
+t(800,635,'Avro Object Container و Parquet برای خروجی‌های تغییرناپذیر مناسب‌اند.',22,ink,False)
+save('05-08')
