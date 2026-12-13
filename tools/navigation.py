@@ -34,5 +34,7 @@ write(index,'\n'.join(toc)+'\n\n</div>\n')
 for file in [*pages,index,Path('README.md')]:
     for raw_link in re.findall(r'\]\(([^)]+)\)',file.read_text()):
         link = plain(raw_link)
+        if link.startswith(('http://', 'https://')) and not link.startswith('https://github.com/'):
+            continue
         dest = Path(link.split('/refs/heads/main/')[-1]) if link.startswith('https://github.com/') else file.parent/link
         assert dest.is_file(), (file,link)
