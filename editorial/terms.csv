@@ -15,7 +15,7 @@ Replication,تکثیر داده میان گره‌ها,,proposed
 Sharding,تقسیم داده میان گره‌ها,02-14,draft
 Throughput,حجم کار انجام‌شده در واحد زمان,01-02,draft
 Eventual Consistency,سازگاری نهایی,,proposed
-Write-Ahead Log,ثبت تغییر پیش از اعمال در فایل اصلی داده,,proposed
+Write-Ahead Log,ثبت تغییر پیش از اعمال در فایل اصلی داده,04-03,draft
 BI,هوش تجاری,01-01,draft
 ML,یادگیری ماشین,01-01,draft
 AI,هوش مصنوعی,01-01,draft
@@ -205,3 +205,13 @@ False Positive,مثبت کاذب,04-02,draft
 Size-tiered Compaction,یکپارچه‌سازی بر اساس اندازه,04-02,draft
 Leveled Compaction,یکپارچه‌سازی سطح‌بندی‌شده,04-02,draft
 Embedded Database,پایگاه دادهٔ توکار,04-02,draft
+Page,صفحه,04-03,draft
+Leaf Page,صفحهٔ برگ,04-03,draft
+Branching Factor,ضریب انشعاب,04-03,draft
+Torn Page,صفحهٔ نیمه‌نوشته,04-03,draft
+Copy-on-Write,کپی هنگام نوشتن,04-03,draft
+Random Writes,نوشتن تصادفی,04-04,draft
+Sequential Writes,نوشتن ترتیبی,04-04,draft
+Garbage Collection,جمع‌آوری زباله,04-04,draft
+Write Amplification,تقویت نوشتن,04-04,draft
+Snapshot,تصویر لحظه‌ای,04-04,draft

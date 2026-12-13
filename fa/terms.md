@@ -191,6 +191,16 @@
 |<span dir="ltr">Size-tiered Compaction</span>|یکپارچه‌سازی بر اساس اندازه|
 |<span dir="ltr">Leveled Compaction</span>|یکپارچه‌سازی سطح‌بندی‌شده|
 |<span dir="ltr">Embedded Database</span>|پایگاه دادهٔ توکار|
+|<span dir="ltr">Page</span>|صفحه|
+|<span dir="ltr">Leaf Page</span>|صفحهٔ برگ|
+|<span dir="ltr">Branching Factor</span>|ضریب انشعاب|
+|<span dir="ltr">Torn Page</span>|صفحهٔ نیمه‌نوشته|
+|<span dir="ltr">Copy-on-Write</span>|کپی هنگام نوشتن|
+|<span dir="ltr">Random Writes</span>|نوشتن تصادفی|
+|<span dir="ltr">Sequential Writes</span>|نوشتن ترتیبی|
+|<span dir="ltr">Garbage Collection</span>|جمع‌آوری زباله|
+|<span dir="ltr">Write Amplification</span>|تقویت نوشتن|
+|<span dir="ltr">Snapshot</span>|تصویر لحظه‌ای|
 
 > مثال مترجم   •   تفاوت تقسیم داده و تکثیر آن
 
@@ -203,6 +213,6 @@
 
 ---
 
-[بخش قبل](04/02.md) · [فهرست کتاب](README.md)
+[بخش قبل](04/04.md) · [فهرست کتاب](README.md)
 
 </div>

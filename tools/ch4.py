@@ -53,3 +53,20 @@ for x,r in [(991,'a - m'),(1270,'n - z')]:
     box(x,358,259,100,mint)
     t(x+129,408,r,40,sea)
 save('04-02-5')
+
+# Illustrative subsets of pages, not to scale.
+start(625)
+for x,title,valid in [(16,'همهٔ داده‌ها حذف شده‌اند',()),(812,'بلوک مختلط',(1,3,6))]:
+    card(x,15,772,590,title,sea if not valid else ink)
+    for i in range(8):
+        box(x+32+i*89,156,82,110,mint if i in valid else sand,10)
+        t(x+73+i*89,211,str(i+1),36,sea if i in valid else orange)
+    t(x+386,327,'صفحهٔ معتبر ندارد' if not valid else 'صفحه‌های معتبر ۲، ۴ و ۷',35)
+    if valid:
+        for j,i in enumerate(valid):
+            box(x+225+j*110,382,100,76,mint,12)
+            t(x+275+j*110,420,str(i+1),34,sea)
+    else:
+        t(x+386,420,'بدون جابه‌جایی',34,sea)
+    t(x+386,530,'پاک کردن کل بلوک' if not valid else 'ابتدا انتقال، سپس پاک کردن بلوک',34)
+save('04-04')
