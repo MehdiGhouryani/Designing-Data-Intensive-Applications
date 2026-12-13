@@ -384,3 +384,19 @@ Data Outlives Code,این واقعیت که دادهٔ ذخیره‌شده مم�
 Schema Migration,تبدیل داده‌های ذخیره‌شده از یک طرح‌واره به طرح‌وارهٔ دیگر,05-08,draft
 Archival Storage,نگهداری بلندمدت و تغییرناپذیر داده برای مراجعهٔ آینده,05-08,draft
 Parquet,قالب ذخیره‌سازی ستونی برای داده‌های تحلیلی,05-08,draft
+Encapsulation,کپسوله‌سازی,05-09,draft
+REST,شیوهٔ طراحی سرویس بر پایهٔ اصول HTTP,05-09,draft
+Endpoint,نقطهٔ دسترسی به سرویس,05-09,draft
+IDL,زبان تعریف رابط,05-09,draft
+Location Transparency,شفافیت مکان,05-09,draft
+Idempotence,بی‌اثر بودن تکرار درخواست بر نتیجهٔ نهایی,05-09,draft
+Service Discovery,کشف سرویس,05-09,draft
+Load Balancing,توزیع بار,05-09,draft
+Heartbeat,پیام دوره‌ای اعلام در دسترس بودن,05-09,draft
+Service Mesh,شبکهٔ مش سرویس,05-09,draft
+Sidecar,فرایند یا کانتینر همراه,05-09,draft
+Workflow,گردش کار,05-10,draft
+Task,وظیفه,05-10,draft
+Orchestrator,هماهنگ‌کنندهٔ وظیفه‌ها,05-10,draft
+Executor,اجراکنندهٔ وظیفه‌ها,05-10,draft
+Durable Execution,اجرای ماندگار,05-10,draft

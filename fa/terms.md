@@ -454,10 +454,31 @@
 |<span dir="ltr">Archival Storage</span>|نگهداری بلندمدت و تغییرناپذیر داده برای مراجعهٔ آینده|
 |<span dir="ltr">Parquet</span>|قالب ذخیره‌سازی ستونی برای داده‌های تحلیلی|
 
+## سرویس‌ها و گردش کار
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Encapsulation</span>|کپسوله‌سازی|
+|<span dir="ltr">REST</span>|شیوهٔ طراحی سرویس بر پایهٔ اصول <span dir="ltr">HTTP</span>|
+|<span dir="ltr">Endpoint</span>|نقطهٔ دسترسی به سرویس|
+|<span dir="ltr">IDL</span>|زبان تعریف رابط|
+|<span dir="ltr">Location Transparency</span>|شفافیت مکان|
+|<span dir="ltr">Idempotence</span>|بی‌اثر بودن تکرار درخواست بر نتیجهٔ نهایی|
+|<span dir="ltr">Service Discovery</span>|کشف سرویس|
+|<span dir="ltr">Load Balancing</span>|توزیع بار|
+|<span dir="ltr">Heartbeat</span>|پیام دوره‌ای اعلام در دسترس بودن|
+|<span dir="ltr">Service Mesh</span>|شبکهٔ مش سرویس|
+|<span dir="ltr">Sidecar</span>|فرایند یا کانتینر همراه|
+|<span dir="ltr">Workflow</span>|گردش کار|
+|<span dir="ltr">Task</span>|وظیفه|
+|<span dir="ltr">Orchestrator</span>|هماهنگ‌کنندهٔ وظیفه‌ها|
+|<span dir="ltr">Executor</span>|اجراکنندهٔ وظیفه‌ها|
+|<span dir="ltr">Durable Execution</span>|اجرای ماندگار|
+
 <!-- reader-nav -->
 
 ---
 
-[بخش قبل](05/08.md) · [فهرست کتاب](README.md)
+[بخش قبل](05/10.md) · [فهرست کتاب](README.md)
 
 </div>

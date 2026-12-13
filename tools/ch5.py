@@ -52,9 +52,9 @@ start(700)
 card(16,15,1568,670,'از دست رفتن فیلد ناشناخته در کد قدیمی',sea,36)
 panels=[
     (40,'رکورد ذخیره‌شده',sea,['userName = Martin','favoriteNumber = 1337','photoURL = ...','interests = [...]']),
-    (430,'مدل کد قدیمی',ink,['userName','favoriteNumber','interests','photoURL ناشناخته است']),
-    (820,'به‌روزرسانی',orange,['favoriteNumber = 42','photoURL در شیء نیست','فیلد ناشناخته حفظ نمی‌شود']),
-    (1210,'ذخیرهٔ دوباره',orange,['userName = Martin','favoriteNumber = 42','interests = [...]','photoURL حذف شده است'])
+    (430,'مدل کد قدیمی',ink,['userName','favoriteNumber','interests','نشانی عکس ناشناخته است']),
+    (820,'به‌روزرسانی',orange,['favoriteNumber = 42','نشانی عکس در شیء نیست','فیلد ناشناخته حفظ نمی‌شود']),
+    (1210,'ذخیرهٔ دوباره',orange,['userName = Martin','favoriteNumber = 42','interests = [...]','نشانی عکس حذف شده است'])
 ]
 for x,title,color,lines in panels:
     box(x,145,350,425,white,18)
@@ -82,8 +82,8 @@ for x,title,flag,desc,color in [
 box(40,365,1520,310,white,18)
 box(52,377,700,65,sea,14)
 box(848,377,700,65,orange,14)
-t(402,410,'رکورد متنی JSON',30,white)
-t(1198,410,'نمایش باینری MessagePack',30,white)
+t(402,410,'JSON',30,white)
+t(1198,410,'MessagePack',30,white)
 for i,line in enumerate(['userName: Martin','favoriteNumber: 1337','interests: [...]']):
     t(400,492+i*48,line,25,ink,False)
 parts=[('0x83',75),('0xa8',75),('userName',145),('0xa6',75),('Martin',125)]
@@ -93,17 +93,17 @@ for label_text,width in parts:
     t(x+width//2,512,label_text,22,ink,False)
     x+=width+8
 t(1198,588,'۶۶ بایت',29,orange)
-t(402,588,'۸۱ بایت بدون فاصله',27,sea)
+t(402,641,'۸۱ بایت بدون فاصله',27,sea)
 t(800,715,'کاهش حجم در این نمونه اندک است؛ قالب باینری خوانایی متن را هم از بین می‌برد.',24,ink,False)
 save('05-03')
 
 
 # Protocol Buffers: field tags replace field names and support schema evolution.
 start(760)
-card(16,15,1568,730,'Protocol Buffers: شمارهٔ فیلد به‌جای نام فیلد',sea,36)
+card(16,15,1568,730,'پروتکل بافرز، شمارهٔ فیلد به‌جای نام فیلد',sea,36)
 box(40,135,700,320,white,18)
 box(52,147,676,65,sea,14)
-t(390,180,'طرح‌وارهٔ Person',31,white)
+t(390,180,'Person',31,white)
 schema_rows=[
     ('۱','string','user_name'),
     ('۲','int64','favorite_number'),
@@ -131,7 +131,7 @@ for i,(tag,value,color) in enumerate(fields):
 box(40,485,1520,190,white,18)
 box(52,497,1496,58,mint,14)
 t(800,526,'تکامل طرح‌واره',29,sea)
-t(800,592,'فیلد تازه با برچسب تازه؛ کد قدیمی فیلد ناشناخته را رد می‌کند و حفظ می‌کند.',25,ink,False)
+t(800,592,'برای فیلد تازه برچسب تازه بگذارید. کد قدیمی می‌تواند از فیلد ناشناخته بگذرد و آن را حفظ کند.',25,ink,False)
 t(800,635,'شمارهٔ برچسب حذف‌شده را دوباره به کار نبرید؛ تغییر نوع داده ممکن است مقدار را ببُرد.',23,orange,False)
 t(800,715,'نام فیلد در دادهٔ باینری نیست؛ شمارهٔ برچسب و نوع داده برای خواندن کافی‌اند.',23,sea,False)
 save('05-04')
@@ -139,7 +139,7 @@ save('05-04')
 
 # Avro writer/reader schema resolution and schema storage strategies.
 start(820)
-card(16,15,1568,790,'Avro: تطبیق طرح‌وارهٔ نویسنده و خواننده',sea,38)
+card(16,15,1568,790,'آورو، تطبیق طرح‌وارهٔ نویسنده و خواننده',sea,38)
 box(45,135,650,345,white,18)
 box(905,135,650,345,white,18)
 box(57,147,626,64,sea,14)
@@ -147,15 +147,16 @@ box(917,147,626,64,orange,14)
 t(370,179,'طرح‌وارهٔ نویسنده',30,white)
 t(1230,179,'طرح‌وارهٔ خواننده',30,white)
 writer_fields=['userName: string','favoriteNumber: long','interests: array','photoURL: string']
-reader_fields=['userID: long (default)','interests: array','userName: string','favoriteNumber: int']
+reader_fields=['userName: string','favoriteNumber: long','interests: array','userID: long (default = 0)']
 for i,line in enumerate(writer_fields):
     t(370,260+i*55,line,25,ink,False)
 for i,line in enumerate(reader_fields):
     t(1230,260+i*55,line,25,ink,False)
-for y in (260,370,425):
+for y in (260,315,370):
     arrow(710,890,y,sea)
-t(800,315,'تطبیق با نام فیلد',22,sea)
-t(800,480,'photoURL نادیده گرفته می‌شود',22,orange)
+t(800,175,'تطبیق با نام',22,sea)
+t(370,491,'نشانی عکس نادیده گرفته می‌شود',22,orange)
+t(1230,491,'شناسه مقدار پیش‌فرض می‌گیرد',22,sea)
 box(45,520,1510,230,mint,18)
 t(800,560,'قالب نگهداری یا بازیابی طرح‌وارهٔ نویسنده',29,sea)
 for x,title,desc in [
@@ -225,9 +226,33 @@ for x in (280,640,1000):
     arrow(x,x+100,300,sea)
 box(45,475,700,200,mint,18)
 box(855,475,700,200,sand,18)
-t(395,520,'مهاجرت و Compaction',28,sea)
+t(395,520,'مهاجرت و یکپارچه‌سازی',28,sea)
 t(395,580,'بازنویسی تدریجی دادهٔ قدیمی',24,ink,False)
 t(1205,520,'ذخیره‌سازی آرشیوی',28,orange)
 t(1205,580,'نسخهٔ یکدست با طرح‌وارهٔ جدید',24,ink,False)
-t(800,635,'Avro Object Container و Parquet برای خروجی‌های تغییرناپذیر مناسب‌اند.',22,ink,False)
+t(1205,632,'Avro Object Container / Parquet',25,ink,False)
 save('05-08')
+
+# Both outcomes are indistinguishable to the waiting caller.
+start(630)
+for x,title,received in [(16,'درخواست گم می‌شود',False),(810,'پاسخ گم می‌شود',True)]:
+    card(x,15,774,596,title,sea if received else ink)
+    t(x+140,155,'کلاینت',34)
+    t(x+634,155,'سرور',34)
+    for col in (140,634):
+        c.D.line((x+col,198,x+col,456), fill=ink,width=5)
+    t(x+386,211,'درخواست',29)
+    if received:
+        arrow(x+140,x+634,255,sea)
+        t(x+386,319,'انجام عملیات',34,sea)
+        c.D.line((x+634,392,x+390,392),fill=orange,width=7)
+        t(x+524,430,'پاسخ',28,orange)
+    else:
+        c.D.line((x+140,255,x+390,255),fill=orange,width=7)
+        t(x+386,319,'عملیات انجام نمی‌شود',32,ink)
+    y=392 if received else 255
+    for dy in (-16,16):
+        c.D.line((x+371,y+dy,x+403,y-dy),fill=orange,width=8)
+    box(x+42,485,690,92,sand)
+    t(x+387,531,'پایان مهلت انتظار کلاینت',36,orange)
+save('05-09')

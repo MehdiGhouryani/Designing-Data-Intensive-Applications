@@ -259,3 +259,21 @@ schema_db.execute("INSERT INTO accounts (id) VALUES (1)")
 schema_db.execute("ALTER TABLE accounts ADD COLUMN status TEXT DEFAULT NULL")
 assert schema_db.execute("SELECT id, status FROM accounts").fetchone() == (1, None)
 schema_db.close()
+
+# Examples 5-3 through 5-5: check the published code without executing it.
+import ast
+def chapter_five_example(unit, language):
+    source = Path(f'fa/05/{unit}.md').read_text()
+    block, = re.findall(r'^```' + language + r'\n(.*?)\n```', source, re.S | re.M)
+    return block
+
+contract = chapter_five_example('09', 'yaml')
+server = ast.parse(chapter_five_example('09', 'python'))
+handler, = [f for f in server.body if isinstance(f, ast.AsyncFunctionDef)]
+route, = handler.decorator_list
+assert route.func.attr == 'get' and route.args[0].value == '/ping'
+assert '/ping:' in contract and 'example: Pong!' in contract
+workflow = ast.parse(chapter_five_example('10', 'python'))
+calls = sorted((n for n in ast.walk(workflow) if isinstance(n, ast.Await)), key=lambda n:n.lineno)
+assert [n.value.args[0].id for n in calls] == ['check_fraud', 'debit_credit_card']
+assert all(ast.unparse(n.value.keywords[0]) == 'start_to_close_timeout=timedelta(seconds=15)' for n in calls)
