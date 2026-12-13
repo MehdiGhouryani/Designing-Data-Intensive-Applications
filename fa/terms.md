@@ -640,15 +640,15 @@
 |اصطلاح|معنا|
 |---|---|
 |<span dir="ltr">Leaderless Replication</span>|معماری تکثیری که در آن هر نسخه می‌تواند مستقیماً نوشتن‌های کلاینت را بپذیرد|
-|<span dir="ltr">Dynamo-style Database</span>|پایگاه دادهٔ بدون رهبر با الگویی الهام‌گرفته از معماری Dynamo|
-|<span dir="ltr">Dynamo</span>|سامانهٔ ذخیره‌سازی توزیع‌شدهٔ داخلی Amazon که معماری بدون رهبر آن الهام‌بخش پایگاه‌های دادهٔ مشابه شد|
-|<span dir="ltr">DynamoDB</span>|پایگاه دادهٔ ابری Amazon با معماری تکثیر تک‌رهبر مبتنی بر Multi-Paxos|
+|<span dir="ltr">Dynamo-style Database</span>|پایگاه دادهٔ بدون رهبر با الگویی الهام‌گرفته از معماری <span dir="ltr">Dynamo</span>|
+|<span dir="ltr">Dynamo</span>|سامانهٔ ذخیره‌سازی توزیع‌شدهٔ داخلی <span dir="ltr">Amazon</span> که معماری بدون رهبر آن الهام‌بخش پایگاه‌های دادهٔ مشابه شد|
+|<span dir="ltr">DynamoDB</span>|پایگاه دادهٔ ابری <span dir="ltr">Amazon</span> با معماری تکثیر تک‌رهبر مبتنی بر <span dir="ltr">Multi-Paxos</span>|
 |<span dir="ltr">Coordinator Node</span>|گرهی که درخواست‌های کلاینت را به نمایندگی از آن به چند نسخه می‌فرستد|
 |<span dir="ltr">Read Repair</span>|سازوکاری که هنگام خواندن، مقدارهای قدیمی را تشخیص می‌دهد و با مقدار جدید جایگزین می‌کند|
 |<span dir="ltr">Hinted Handoff</span>|سازوکاری که یک نسخه، نوشتن‌های نسخهٔ ازکارافتاده را موقتاً نگه می‌دارد و پس از بازگشت به آن تحویل می‌دهد|
 |<span dir="ltr">Anti-Entropy</span>|فرایند پس‌زمینه برای مقایسهٔ نسخه‌ها و کپی کردن داده‌های مفقود|
-|<span dir="ltr">Quorum Read</span>|خواندنی که باید از حداقل r نسخه پاسخ بگیرد|
-|<span dir="ltr">Quorum Write</span>|نوشتنی که باید از حداقل w نسخه تأیید بگیرد|
+|<span dir="ltr">Quorum Read</span>|خواندنی که باید از حداقل <span dir="ltr">r</span> نسخه پاسخ بگیرد|
+|<span dir="ltr">Quorum Write</span>|نوشتنی که باید از حداقل <span dir="ltr">w</span> نسخه تأیید بگیرد|
 |<span dir="ltr">Read Quorum</span>|تعداد نسخه‌هایی که پاسخ آن‌ها برای موفقیت خواندن لازم است|
 |<span dir="ltr">Write Quorum</span>|تعداد نسخه‌هایی که باید نوشتن را تأیید کنند|
 |<span dir="ltr">Replication Factor</span>|تعداد نسخه‌هایی که هر مقدار مشخص از داده روی آن‌ها ذخیره می‌شود|
@@ -661,6 +661,6 @@
 
 ---
 
-[بخش قبل](06/11.md) · [فهرست کتاب](README.md)
+[بخش قبل](06/13.md) · [فهرست کتاب](README.md)
 
 </div>
