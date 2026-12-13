@@ -172,3 +172,30 @@ def cosine(a,b):
     return sum(x*y for x,y in zip(a,b))/(sqrt(sum(x*x for x in a))*sqrt(sum(y*y for y in b)))
 assert euclidean(agriculture,vegetables) < euclidean(agriculture,star_schemas)
 assert cosine(agriculture,vegetables) > cosine(agriculture,star_schemas)
+
+
+# Chapter 5: JSON, numeric precision, Base64, and schema-pattern examples.
+import base64
+import json
+import re
+
+record = {
+    "userName": "Martin",
+    "favoriteNumber": 1337,
+    "interests": ["daydreaming", "hacking"],
+}
+encoded_json = json.dumps(record, separators=(",", ":")).encode("utf-8")
+assert json.loads(encoded_json) == record
+
+# IEEE 754 binary64 cannot distinguish every integer above 2**53.
+assert float(2**53 + 1) == float(2**53)
+
+# Base64 turns arbitrary bytes into text and expands this four-byte sample.
+binary_value = bytes([0, 1, 2, 255])
+base64_value = base64.b64encode(binary_value)
+assert base64.b64decode(base64_value) == binary_value
+assert len(base64_value) == 8
+
+# The JSON Schema example permits digit-only keys and rejects other key patterns.
+assert re.fullmatch(r"[0-9]+", "12345")
+assert not re.fullmatch(r"[0-9]+", "userName")

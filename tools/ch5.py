@@ -45,3 +45,54 @@ for i,(head,body) in enumerate([('وابستگی به زبان','زبان دیگ
     card(x,y,775,238,head,sea if i in (0,3) else ink)
     t(x+387,y+160,body,32)
 save('05-02')
+
+
+# Unknown fields can be lost when old code reads and rewrites a newer record.
+start(700)
+card(16,15,1568,670,'از دست رفتن فیلد ناشناخته در کد قدیمی',sea,36)
+panels=[
+    (40,'رکورد ذخیره‌شده',sea,['userName = Martin','favoriteNumber = 1337','photoURL = ...','interests = [...]']),
+    (430,'مدل کد قدیمی',ink,['userName','favoriteNumber','interests','photoURL ناشناخته است']),
+    (820,'به‌روزرسانی',orange,['favoriteNumber = 42','photoURL در شیء نیست','فیلد ناشناخته حفظ نمی‌شود']),
+    (1210,'ذخیرهٔ دوباره',orange,['userName = Martin','favoriteNumber = 42','interests = [...]','photoURL حذف شده است'])
+]
+for x,title,color,lines in panels:
+    box(x,145,350,425,white,18)
+    box(x+10,155,330,70,color,14)
+    t(x+175,190,title,28,white)
+    for i,line in enumerate(lines):
+        t(x+175,285+i*65,line,22,orange if 'ناشناخته' in line or 'حذف' in line else ink,False)
+for x in (392,782,1172):
+    arrow(x,x+34,360,sea)
+t(800,625,'اگر کد قدیمی فیلدهای ناشناخته را نگه ندارد، نوشتن دوباره می‌تواند داده را حذف کند.',25,ink,False)
+save('05-00')
+
+# Open/closed JSON Schema models and a compact MessagePack example.
+start(760)
+card(16,15,1568,730,'از طرح‌واره تا بایت: دو تصمیم در کدگذاری داده',sea,36)
+for x,title,flag,desc,color in [
+    (40,'مدل محتوای باز','additionalProperties = true','فیلد تعریف‌نشده پذیرفته می‌شود',mint),
+    (830,'مدل محتوای بسته','additionalProperties = false','فیلد تعریف‌نشده رد می‌شود',sand)
+]:
+    box(x,135,730,205,white,18)
+    box(x+12,147,706,66,color,14)
+    t(x+365,180,title,30,ink)
+    t(x+365,248,flag,27,sea if color==mint else orange,False)
+    t(x+365,300,desc,27,ink,False)
+box(40,365,1520,310,white,18)
+box(52,377,700,65,sea,14)
+box(848,377,700,65,orange,14)
+t(402,410,'رکورد متنی JSON',30,white)
+t(1198,410,'نمایش باینری MessagePack',30,white)
+for i,line in enumerate(['userName: Martin','favoriteNumber: 1337','interests: [...]']):
+    t(400,492+i*48,line,25,ink,False)
+parts=[('0x83',75),('0xa8',75),('userName',145),('0xa6',75),('Martin',125)]
+x=875
+for label_text,width in parts:
+    box(x,480,width,65,mint,10)
+    t(x+width//2,512,label_text,22,ink,False)
+    x+=width+8
+t(1198,588,'۶۶ بایت',29,orange)
+t(402,588,'۸۱ بایت بدون فاصله',27,sea)
+t(800,715,'کاهش حجم در این نمونه اندک است؛ قالب باینری خوانایی متن را هم از بین می‌برد.',24,ink,False)
+save('05-03')
