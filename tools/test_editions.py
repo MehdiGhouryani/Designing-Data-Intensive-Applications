@@ -19,9 +19,12 @@ class Editions(unittest.TestCase):
                 for alt in figures:
                     self.assertIn(alt, descriptions)
                 pdf = check_output(['pdftotext', str(stem.with_suffix('.pdf')), '-']).decode()
-                for name in ('ChatApp', 'EventStoreDB', 'TileDB', 'Exploratorium', 'handiwork', 'SlateDB', 'handheld', 'fsync', 'NVMe', 'vacuum', 'gkm929', 'InnoDB', 'Postgres', 'Memcached', 'VoltDB', 'SingleStore', 'TimesTen', 'RAMCloud', 'Redis', 'Couchbase'):
+                # Standard editions put glossary terms in table cells.
+                body = [p.text for p in doc.paragraphs]
+                body.extend(cell.text for table in doc.tables for row in table.rows for cell in row.cells)
+                for name in ('ChatApp', 'EventStoreDB', 'TileDB', 'Exploratorium', 'handiwork', 'SlateDB', 'handheld', 'fsync', 'NVMe', 'vacuum', 'gkm929', 'InnoDB', 'Postgres', 'Memcached', 'VoltDB', 'SingleStore', 'TimesTen', 'RAMCloud', 'Redis', 'Couchbase', 'HTAP', 'Polaris', 'Nimble'):
                     self.assertIn(name, pdf)
-                    self.assertTrue(any(name in p.text for p in doc.paragraphs))
+                    self.assertTrue(any(name in line for line in body), name)
 
 
 if __name__ == '__main__':

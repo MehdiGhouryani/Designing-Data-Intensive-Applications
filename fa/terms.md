@@ -235,10 +235,22 @@
 |<span dir="ltr">Durability</span>|قابلیت حفظ داده پس از خرابی یا قطع برق|
 |<span dir="ltr">Weak Durability</span>|تضمین دوام محدود که ممکن است آخرین تغییرها را از دست بدهد|
 
+## تحلیل و انبار دادهٔ ابری
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Drill-down</span>|رفتن از نمای کلی به جزئیات|
+|<span dir="ltr">Slicing and Dicing</span>|بررسی برش‌های مختلف داده|
+|<span dir="ltr">Query Engine</span>|موتور پرس‌وجو|
+|<span dir="ltr">Storage Format</span>|قالب ذخیره‌سازی|
+|<span dir="ltr">Table Format</span>|قالب جدول|
+|<span dir="ltr">Time Travel</span>|پرس‌وجو از وضعیت گذشتهٔ جدول|
+|<span dir="ltr">Data Catalog</span>|فهرست داده‌ها|
+
 <!-- reader-nav -->
 
 ---
 
-[بخش قبل](04/04.md) · [فهرست کتاب](README.md)
+[بخش قبل](04/09.md) · [فهرست کتاب](README.md)
 
 </div>

@@ -231,3 +231,10 @@ Priority Queue,ساختاری که عناصر را بر اساس اولویت ب
 Operating System Cache,حافظهٔ موقت سیستم‌عامل برای بلوک‌های خوانده‌شده از دیسک,04-07,draft
 Durability,قابلیت حفظ داده پس از خرابی یا قطع برق,04-07,draft
 Weak Durability,تضمین دوام محدود که ممکن است آخرین تغییرها را از دست بدهد,04-07,draft
+Drill-down,رفتن از نمای کلی به جزئیات,04-08,draft
+Slicing and Dicing,بررسی برش‌های مختلف داده,04-08,draft
+Query Engine,موتور پرس‌وجو,04-09,draft
+Storage Format,قالب ذخیره‌سازی,04-09,draft
+Table Format,قالب جدول,04-09,draft
+Time Travel,پرس‌وجو از وضعیت گذشتهٔ جدول,04-09,draft
+Data Catalog,فهرست داده‌ها,04-09,draft

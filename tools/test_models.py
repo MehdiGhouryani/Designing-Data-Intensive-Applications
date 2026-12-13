@@ -1,4 +1,4 @@
-"""Check the chapter 3 examples against an optional local original."""
+"""Check the chapter 3 and 4 examples against an optional local original."""
 import re
 import subprocess
 import sys
@@ -61,3 +61,19 @@ for i,(a,b,rel) in enumerate([(0,2,'born_in'),(1,8,'born_in'),(2,3,'within'),(0,
 assert db.execute(recursive).fetchall() == [('Lucy',)]
 db.execute("UPDATE vertices SET label='Location' WHERE vertex_id=7")
 assert not db.execute(recursive).fetchall()
+
+# Check the shared orders example in the chapter 4 illustrations.
+orders = sqlite3.connect(':memory:')
+orders.executescript("""
+CREATE TABLE orders(id INTEGER PRIMARY KEY, user_id INTEGER, amount INTEGER);
+INSERT INTO orders VALUES (7,42,80),(9,42,120),(11,17,50);
+CREATE INDEX by_user ON orders(user_id);
+""")
+lookup = 'SELECT id, amount FROM orders WHERE user_id = 42 ORDER BY id'
+expected = [(7, 80), (9, 120)]
+assert orders.execute(lookup).fetchall() == expected
+orders.executescript('DROP INDEX by_user; CREATE INDEX amounts ON orders(user_id, id, amount);')
+assert orders.execute(lookup).fetchall() == expected
+assert any('COVERING INDEX amounts' in row[3] for row in orders.execute('EXPLAIN QUERY PLAN ' + lookup))
+assert orders.execute('SELECT SUM(amount) FROM orders').fetchone() == (250,)
+orders.close()
