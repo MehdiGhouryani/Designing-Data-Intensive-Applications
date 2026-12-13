@@ -301,7 +301,7 @@ for i,(word,ids) in enumerate([('سیب','۱، ۲'),('قرمز','۱، ۳'),('گ�
     y=295+i*82
     box(90,y-30,220,60,mint if i<2 else sand,12)
     t(200,y,word,28,ink)
-    box(460,y-30,220,60,PALE,12)
+    box(460,y-30,220,60,white,12)
     t(570,y,ids,27,ink)
 box(105,555,575,70,sand,14)
 t(392,590,'سیب و قرمز ← سند ۱',27,ink)
