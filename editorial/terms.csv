@@ -154,3 +154,14 @@ Schema-on-read,تفسیر ساختار هنگام خواندن,03-06,draft
 Schema-on-write,اعمال طرح‌واره هنگام نوشتن,03-06,draft
 Wide-column,ستون‌گسترده,03-06,draft
 Nonsimple Domains,دامنه‌های غیرساده,03-06,draft
+Vertex,رأس گراف,03-07,draft
+Edge,یال میان دو رأس,03-07,draft
+Adjacency List,فهرست مجاورت,03-07,draft
+Adjacency Matrix,ماتریس مجاورت,03-07,draft
+Knowledge Graph,گراف دانش,03-07,draft
+Property Graph,گراف ویژگی‌دار,03-07,draft
+Triple Store,ذخیره‌سازی سه‌تایی‌ها,03-07,draft
+Tail Vertex,رأس مبدأ,03-08,draft
+Head Vertex,رأس مقصد,03-08,draft
+Hypergraph,ابرگراف,03-08,draft
+Cypher,زبان پرس‌وجوی گراف‌های ویژگی‌دار,03-09,draft

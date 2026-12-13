@@ -136,6 +136,22 @@
 |<span dir="ltr">Wide-column</span>|ستون‌گسترده|
 |<span dir="ltr">Nonsimple Domains</span>|دامنه‌های غیرساده|
 
+## مدل‌های گرافی
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Vertex</span>|رأس گراف|
+|<span dir="ltr">Edge</span>|یال میان دو رأس|
+|<span dir="ltr">Adjacency List</span>|فهرست مجاورت|
+|<span dir="ltr">Adjacency Matrix</span>|ماتریس مجاورت|
+|<span dir="ltr">Knowledge Graph</span>|گراف دانش|
+|<span dir="ltr">Property Graph</span>|گراف ویژگی‌دار|
+|<span dir="ltr">Triple Store</span>|ذخیره‌سازی سه‌تایی‌ها|
+|<span dir="ltr">Tail Vertex</span>|رأس مبدأ|
+|<span dir="ltr">Head Vertex</span>|رأس مقصد|
+|<span dir="ltr">Hypergraph</span>|ابرگراف|
+|<span dir="ltr">Cypher</span>|زبان پرس‌وجوی گراف‌های ویژگی‌دار|
+
 > مثال مترجم   •   تفاوت تقسیم داده و تکثیر آن
 
 |روش|گره اول|گره دوم|
@@ -147,6 +163,6 @@
 
 ---
 
-[بخش قبل](03/06.md) · [فهرست کتاب](README.md)
+[بخش قبل](03/09.md) · [فهرست کتاب](README.md)
 
 </div>

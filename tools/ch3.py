@@ -79,7 +79,7 @@ if __name__ == "__main__":
     if len(sys.argv)==2:
         import fitz
         with fitz.open(sys.argv[1]) as book:
-            for name,index in [('02',93),('02-tree',94),('04',99),('04-doc',100),('05',101)]:
+            for name,index in [('02',93),('02-tree',94),('04',99),('04-doc',100),('05',101),('07',109)]:
                 page=book[index]
                 art=max(page.get_image_info(),key=lambda a:a['width'])
                 page.get_pixmap(clip=art['bbox'],matrix=fitz.Matrix(4,4)).save('figures/03-'+name+'.png')
@@ -105,3 +105,31 @@ for y,s in [(292,'ژانویه   ۵ کوسه'),(512,'فوریه   ۱ کوسه')]
     box(1180,y-47,389,94,sea)
     t(1375,y,s,37,white)
 save("03-06")
+
+# V-03-08-A and V-03-09-A. Edge labels follow examples 3-3 to 3-5.
+def vertex(x, y, w, name, col=ink):
+    box(x-w//2, y-51, w, 102, col, 18)
+    t(x, y, name, 34, white)
+
+start(385)
+for x, name, field, note in [(275,'Lucy','tail_vertex','مبدأ'),(1325,'Idaho','head_vertex','مقصد')]:
+    vertex(x, 137, 435, name)
+    t(x, 250, field, 36, sea)
+    t(x, 323, note, 36)
+arrow(494,1104,137,sea)
+t(800,80,'BORN_IN',38,sea)
+t(800,241,'یال تولد',38)
+save('03-08')
+
+start(610)
+vertex(169,300,270,'Lucy')
+for y,rel,names in [(148,'BORN_IN',['Idaho','United States']),(417,'LIVES_IN',['London','England','United Kingdom','Europe'])]:
+    c.D.line((304,300,349,300,349,y),ink,6)
+    arrow(349,495,y,ink)
+    t(160,y,rel,32)
+    vertex(667,y,340,names[0])
+    arrow(839,1187,y,sea)
+    t(1010,y-58,'WITHIN' if y==148 else 'WITHIN x 3',31,sea)
+    vertex(1372,y,364,names[-1],sea)
+t(1004,541,'London > England > United Kingdom > Europe',32,ink)
+save('03-09')
