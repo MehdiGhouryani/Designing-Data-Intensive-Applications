@@ -265,6 +265,26 @@
 |<span dir="ltr">Bulk Import</span>|وارد کردن حجم زیادی از داده در یک مرحله|
 |<span dir="ltr">Columnar Block</span>|بخشی از جدول که مقدارهای هر ستون در آن جداگانه ذخیره می‌شوند|
 
+## اجرای پرس‌وجو و بهینه‌سازی پردازنده
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Query Plan</span>|طرحی که مراحل و ترتیب اجرای پرس‌وجو را مشخص می‌کند|
+|<span dir="ltr">Query Operator</span>|عملگری که یک مرحله از اجرای پرس‌وجو را انجام می‌دهد|
+|<span dir="ltr">Query Planner</span>|بخشی از موتور پایگاه داده که طرح اجرای پرس‌وجو را انتخاب و بهینه می‌کند|
+|<span dir="ltr">Query Compilation</span>|تولید و کامپایل کد اختصاصی برای اجرای پرس‌وجو|
+|<span dir="ltr">Code Generation</span>|تولید کد اجرایی از روی دستور پرس‌وجو|
+|<span dir="ltr">Machine Code</span>|دستورهایی که پردازنده مستقیماً اجرا می‌کند|
+|<span dir="ltr">Vectorized Processing</span>|پردازش دسته‌ای مقدارهای یک ستون با عملگرهای ازپیش‌تعریف‌شده|
+|<span dir="ltr">Just-in-Time Compilation</span>|کامپایل کد هنگام اجرا|
+|<span dir="ltr">JVM</span>|ماشین مجازی جاوا|
+|<span dir="ltr">LLVM</span>|زیرساخت و مجموعه‌ابزار کامپایلر برای تولید کد ماشین|
+|<span dir="ltr">SIMD</span>|اجرای یک دستور روی چند داده به‌صورت هم‌زمان|
+|<span dir="ltr">Cache Miss</span>|نیافتن دادهٔ موردنیاز در حافظهٔ کش|
+|<span dir="ltr">Branch Misprediction</span>|پیش‌بینی نادرست مسیر انشعاب در پردازنده|
+|<span dir="ltr">Tight Inner Loop</span>|حلقهٔ داخلی کوتاه با دستورهای کم و سربار اندک|
+|<span dir="ltr">Bitwise AND</span>|عملگر و بیتی برای ترکیب بیت‌های متناظر|
+
 <!-- reader-nav -->
 
 ---

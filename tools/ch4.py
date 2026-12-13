@@ -177,3 +177,41 @@ box(1210,475,330,105,sand,18)
 t(1375,528,'ترکیب و پاسخ',28,ink)
 t(800,620,'موتور پرس‌وجو تفاوت این دو منبع را از تحلیلگر پنهان می‌کند',26)
 save('04-10-write')
+
+
+# Query compilation versus vectorized processing.
+start(760)
+t(800,58,'دو راه برای اجرای سریع پرس‌وجو',42)
+card(16,125,772,435,'کامپایل پرس‌وجو',sea)
+card(812,125,772,435,'پردازش برداری',ink)
+# Compilation pipeline.
+for x,label,color in [(62,'پرس‌وجوی SQL',sand),(245,'تولید کد',mint),(428,'کد ماشین',sand),(611,'اجرای عملگر',mint)]:
+    box(x,265,150,94,color,14)
+    t(x+75,312,label,27,ink)
+arrow(215,245,312,sea); arrow(398,428,312,sea); arrow(581,611,312,sea)
+t(402,455,'کد تولیدشده روی دادهٔ ستونی اجرا می‌شود',25,sea)
+# Vectorized pipeline: two columns become bitmaps, then are combined.
+for y,title,detail in [(245,'ستون محصول','برابری با موز'),(355,'ستون فروشگاه','برابری با فروشگاه')]:
+    box(842,y-34,190,68,sand,12)
+    t(937,y,title,25,ink)
+    arrow(1037,1080,y,sea)
+    box(1082,y-34,190,68,mint,12)
+    t(1177,y,detail,24,ink)
+    arrow(1277,1320,y,sea)
+    box(1322,y-34,220,68,sand,12)
+    t(1432,y,'بیت‌نقشه',25,ink)
+box(1090,445,190,66,sea,12)
+t(1185,478,'AND',30,white)
+c.D.line((1432,279,1380,430),fill=orange,width=5)
+c.D.line((1432,389,1380,430),fill=orange,width=5)
+c.D.polygon([(1380,440),(1367,420),(1393,420)],fill=orange)
+c.D.line((1432,511,1432,520),fill=sea,width=5)
+c.D.polygon([(1432,530),(1420,512),(1444,512)],fill=sea)
+box(1322,530,220,48,mint,12)
+t(1432,554,'ردیف‌های منطبق',22,sea)
+# CPU characteristics.
+t(800,600,'ویژگی‌های پردازندهٔ امروزی',28,ink)
+for x,label,color in [(40,'دسترسی ترتیبی',mint),(435,'حلقه‌های فشرده',sand),(830,'موازی‌سازی و SIMD',mint),(1225,'کار روی دادهٔ فشرده',sand)]:
+    box(x,635,335,92,color,14)
+    t(x+167,681,label,24,ink)
+save('04-11')

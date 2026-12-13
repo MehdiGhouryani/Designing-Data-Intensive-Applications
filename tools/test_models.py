@@ -107,3 +107,6 @@ bitmap_31 = [int(value == 31) for value in product_values]
 assert bitmap_30 == [1,0,1,0,0,1,0,0]
 assert bitmap_31 == [0,1,0,0,1,0,0,1]
 assert [a | b for a,b in zip(bitmap_30,bitmap_31)] == [1,1,1,0,1,1,0,1]
+
+store_matches = [0,1,1,0,0,1,0,1]
+assert [a & b for a,b in zip(bitmap_30,store_matches)] == [0,0,1,0,0,1,0,0]

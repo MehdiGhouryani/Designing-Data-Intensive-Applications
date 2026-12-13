@@ -22,7 +22,7 @@ class Editions(unittest.TestCase):
                 # Standard editions put glossary terms in table cells.
                 body = [p.text for p in doc.paragraphs]
                 body.extend(cell.text for table in doc.tables for row in table.rows for cell in row.cells)
-                for name in ('ChatApp', 'EventStoreDB', 'TileDB', 'Exploratorium', 'handiwork', 'SlateDB', 'handheld', 'fsync', 'NVMe', 'vacuum', 'gkm929', 'InnoDB', 'Postgres', 'Memcached', 'VoltDB', 'SingleStore', 'TimesTen', 'RAMCloud', 'Redis', 'Couchbase', 'HTAP', 'Polaris', 'Nimble', 'Parquet', 'ORC', 'Lance', 'DuckDB', 'Pinot', 'Druid', 'InfluxDB', 'TimescaleDB', 'Bigtable', 'Accumulo', 'HBase', 'Pandas', 'NumPy', 'Roaring'):
+                for name in ('ChatApp', 'EventStoreDB', 'TileDB', 'Exploratorium', 'handiwork', 'SlateDB', 'handheld', 'fsync', 'NVMe', 'vacuum', 'gkm929', 'InnoDB', 'Postgres', 'Memcached', 'VoltDB', 'SingleStore', 'TimesTen', 'RAMCloud', 'Redis', 'Couchbase', 'HTAP', 'Polaris', 'Nimble', 'Parquet', 'ORC', 'Lance', 'DuckDB', 'Pinot', 'Druid', 'InfluxDB', 'TimescaleDB', 'Bigtable', 'Accumulo', 'HBase', 'Pandas', 'NumPy', 'Roaring', 'LLVM', 'JVM', 'SIMD'):
                     self.assertIn(name, pdf)
                     self.assertTrue(any(name in line for line in body), name)
 
