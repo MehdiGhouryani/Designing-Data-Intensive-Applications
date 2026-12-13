@@ -90,16 +90,18 @@ for line in manuscript():
   continue
  if a=='~':
   file, alt=t.split('|')
-  shape=p.add_run().add_picture(file,width=Cm(11 if mobile else 12 if file.endswith('01-03.png') else 15.7))
+  p.alignment=1
+  shape=p.add_run().add_picture(file,width=Cm(11 if mobile else 16.7))
   shape._inline.docPr.set('descr',alt)
   p.paragraph_format.keep_with_next=False
   continue
  if a in '#+!@':p.paragraph_format.keep_with_next=True
- if (a=='@' and (not mobile or t.startswith(('فصل ۱    /    صفحه‌های ۱ و ۲','پیوست','فصل ۱    /    صفحه‌های ۲۶')))) or t=='قراردادهای نگارشی کتاب':p.paragraph_format.page_break_before=True
+ if (a=='@' and (not mobile or t.startswith(('فصل ۱    /    صفحه‌های ۱ و ۲','پیوست','فصل ۱    /    صفحه‌های ۲۶')))):p.paragraph_format.page_break_before=True
+ if a=='+' and not t.startswith(('توماس','مارتین')):p.style='Heading 2';p.paragraph_format.space_before=Pt(4)
  if a=='#':p.style='Heading 1';p.paragraph_format.space_before=Pt(5)
- if a=='!':tag(p._p.get_or_add_pPr(),'shd',fill='FCF1D8')
+ if a=='!':tag(p._p.get_or_add_pPr(),'shd',fill='E5F3F2' if 'مترجم' in t else 'FCF1D8')
  if a=='>':put(p,t,9,'085E73',False,True);continue
- if a in '#+!@':put(p,t,{'#':18,'+':13,'!':11,'@':10}[a],'143451' if a=='#' else ('845119' if a=='!' else '087972'),True)
+ if a in '#+!@':put(p,t,{'#':18,'+':13,'!':11,'@':10}[a],'143451' if a=='#' else ('845119' if a=='!' and 'مترجم' not in t else '087972'),True)
  else:put(p,line.strip())
 stem='DDIA-fa-mobile' if mobile else 'DDIA-fa'
 doc=Path('dist')/(stem+'.docx')

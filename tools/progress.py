@@ -12,12 +12,16 @@ assert pages == sorted(pages) and 1 <= min(pages) <= max(pages) <= 673
 for u in units:
     key, state = u["id"], u["status"]
     assert state in ("todo", "draft", "technical", "edited", "ready"), key
-    assert u["visual"] in ("todo", "draft", "verified"), key
+    assert u["visual"] in ("todo", "draft", "verified", "text"), key
     if state != "todo":
         assert u["draft_id"].strip(), key
         assert u["visual"] != "todo", key
         group, number = key.rsplit("-", 1)
         page = Path("fa", group, number+".md") if group.isdigit() else Path("fa", group+".md")
+        assert page.is_file(), key
+    if u["visual"]=="text":
+        assert key.startswith("preface-") and key!="preface-02", key
+    elif state!="todo":
         figure = Path("figures", key+".png")
         import os
         link = Path(os.path.relpath(figure, page.parent)).as_posix()
@@ -27,14 +31,14 @@ for u in units:
     if state in ("technical", "edited", "ready"):
         assert u["review"].strip(), key
     if state == "ready":
-        assert u["visual"] == "verified", key
+        assert u["visual"] in ("verified","text"), key
 
 rows = ["# پیشرفت بر اساس فهرست ویرایش دوم", "",
         "هر مدخل از تیتر تا تیتر بعدی را در بر می‌گیرد. مدخل‌ها طول یکسان ندارند. شمارش آن‌ها درصد صفحات ترجمه‌شده نیست.",
         "", "|بخش|آغاز در PDF|مدخل‌ها|دارای ترجمه|دارای نمودار|تأیید نهایی|", "|---|---:|---:|---:|---:|---:|"]
 def report(group, name):
     translated = sum(u["status"] != "todo" for u in group)
-    illustrated = sum(u["visual"] != "todo" for u in group)
+    illustrated = sum(u["visual"] in ("draft","verified") for u in group)
     ready = sum(u["status"] == "ready" for u in group)
     rows.append(f'|{name}|{group[0]["pdf_start"]}|{len(group)}|{translated}|{illustrated}|{ready}|')
 
@@ -63,3 +67,7 @@ for page in Path('fa').rglob('*.md'):
     assert render(page.read_text()) == page.read_text(), page
 refs = Path('fa/01/references.md').read_text()
 assert list(map(int,re.findall(r'^\[(\d+)\]',refs,re.M)))==list(range(1,63))
+
+images = [str((p.parent / src).resolve()) for p in Path('fa').rglob('*.md')
+          for src in re.findall(r'^!\[.*?\]\(([^)]+)\)',p.read_text(),re.M)]
+assert set(images)=={str(p.resolve()) for p in Path('figures').glob('*.png')}

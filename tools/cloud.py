@@ -54,6 +54,12 @@ for x,c,title,who,example in [(280,ink,'نرم‌افزار داخلی','بهر�
         label(x+48,293,phrase,29,ink,False)
         label(x-(155 if x==800 else 102),293,abbr,29,ink,False)
 arrow(52,1550,422,ink)
+for x in range(82,1520):
+    color=ink if x<540 else sea if x<1060 else orange
+    D.line((x,418,x,426),color)
+for x,col in [(280,ink),(800,sea),(1320,orange)]:
+    D.line((x,357,x,422),col,4)
+    D.ellipse((x-21,401,x+21,443),white,outline=col,width=4)
 D.polygon([(78,406),(50,422),(78,438)],ink)
 for x,c,t in [(280,ink,'بیشتر'),(1320,orange,'کمتر')]:
     D.ellipse((x-11,411,x+11,433),c)
@@ -73,11 +79,14 @@ for i,title in enumerate(['ظرفیت ثابت برای اوج بار','ظرفی
         left=x+55+j*40
         cap=6 if not i else min(6,v+int(j in [2,5,6,10,13,14]))
         box(left,465-cap*35,34,cap*35,sand,4)
+        for dy in range(v*35+6,cap*35-7,14):D.line((left+6,465-dy,left+28,459-dy),orange,2)
         box(left,465-v*35,34,v*35,sea,4)
     arrow(x+48,x+695,480,ink)
     label(x+365,516,'زمان',26)
 for x,c,t in [(535,sea,'ظرفیت مصرف‌شده'),(1040,sand,'ظرفیت بلااستفاده')]:
     box(x+167,582,40,40,c,7)
+    if c==sand:
+        for yy in [597,610]:D.line((x+174,yy,x+200,yy-7),orange,2)
     label(x-24,600,t,33)
 finish(6)
 
@@ -87,7 +96,10 @@ for y,title,source,route,c in [(28,'رایانهٔ سنتی','دیسک محلی'
     box(1210,y+18,340,230,c)
     label(1380,y+92,title,35,white)
     label(1380,y+163,'مسیر خواندن',28,white,False)
-    disk(205,y+100,c)
+    if y==28:disk(205,y+100,c)
+    else:
+        for dx,dy,r in [(-48,8,35),(0,-10,51),(47,9,34)]:D.ellipse((205+dx-r,y+100+dy-r,205+dx+r,y+100+dy+r),c)
+        box(157,y+100,96,43,c,2)
     label(205,y+209,source,32)
     cpu(993,y+100,c)
     label(993,y+209,'پردازنده و حافظه',32)
@@ -113,6 +125,6 @@ for x,c,title,items in [(36,ink,'میزبانی شخصی',['پایش فضای آ
         label(x+326,y,t,32,ink,False)
     D.line((x+372,462,x+372,521),c,7)
 box(36,514,1528,150,mint)
-label(800,561,'مسئولیت مشترک در هر دو شیوه',34,sea)
+label(800,561,'هدف مشترک در هر دو شیوه',34,sea)
 label(800,623,'پایش سرویس، تشخیص علت اختلال و حفظ قابلیت اطمینان',34)
 finish(8)
