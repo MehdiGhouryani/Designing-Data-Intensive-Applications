@@ -432,3 +432,28 @@ preferred_replicas = {"A", "B", "C"}
 reachable_replicas = {"D", "E"}
 sloppy_write_targets = reachable_replicas
 assert sloppy_write_targets.isdisjoint(preferred_replicas)
+
+
+# Chapter 6: happens-before and version-vector concurrency detection.
+def dominates(left, right):
+    keys = set(left) | set(right)
+    return all(left.get(k, 0) >= right.get(k, 0) for k in keys) and any(
+        left.get(k, 0) > right.get(k, 0) for k in keys
+    )
+
+causal_earlier = {"A": 1, "B": 0}
+causal_later = {"A": 2, "B": 0}
+concurrent_a = {"A": 2, "B": 1}
+concurrent_b = {"A": 1, "B": 2}
+assert dominates(causal_later, causal_earlier)
+assert not dominates(concurrent_a, concurrent_b)
+assert not dominates(concurrent_b, concurrent_a)
+
+# Two operations are concurrent if neither version vector dominates the other.
+assert not dominates(concurrent_a, concurrent_b) and not dominates(concurrent_b, concurrent_a)
+
+# A write without a causal version cannot safely overwrite existing siblings.
+siblings = {"milk", "eggs"}
+unversioned_write = "flour"
+siblings.add(unversioned_write)
+assert siblings == {"milk", "eggs", "flour"}
