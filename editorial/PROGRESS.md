@@ -14,7 +14,7 @@
 |Chapter 2. Defining Nonfunctional Requirements|57|21|21|21|0|
 |Chapter 3. Data Models and Query Languages|89|17|17|17|0|
 |Chapter 4. Storage and Retrieval|139|17|17|17|0|
-|Chapter 5. Encoding and Evolution|185|13|4|4|0|
+|Chapter 5. Encoding and Evolution|185|13|9|9|0|
 |Chapter 6. Replication|221|18|0|0|0|
 |Chapter 7. Sharding|275|13|0|0|0|
 |Chapter 8. Transactions|301|19|0|0|0|
@@ -28,6 +28,6 @@
 |Index|633|1|0|0|0|
 |About the Authors|672|1|0|0|0|
 |Colophon|672|1|0|0|0|
-|مجموع|1|245|82|75|0|
+|مجموع|1|245|87|80|0|
 
 </div>
