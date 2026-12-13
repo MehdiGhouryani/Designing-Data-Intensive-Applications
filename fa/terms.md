@@ -364,20 +364,20 @@
 |<span dir="ltr">Deserialization</span>|بازسازی داده از نمایش کدگذاری‌شده|
 |<span dir="ltr">Zero-copy</span>|استفاده از داده بدون کپی جداگانه|
 
-## قالب‌های JSON، XML و باینری
+## قالب‌های <span dir="ltr">JSON</span>، <span dir="ltr">XML</span> و باینری
 
 |اصطلاح|معنا|
 |---|---|
 |<span dir="ltr">JSON</span>|قالب متنی تبادل داده با ساختار شیء و آرایه|
 |<span dir="ltr">XML</span>|قالب متنی نشانه‌گذاری برای نمایش دادهٔ ساخت‌یافته|
 |<span dir="ltr">CSV</span>|قالب متنی برای نمایش داده‌های جدولی|
-|<span dir="ltr">JSON Schema</span>|زبان طرح‌واره برای تعریف ساختار و قواعد اعتبارسنجی دادهٔ JSON|
-|<span dir="ltr">XML Schema</span>|زبان طرح‌واره برای تعریف ساختار و قواعد اعتبارسنجی دادهٔ XML|
+|<span dir="ltr">JSON Schema</span>|زبان طرح‌واره برای تعریف ساختار و قواعد اعتبارسنجی دادهٔ <span dir="ltr">JSON</span>|
+|<span dir="ltr">XML Schema</span>|زبان طرح‌واره برای تعریف ساختار و قواعد اعتبارسنجی دادهٔ <span dir="ltr">XML</span>|
 |<span dir="ltr">OpenAPI</span>|مشخصاتی برای توصیف رابط وب‌سرویس‌ها|
 |<span dir="ltr">Schema Registry</span>|سرویسی برای نگهداری و مدیریت نسخه‌های طرح‌واره|
-|<span dir="ltr">MessagePack</span>|قالب باینری برای کدگذاری داده با مدل JSON|
+|<span dir="ltr">MessagePack</span>|قالب باینری برای کدگذاری داده با مدل <span dir="ltr">JSON</span>|
 |<span dir="ltr">CBOR</span>|قالب باینری فشرده برای نمایش داده‌های ساخت‌یافته|
-|<span dir="ltr">BSON</span>|قالب باینری برای نمایش داده‌های شبیه JSON|
+|<span dir="ltr">BSON</span>|قالب باینری برای نمایش داده‌های شبیه <span dir="ltr">JSON</span>|
 |<span dir="ltr">Base64</span>|روش تبدیل دنبالهٔ بایت‌ها به متن|
 |<span dir="ltr">IEEE 754</span>|استاندارد نمایش عددهای ممیز شناور|
 |<span dir="ltr">Pattern Properties</span>|قاعده‌ای برای اعتبارسنجی نام فیلدها با الگوی متنی|
@@ -385,17 +385,17 @@
 |<span dir="ltr">Binary Encoding</span>|کدگذاری داده در قالب دنباله‌ای از بایت‌ها|
 |<span dir="ltr">Data Interchange Format</span>|قالبی برای تبادل داده میان برنامه‌ها یا سازمان‌ها|
 |<span dir="ltr">BJSON</span>|قالب باینری برای نمایش دادهٔ ساخت‌یافته|
-|<span dir="ltr">UBJSON</span>|گونه‌ای از JSON با نمایش باینری|
+|<span dir="ltr">UBJSON</span>|گونه‌ای از <span dir="ltr">JSON</span> با نمایش باینری|
 |<span dir="ltr">BISON</span>|قالب باینری برای تبادل داده|
 |<span dir="ltr">Hessian</span>|قالب باینری برای سریال‌سازی و تبادل داده|
-|<span dir="ltr">Smile</span>|قالب باینری برای نمایش داده‌های JSON|
-|<span dir="ltr">WBXML</span>|قالب باینری برای نمایش محتوای XML|
-|<span dir="ltr">Fast Infoset</span>|قالب باینری برای نمایش فشردهٔ اطلاعات XML|
+|<span dir="ltr">Smile</span>|قالب باینری برای نمایش داده‌های <span dir="ltr">JSON</span>|
+|<span dir="ltr">WBXML</span>|قالب باینری برای نمایش محتوای <span dir="ltr">XML</span>|
+|<span dir="ltr">Fast Infoset</span>|قالب باینری برای نمایش فشردهٔ اطلاعات <span dir="ltr">XML</span>|
 
 <!-- reader-nav -->
 
 ---
 
-[بخش قبل](05/02.md) · [فهرست کتاب](README.md)
+[بخش قبل](05/03.md) · [فهرست کتاب](README.md)
 
 </div>
