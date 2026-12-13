@@ -32,3 +32,32 @@ db.execute("INSERT INTO vertices VALUES (1,'Person','{}'),(2,'Location','{}')")
 db.execute("INSERT INTO edges VALUES (1,1,2,'BORN_IN','{}')")
 assert db.execute("SELECT head_vertex FROM edges WHERE tail_vertex=1").fetchone() == (2,)
 assert db.execute("SELECT tail_vertex FROM edges WHERE head_vertex=2").fetchone() == (1,)
+
+import xml.etree.ElementTree as ET
+recursive, = re.findall(r'```sql\n(.*?)\n```', Path('fa/03/10.md').read_text(), re.S)
+rdf = Path('fa/03/11.md').read_text()
+long_form, compact, xml, query = re.findall(r'```(?:turtle|xml|sparql)\n(.*?)\n```', rdf, re.S)
+assert len(ET.fromstring(xml)) == 2
+def triples(data):
+    for line in data.splitlines()[1:]:
+        subject, rest = line.rstrip('.').split(None, 1)
+        for pair in rest.split(';'):
+            yield (subject, *pair.split(None, 1))
+assert sorted(triples(long_form)) == sorted(triples(compact))
+if len(sys.argv) == 2:
+    pages = subprocess.check_output(['pdftotext','-layout','-f','114','-l','119',sys.argv[1],'-'],text=True)
+    pages = re.sub(r'9[04]\s+\|\s+Chapter 3: Data Models and Query Languages','',pages)
+    for block in (recursive, long_form, compact, xml, query):
+        assert ' '.join(block.split()) in ' '.join(pages.split()), block
+# Preserve the mixed case of the book's Location/location labels.
+import json
+db.execute('DELETE FROM edges')
+db.execute('DELETE FROM vertices')
+for i, name in enumerate(['Lucy','Alain','Idaho','United States','London','England','United Kingdom','Europe','Saint-Lô']):
+    label = 'Person' if i < 2 else 'location' if name == 'Europe' else 'Location'
+    db.execute('INSERT INTO vertices VALUES (?,?,?)',(i,label,json.dumps({'name':name})))
+for i,(a,b,rel) in enumerate([(0,2,'born_in'),(1,8,'born_in'),(2,3,'within'),(0,4,'lives_in'),(1,4,'lives_in'),(4,5,'within'),(5,6,'within'),(6,7,'within')]):
+    db.execute("INSERT INTO edges VALUES (?,?,?,?,'{}')",(i,a,b,rel))
+assert db.execute(recursive).fetchall() == [('Lucy',)]
+db.execute("UPDATE vertices SET label='Location' WHERE vertex_id=7")
+assert not db.execute(recursive).fetchall()

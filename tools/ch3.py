@@ -133,3 +133,32 @@ for y,rel,names in [(148,'BORN_IN',['Idaho','United States']),(417,'LIVES_IN',['
     vertex(1372,y,364,names[-1],sea)
 t(1004,541,'London > England > United Kingdom > Europe',32,ink)
 save('03-09')
+
+# V-03-10-A: reverse traversal and intersection, using Figure 3-6.
+start(560)
+for x, label in [(215,'محدوده'),(600,'مکان'),(998,'افراد'),(1410,'اشتراک')]:
+    t(x,70,label,40,sea)
+for y, region, place, people, edge in [(193,'United States','Idaho','Lucy','born_in'),(419,'Europe','London','Lucy, Alain','lives_in')]:
+    vertex(215,y,358,region)
+    vertex(600,y,248,place)
+    vertex(998,y,270,people,sea)
+    arrow(395,474,y)
+    arrow(726,862,y)
+    t(795,y-42,edge,26)
+    c.D.line((1134,y,1202,306),ink,6)
+arrow(1202,1276,306,ink)
+vertex(1410,306,260,'Lucy',orange)
+t(800,521,'از محدوده به مکان، یال‌های ورودی را در جهت عکس دنبال می‌کنیم.',32)
+save('03-10')
+
+# V-03-11-A: literal versus a reference to another vertex.
+start(500)
+for x,name in [(216,'نهاد'),(740,'محمول'),(1300,'مفعول')]:
+    t(x,57,name,40,ink)
+for y,pred,obj,note,col in [(185,'birthYear','1989','مقدار عددی',orange),(385,'marriedTo','alain','رأس دیگر',sea)]:
+    vertex(216,y,334,'lucy')
+    arrow(390,1080,y,col)
+    t(742,y-44,pred,38,col)
+    vertex(1300,y,412,obj,col)
+    t(1300,y+86,note,31,col)
+save('03-11')

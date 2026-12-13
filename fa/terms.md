@@ -151,6 +151,17 @@
 |<span dir="ltr">Head Vertex</span>|رأس مقصد|
 |<span dir="ltr">Hypergraph</span>|ابرگراف|
 |<span dir="ltr">Cypher</span>|زبان پرس‌وجوی گراف‌های ویژگی‌دار|
+|<span dir="ltr">Recursive Common Table Expression</span>|عبارت جدولی مشترک بازگشتی|
+|<span dir="ltr">GQL</span>|زبان پرس‌وجوی گراف|
+|<span dir="ltr">Subject</span>|نهاد سه‌تایی|
+|<span dir="ltr">Predicate</span>|محمول سه‌تایی|
+|<span dir="ltr">Object</span>|مفعول سه‌تایی|
+|<span dir="ltr">Turtle</span>|قالب متنی برای بیان سه‌تایی‌ها|
+|<span dir="ltr">Semantic Web</span>|وب معنایی|
+|<span dir="ltr">RDF</span>|چارچوب توصیف منابع|
+|<span dir="ltr">URI</span>|شناسهٔ یکنواخت منبع|
+|<span dir="ltr">Namespace</span>|فضای نام|
+|<span dir="ltr">SPARQL</span>|زبان پرس‌وجو از داده‌های <span dir="ltr">RDF</span>|
 
 > مثال مترجم   •   تفاوت تقسیم داده و تکثیر آن
 
@@ -163,6 +174,6 @@
 
 ---
 
-[بخش قبل](03/09.md) · [فهرست کتاب](README.md)
+[بخش قبل](03/11.md) · [فهرست کتاب](README.md)
 
 </div>

@@ -165,3 +165,14 @@ Tail Vertex,رأس مبدأ,03-08,draft
 Head Vertex,رأس مقصد,03-08,draft
 Hypergraph,ابرگراف,03-08,draft
 Cypher,زبان پرس‌وجوی گراف‌های ویژگی‌دار,03-09,draft
+Recursive Common Table Expression,عبارت جدولی مشترک بازگشتی,03-10,draft
+GQL,زبان پرس‌وجوی گراف,03-10,draft
+Subject,نهاد سه‌تایی,03-11,draft
+Predicate,محمول سه‌تایی,03-11,draft
+Object,مفعول سه‌تایی,03-11,draft
+Turtle,قالب متنی برای بیان سه‌تایی‌ها,03-11,draft
+Semantic Web,وب معنایی,03-11,draft
+RDF,چارچوب توصیف منابع,03-11,draft
+URI,شناسهٔ یکنواخت منبع,03-11,draft
+Namespace,فضای نام,03-11,draft
+SPARQL,زبان پرس‌وجو از داده‌های RDF,03-11,draft
