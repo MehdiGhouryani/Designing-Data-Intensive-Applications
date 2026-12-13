@@ -25,6 +25,8 @@ jobs:
           python tools/ch4_extra.py
       - name: Generate chapter five illustrations
         run: python tools/ch5.py
+      - name: Generate chapter six illustrations
+        run: python tools/ch6.py
       - name: Normalize reading direction and navigation
         run: |
           python tools/rtl.py
@@ -52,4 +54,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Build updated Persian reading editions"
-          file_pattern: "editions/* figures/04-*.png figures/05-*.png editorial/PROGRESS.md fa/README.md fa/04/*.md fa/05/*.md fa/terms.md README.md"
+          file_pattern: "editions/* figures/04-*.png figures/05-*.png figures/06-*.png editorial/PROGRESS.md fa/README.md fa/04/*.md fa/05/*.md fa/06/*.md fa/terms.md README.md"

@@ -292,3 +292,32 @@ assert all(messages == ["event-1"] for messages in topic_subscribers.values())
 actor_states = {"account-A": 10, "account-B": 20}
 actor_states["account-A"] += 5
 assert actor_states == {"account-A": 15, "account-B": 20}
+
+
+# Chapter 6: replaying a replication log produces the same follower state.
+leader_state = {"profile_image": "new.png", "user_id": 1234}
+replication_log = [
+    ("set", "profile_image", "new.png"),
+    ("set", "user_id", 1234),
+]
+follower_state = {}
+for operation, key, value in replication_log:
+    if operation == "set":
+        follower_state[key] = value
+assert follower_state == leader_state
+
+# A semisynchronous write is acknowledged only after the synchronous follower confirms.
+leader_write = {"value": 7, "acknowledged": False}
+sync_follower = {"value": None, "received": False}
+sync_follower["value"] = leader_write["value"]
+sync_follower["received"] = True
+leader_write["acknowledged"] = sync_follower["received"]
+assert leader_write["acknowledged"] and sync_follower["value"] == 7
+
+# A conditional write (compare-and-set) succeeds only for the expected current value.
+def compare_and_set(current, expected, replacement):
+    return (replacement, True) if current == expected else (current, False)
+new_value, changed = compare_and_set(3, 3, 4)
+assert changed and new_value == 4
+same_value, changed = compare_and_set(3, 2, 4)
+assert not changed and same_value == 3

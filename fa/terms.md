@@ -502,6 +502,54 @@
 |<span dir="ltr">Publisher</span>|فرایندی که پیام را در یک موضوع منتشر می‌کند|
 |<span dir="ltr">Consumer</span>|فرایندی که پیام را از صف یا موضوع دریافت می‌کند|
 
+## تکثیر و ذخیره‌سازی توزیع‌شده
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Leader</span>|گره‌ای که نوشتن‌ها را می‌پذیرد و تغییرها را برای پیروها می‌فرستد|
+|<span dir="ltr">Follower</span>|نسخه‌ای که تغییرها را از رهبر دریافت و اعمال می‌کند|
+|<span dir="ltr">Leader-Based Replication</span>|روشی که در آن همهٔ نوشتن‌ها ابتدا به یک رهبر فرستاده می‌شوند|
+|<span dir="ltr">Primary-Backup Replication</span>|نام دیگر تکثیر رهبرمحور با یک گرهٔ اصلی و نسخه‌های پشتیبان|
+|<span dir="ltr">Replication Log</span>|گزارشی از تغییرهای داده که برای به‌روزرسانی نسخه‌های پیرو فرستاده می‌شود|
+|<span dir="ltr">Change Stream</span>|جریانی از تغییرهای ثبت‌شده در پایگاه داده|
+|<span dir="ltr">Synchronous Replication</span>|تکثیری که رهبر پیش از تأیید نوشتن منتظر دریافت تأیید پیرو می‌ماند|
+|<span dir="ltr">Asynchronous Replication</span>|تکثیری که رهبر بدون انتظار برای تأیید پیرو ادامه می‌دهد|
+|<span dir="ltr">Semisynchronous Replication</span>|پیکربندی‌ای با دست‌کم یک پیروی همگام و پیروهای ناهمگام دیگر|
+|<span dir="ltr">Quorum</span>|تعداد حداقلی نسخه‌ها که باید برای تأیید یک عملیات مشارکت کنند|
+|<span dir="ltr">Replication Lag</span>|فاصلهٔ زمانی یا حجمی میان وضعیت رهبر و پیرو|
+|<span dir="ltr">Log Sequence Number</span>|موقعیت یک تغییر در گزارش ثبت تراکنش یا تکثیر|
+|<span dir="ltr">LSN</span>|مخفف Log Sequence Number|
+|<span dir="ltr">Binary Log</span>|گزارش باینری تغییرهای پایگاه داده در MySQL|
+|<span dir="ltr">GTID</span>|شناسهٔ سراسری تراکنش برای شناسایی تغییرهای تکثیرشده|
+|<span dir="ltr">Catch-up Recovery</span>|بازیابی پیرو با دریافت و اعمال تغییرهایی که از زمان تصویر اولیه رخ داده‌اند|
+|<span dir="ltr">Failover</span>|انتقال نقش رهبر به گرهٔ دیگری پس از خرابی رهبر فعلی|
+|<span dir="ltr">Backup</span>|نسخه‌ای از داده برای بازگردانی وضعیت گذشته|
+|<span dir="ltr">Disaster Recovery</span>|فرایند بازگردانی سرویس و داده پس از خرابی گسترده|
+|<span dir="ltr">Conditional Write</span>|نوشتنی که فقط در صورت برقرار بودن شرط مشخص انجام می‌شود|
+|<span dir="ltr">Compare-and-Set</span>|عملیاتی که مقدار را فقط در صورت برابر بودن مقدار فعلی با مقدار مورد انتظار تغییر می‌دهد|
+|<span dir="ltr">Multi-Region</span>|استقرار یا تکثیر داده در چند منطقهٔ جغرافیایی|
+|<span dir="ltr">Read Replica</span>|نسخه‌ای از پایگاه داده که برای پاسخ‌گویی به خواندن‌ها استفاده می‌شود|
+|<span dir="ltr">Oracle Data Guard</span>|فناوری تکثیر و آماده‌به‌کاری پایگاه دادهٔ Oracle|
+|<span dir="ltr">SQL Server Always On</span>|قابلیت دسترس‌پذیری بالا و تکثیر در SQL Server|
+|<span dir="ltr">DRBD</span>|سامانهٔ تکثیر دستگاه‌های بلوکی در لینوکس|
+|<span dir="ltr">Raft</span>|الگوریتم اجماع مبتنی بر رهبر برای تکثیر وضعیت|
+|<span dir="ltr">WAL-G</span>|ابزار بایگانی گزارش و پشتیبان‌گیری از پایگاه‌های داده|
+|<span dir="ltr">Litestream</span>|ابزار تکثیر و پشتیبان‌گیری SQLite با ذخیره‌سازی ابری|
+|<span dir="ltr">Amazon S3</span>|سرویس ذخیره‌سازی شیءگرای آمازون|
+|<span dir="ltr">Google Cloud Storage</span>|سرویس ذخیره‌سازی شیءگرای گوگل|
+|<span dir="ltr">Azure Blob Storage</span>|سرویس ذخیره‌سازی شیءگرای مایکروسافت|
+|<span dir="ltr">Amazon EBS</span>|سرویس ذخیره‌سازی بلوکی برای ماشین‌های مجازی AWS|
+|<span dir="ltr">FUSE</span>|رابطی برای پیاده‌سازی سیستم فایل در فضای کاربر|
+|<span dir="ltr">POSIX</span>|استاندارد رابط‌های سیستم‌عامل‌های شبه‌یونیکس|
+|<span dir="ltr">Iceberg</span>|قالب باز جدول برای داده‌های تحلیلی در ذخیره‌سازهای شیءگرا|
+|<span dir="ltr">Zero-Disk Architecture</span>|معماری‌ای که ذخیره‌سازی پایدار را به فضای شیءگرا می‌سپارد و دیسک محلی را فقط برای حافظهٔ نهان به کار می‌برد|
+|<span dir="ltr">WarpStream</span>|سامانهٔ سازگار با Kafka بر پایهٔ ذخیره‌سازی شیءگرا|
+|<span dir="ltr">Confluent Freight</span>|سامانهٔ جریان رویداد سازگار با Kafka بر پایهٔ ذخیره‌سازی ابری|
+|<span dir="ltr">Bufstream</span>|سامانهٔ جریان رویداد سازگار با Kafka از شرکت Buf|
+|<span dir="ltr">Redpanda Serverless</span>|نسخهٔ بدون‌سرور Redpanda با معماری ذخیره‌سازی شیءگرا|
+|<span dir="ltr">Turbopuffer</span>|موتور جست‌وجوی برداری بومی ابر|
+|<span dir="ltr">Safekeepers</span>|خدمت ذخیره‌سازی گزارش پیش‌نوشت در معماری Neon|
+
 <!-- reader-nav -->
 
 ---
