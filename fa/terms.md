@@ -518,8 +518,8 @@
 |<span dir="ltr">Quorum</span>|تعداد حداقلی نسخه‌ها که باید برای تأیید یک عملیات مشارکت کنند|
 |<span dir="ltr">Replication Lag</span>|فاصلهٔ زمانی یا حجمی میان وضعیت رهبر و پیرو|
 |<span dir="ltr">Log Sequence Number</span>|موقعیت یک تغییر در گزارش ثبت تراکنش یا تکثیر|
-|<span dir="ltr">LSN</span>|مخفف Log Sequence Number|
-|<span dir="ltr">Binary Log</span>|گزارش باینری تغییرهای پایگاه داده در MySQL|
+|<span dir="ltr">LSN</span>|مخفف <span dir="ltr">Log Sequence Number</span>|
+|<span dir="ltr">Binary Log</span>|گزارش باینری تغییرهای پایگاه داده در <span dir="ltr">MySQL</span>|
 |<span dir="ltr">GTID</span>|شناسهٔ سراسری تراکنش برای شناسایی تغییرهای تکثیرشده|
 |<span dir="ltr">Catch-up Recovery</span>|بازیابی پیرو با دریافت و اعمال تغییرهایی که از زمان تصویر اولیه رخ داده‌اند|
 |<span dir="ltr">Failover</span>|انتقال نقش رهبر به گرهٔ دیگری پس از خرابی رهبر فعلی|
@@ -529,31 +529,31 @@
 |<span dir="ltr">Compare-and-Set</span>|عملیاتی که مقدار را فقط در صورت برابر بودن مقدار فعلی با مقدار مورد انتظار تغییر می‌دهد|
 |<span dir="ltr">Multi-Region</span>|استقرار یا تکثیر داده در چند منطقهٔ جغرافیایی|
 |<span dir="ltr">Read Replica</span>|نسخه‌ای از پایگاه داده که برای پاسخ‌گویی به خواندن‌ها استفاده می‌شود|
-|<span dir="ltr">Oracle Data Guard</span>|فناوری تکثیر و آماده‌به‌کاری پایگاه دادهٔ Oracle|
-|<span dir="ltr">SQL Server Always On</span>|قابلیت دسترس‌پذیری بالا و تکثیر در SQL Server|
+|<span dir="ltr">Oracle Data Guard</span>|فناوری تکثیر و آماده‌به‌کاری پایگاه دادهٔ <span dir="ltr">Oracle</span>|
+|<span dir="ltr">SQL Server Always On</span>|قابلیت دسترس‌پذیری بالا و تکثیر در <span dir="ltr">SQL Server</span>|
 |<span dir="ltr">DRBD</span>|سامانهٔ تکثیر دستگاه‌های بلوکی در لینوکس|
 |<span dir="ltr">Raft</span>|الگوریتم اجماع مبتنی بر رهبر برای تکثیر وضعیت|
 |<span dir="ltr">WAL-G</span>|ابزار بایگانی گزارش و پشتیبان‌گیری از پایگاه‌های داده|
-|<span dir="ltr">Litestream</span>|ابزار تکثیر و پشتیبان‌گیری SQLite با ذخیره‌سازی ابری|
+|<span dir="ltr">Litestream</span>|ابزار تکثیر و پشتیبان‌گیری <span dir="ltr">SQLite</span> با ذخیره‌سازی ابری|
 |<span dir="ltr">Amazon S3</span>|سرویس ذخیره‌سازی شیءگرای آمازون|
 |<span dir="ltr">Google Cloud Storage</span>|سرویس ذخیره‌سازی شیءگرای گوگل|
 |<span dir="ltr">Azure Blob Storage</span>|سرویس ذخیره‌سازی شیءگرای مایکروسافت|
-|<span dir="ltr">Amazon EBS</span>|سرویس ذخیره‌سازی بلوکی برای ماشین‌های مجازی AWS|
+|<span dir="ltr">Amazon EBS</span>|سرویس ذخیره‌سازی بلوکی برای ماشین‌های مجازی <span dir="ltr">AWS</span>|
 |<span dir="ltr">FUSE</span>|رابطی برای پیاده‌سازی سیستم فایل در فضای کاربر|
 |<span dir="ltr">POSIX</span>|استاندارد رابط‌های سیستم‌عامل‌های شبه‌یونیکس|
 |<span dir="ltr">Iceberg</span>|قالب باز جدول برای داده‌های تحلیلی در ذخیره‌سازهای شیءگرا|
 |<span dir="ltr">Zero-Disk Architecture</span>|معماری‌ای که ذخیره‌سازی پایدار را به فضای شیءگرا می‌سپارد و دیسک محلی را فقط برای حافظهٔ نهان به کار می‌برد|
-|<span dir="ltr">WarpStream</span>|سامانهٔ سازگار با Kafka بر پایهٔ ذخیره‌سازی شیءگرا|
-|<span dir="ltr">Confluent Freight</span>|سامانهٔ جریان رویداد سازگار با Kafka بر پایهٔ ذخیره‌سازی ابری|
-|<span dir="ltr">Bufstream</span>|سامانهٔ جریان رویداد سازگار با Kafka از شرکت Buf|
-|<span dir="ltr">Redpanda Serverless</span>|نسخهٔ بدون‌سرور Redpanda با معماری ذخیره‌سازی شیءگرا|
+|<span dir="ltr">WarpStream</span>|سامانهٔ سازگار با <span dir="ltr">Kafka</span> بر پایهٔ ذخیره‌سازی شیءگرا|
+|<span dir="ltr">Confluent Freight</span>|سامانهٔ جریان رویداد سازگار با <span dir="ltr">Kafka</span> بر پایهٔ ذخیره‌سازی ابری|
+|<span dir="ltr">Bufstream</span>|سامانهٔ جریان رویداد سازگار با <span dir="ltr">Kafka</span> از شرکت <span dir="ltr">Buf</span>|
+|<span dir="ltr">Redpanda Serverless</span>|نسخهٔ بدون‌سرور <span dir="ltr">Redpanda</span> با معماری ذخیره‌سازی شیءگرا|
 |<span dir="ltr">Turbopuffer</span>|موتور جست‌وجوی برداری بومی ابر|
-|<span dir="ltr">Safekeepers</span>|خدمت ذخیره‌سازی گزارش پیش‌نوشت در معماری Neon|
+|<span dir="ltr">Safekeepers</span>|خدمت ذخیره‌سازی گزارش پیش‌نوشت در معماری <span dir="ltr">Neon</span>|
 
 <!-- reader-nav -->
 
 ---
 
-[بخش قبل](05/12.md) · [فهرست کتاب](README.md)
+[بخش قبل](06/03.md) · [فهرست کتاب](README.md)
 
 </div>
