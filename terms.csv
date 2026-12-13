@@ -51,3 +51,16 @@ DBA,مدیر پایگاه داده,01-08,draft
 Sysadmin,مدیر سیستم,01-08,draft
 DevOps,رویکرد مسئولیت مشترک توسعه و عملیات,01-08,draft
 SRE,مهندس قابلیت اطمینان سایت,01-08,draft
+Distributed System,سیستم توزیع‌شده,01-09,draft
+Node,گره,01-09,draft
+Elasticity,انعطاف‌پذیری منابع,01-09,draft
+Timeout,پایان مهلت انتظار,01-10,draft
+Observability,مشاهده‌پذیری,01-10,draft
+Tracing,ردیابی,01-10,draft
+SOA,معماری سرویس‌گرا,01-11,draft
+Microservices,ریزسرویس‌ها,01-11,draft
+Serverless,رایانش بدون سرور,01-11,draft
+FaaS,تابع به‌عنوان خدمت,01-11,draft
+HPC,رایانش با کارایی بالا,01-12,draft
+Checkpoint,نقطهٔ بازیابی,01-12,draft
+Data Minimization,کمینه‌سازی داده,01-13,draft

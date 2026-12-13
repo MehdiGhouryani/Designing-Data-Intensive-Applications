@@ -6,7 +6,11 @@ def manuscript():
     files = ['fa/preface.md', *sorted(Path('fa').glob('[0-9][0-9]/*.md')), 'fa/terms.md']
     for path in files:
         for line in Path(path).read_text().splitlines():
+            line=re.sub(r'[\u200f\u2066\u2069]', '',line)
             if not line.strip() or line.startswith('|---'):
+                continue
+            if Path(path).name=='references.md' and line.startswith('['):
+                yield '^'+line
                 continue
             if line.startswith('!['):
                 alt, img = line[2:-1].split('](')
@@ -45,8 +49,9 @@ def put(p,t,z=11.5,c='203550',b=False,l=False):
   pr=r._r.get_or_add_rPr();pr.rFonts.set(qn('w:cs'),'Noto Naskh Arabic');tag(pr,'szCs',val=int(z*2))
   if b:tag(pr,'bCs')
   if not en:tag(pr,'rtl')
+  else:tag(pr,'rtl',val='0')
 put(s.header.paragraphs[0],'طراحی برنامه‌های داده‌محور      /      ویرایش دوم                                        دفتر  ۰۱',10,'087972',True)
-p=s.footer.paragraphs[0];put(p,'برگردان فارسی      •      پیشگفتار و آغاز فصل اول                  /      ',10,'087972');tag(p._p,'fldSimple',instr='PAGE')
+p=s.footer.paragraphs[0];put(p,'برگردان فارسی      •      پیشگفتار و فصل اول                  /      ',10,'087972');tag(p._p,'fldSimple',instr='PAGE')
 table=None
 for line in manuscript():
  a=line[0];t=line[1:].strip()
@@ -60,6 +65,11 @@ for line in manuscript():
    put(cell.paragraphs[0],x,10.5,'FFFFFF' if head else '173750',head)
   continue
  table=None;p=d.add_paragraph()
+ if a=='^':
+  r=p.add_run(t);r.font.name='DejaVu Sans';r.font.size=Pt(9.5)
+  p.paragraph_format.keep_together=True
+  p.paragraph_format.space_after=Pt(8)
+  continue
  if a=='~':
   file, alt=t.split('|')
   shape=p.add_run().add_picture(file,width=Cm(12 if file.endswith('01-03.png') else 15.7))
