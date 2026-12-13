@@ -7,8 +7,8 @@ import unittest
 
 
 class Editions(unittest.TestCase):
-    def test_chapters_three_and_four(self):
-        pages = sorted(Path('fa').glob('0[34]/*.md'))
+    def test_illustrated_chapters(self):
+        pages = sorted(Path('fa').glob('0[345]/*.md'))
         figures = [alt for page in pages for alt in
                    re.findall(r'!\[([^\]]+)\]\(', page.read_text())]
         for suffix in ('', '-mobile'):
@@ -22,7 +22,7 @@ class Editions(unittest.TestCase):
                 # Standard editions put glossary terms in table cells.
                 body = [p.text for p in doc.paragraphs]
                 body.extend(cell.text for table in doc.tables for row in table.rows for cell in row.cells)
-                for name in ('ChatApp', 'EventStoreDB', 'TileDB', 'Exploratorium', 'handiwork', 'SlateDB', 'handheld', 'fsync', 'NVMe', 'vacuum', 'gkm929', 'InnoDB', 'Postgres', 'Memcached', 'VoltDB', 'SingleStore', 'TimesTen', 'RAMCloud', 'Redis', 'Couchbase', 'HTAP', 'Polaris', 'Nimble', 'Parquet', 'ORC', 'Lance', 'DuckDB', 'Pinot', 'Druid', 'InfluxDB', 'TimescaleDB', 'Bigtable', 'Accumulo', 'HBase', 'Pandas', 'NumPy', 'Roaring', 'LLVM', 'JVM', 'SIMD', 'Materialize', 'OLAP', 'COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'net_price', 'Materialized View', 'Virtual View', 'Materialized Aggregate', 'Data Cube', 'OLAP Cube', 'Materialized View Maintenance', 'Aggregate Function', 'PostGIS', 'PostgreSQL', 'R-tree', 'BKD-tree', 'Space-filling Curve', 'latitude', 'longitude', 'RGB', 'Lucene', 'Elasticsearch', 'Solr', 'PostgreSQL', 'GIN', 'JSON', 'Trigrams', 'Levenshtein Automaton', 'Edit Distance', 'Full-Text Search', 'Inverted Index', 'Word2Vec', 'BERT', 'GPT', 'Faiss', 'pgvector', 'HNSW', 'IVF', 'Cosine Similarity', 'Euclidean Distance', 'Vector Embedding', 'Retrieval-Augmented Generation', 'LLM', 'OLTP', 'OLAP', 'RocksDB', 'Cassandra', 'ScyllaDB', 'B-Tree'):
+                for name in ('FlatBuffers', 'Kryo', 'Backward Compatibility', 'Forward Compatibility', 'TPAMI.2018.2889473', 'ChatApp', 'EventStoreDB', 'TileDB', 'Exploratorium', 'handiwork', 'SlateDB', 'handheld', 'fsync', 'NVMe', 'vacuum', 'gkm929', 'InnoDB', 'Postgres', 'Memcached', 'VoltDB', 'SingleStore', 'TimesTen', 'RAMCloud', 'Redis', 'Couchbase', 'HTAP', 'Polaris', 'Nimble', 'Parquet', 'ORC', 'Lance', 'DuckDB', 'Pinot', 'Druid', 'InfluxDB', 'TimescaleDB', 'Bigtable', 'Accumulo', 'HBase', 'Pandas', 'NumPy', 'Roaring', 'LLVM', 'JVM', 'SIMD', 'Materialize', 'OLAP', 'COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'net_price', 'Materialized View', 'Virtual View', 'Materialized Aggregate', 'Data Cube', 'OLAP Cube', 'Materialized View Maintenance', 'Aggregate Function', 'PostGIS', 'PostgreSQL', 'R-tree', 'BKD-tree', 'Space-filling Curve', 'latitude', 'longitude', 'RGB', 'Lucene', 'Elasticsearch', 'Solr', 'PostgreSQL', 'GIN', 'JSON', 'Trigrams', 'Levenshtein Automaton', 'Edit Distance', 'Full-Text Search', 'Inverted Index', 'Word2Vec', 'BERT', 'GPT', 'Faiss', 'pgvector', 'HNSW', 'IVF', 'Cosine Similarity', 'Euclidean Distance', 'Vector Embedding', 'Retrieval-Augmented Generation', 'LLM', 'OLTP', 'OLAP', 'RocksDB', 'Cassandra', 'ScyllaDB', 'B-Tree'):
                     self.assertIn(name, pdf)
                     self.assertTrue(any(name in line for line in body), name)
 

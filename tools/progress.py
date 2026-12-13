@@ -72,3 +72,6 @@ assert list(map(int,re.findall(r'^\[(\d+)\]',refs,re.M)))==list(range(1,63))
 images = [str((p.parent / src).resolve()) for p in Path('fa').rglob('*.md')
           for src in re.findall(r'^!\[.*?\]\(([^)]+)\)',p.read_text(),re.M)]
 assert set(images)=={str(p.resolve()) for p in Path('figures').glob('*.png')}
+
+refs4 = Path('fa/04/references.md').read_text()
+assert list(map(int, re.findall(r'^\[(\d+)\]', refs4, re.M))) == list(range(1, 105))

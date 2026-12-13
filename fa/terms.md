@@ -295,7 +295,7 @@
 |<span dir="ltr">Data Cube</span>|شبکه‌ای از مقدارهای تجمیع‌شده بر اساس چند بُعد|
 |<span dir="ltr">OLAP Cube</span>|مکعب داده برای تحلیل و تجمیع چندبُعدی|
 |<span dir="ltr">Materialized View Maintenance</span>|فرایند به‌روز نگه داشتن نمای مادی‌شده پس از تغییر دادهٔ اصلی|
-|<span dir="ltr">Aggregate Function</span>|تابعی مانند SUM یا COUNT که چند مقدار را به یک نتیجه تبدیل می‌کند|
+|<span dir="ltr">Aggregate Function</span>|تابعی مانند <span dir="ltr">SUM</span> یا <span dir="ltr">COUNT</span> که چند مقدار را به یک نتیجه تبدیل می‌کند|
 |<span dir="ltr">Precomputation</span>|محاسبهٔ نتیجه پیش از زمان درخواست برای استفادهٔ دوباره|
 
 ## نمایه‌های چندبُعدی و مکانی
@@ -324,7 +324,7 @@
 |<span dir="ltr">Edit Distance</span>|کمترین تعداد درج و حذف و جایگزینی برای تبدیل یک رشته به رشتهٔ دیگر|
 |<span dir="ltr">Finite State Automaton</span>|مدل محاسباتی متناهی برای تشخیص دنباله‌های نویسه‌ای|
 |<span dir="ltr">Levenshtein Automaton</span>|خودکاری برای جست‌وجوی واژه‌ها در فاصلهٔ ویرایشی مشخص|
-|<span dir="ltr">GIN Index</span>|نوعی نمایهٔ معکوس در PostgreSQL برای فهرست‌های شناسه و داده‌های چندمقداری|
+|<span dir="ltr">GIN Index</span>|نوعی نمایهٔ معکوس در <span dir="ltr">PostgreSQL</span> برای فهرست‌های شناسه و داده‌های چندمقداری|
 |<span dir="ltr">Tokenization</span>|تقسیم متن به واژه‌ها یا واحدهای قابل جست‌وجو|
 
 ## جست‌وجوی معنایی و نمایه‌های برداری
@@ -340,19 +340,34 @@
 |<span dir="ltr">Flat Index</span>|نمایه‌ای که برای جست‌وجو همهٔ بردارها را بررسی می‌کند|
 |<span dir="ltr">Inverted File Index</span>|نمایه‌ای که فضای برداری را به بخش‌هایی با مرکز خوشه تقسیم می‌کند|
 |<span dir="ltr">Centroid</span>|مرکز یک خوشه از بردارها در فضای برداری|
-|<span dir="ltr">Probe</span>|تعداد بخش‌هایی از نمایهٔ IVF که هنگام جست‌وجو بررسی می‌شوند|
+|<span dir="ltr">Probe</span>|تعداد بخش‌هایی از نمایهٔ <span dir="ltr">IVF</span> که هنگام جست‌وجو بررسی می‌شوند|
 |<span dir="ltr">HNSW</span>|نمایهٔ گرافی چندلایه برای جست‌وجوی تقریبی نزدیک‌ترین بردارها|
 |<span dir="ltr">Multimodal Model</span>|مدلی که می‌تواند بیش از یک نوع داده مانند متن و تصویر را پردازش کند|
 |<span dir="ltr">Retrieval-Augmented Generation</span>|ترکیب بازیابی اطلاعات با تولید متن توسط مدل زبانی|
 |<span dir="ltr">Faiss</span>|کتابخانه‌ای برای جست‌وجو و نمایه‌سازی بردارها|
-|<span dir="ltr">pgvector</span>|افزونهٔ PostgreSQL برای ذخیره و جست‌وجوی بردارها|
+|<span dir="ltr">pgvector</span>|افزونهٔ <span dir="ltr">PostgreSQL</span> برای ذخیره و جست‌وجوی بردارها|
 |<span dir="ltr">Word2Vec</span>|مدلی برای تولید نمایش برداری واژه‌ها|
 |<span dir="ltr">BERT</span>|مدل زبانی مبتنی بر شبکهٔ عصبی برای درک متن|
+
+## کدگذاری و تکامل
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Staged Rollout</span>|استقرار مرحله‌ای|
+|<span dir="ltr">Backward Compatibility</span>|توانایی کد جدید در خواندن دادهٔ قدیمی|
+|<span dir="ltr">Forward Compatibility</span>|توانایی کد قدیمی در خواندن دادهٔ جدید|
+|<span dir="ltr">RPC</span>|فراخوانی رویه از راه دور|
+|<span dir="ltr">Encoding</span>|کدگذاری بازنمایی درون حافظه به دنبالهٔ بایت‌ها|
+|<span dir="ltr">Decoding</span>|کدگشایی دنبالهٔ بایت‌ها به بازنمایی درون حافظه|
+|<span dir="ltr">Serialization</span>|نام دیگر کدگذاری در بحث قالب داده|
+|<span dir="ltr">Marshaling</span>|تبدیل داده به قالب مناسب انتقال|
+|<span dir="ltr">Deserialization</span>|بازسازی داده از نمایش کدگذاری‌شده|
+|<span dir="ltr">Zero-copy</span>|استفاده از داده بدون کپی جداگانه|
 
 <!-- reader-nav -->
 
 ---
 
-[بخش قبل](04/09.md) · [فهرست کتاب](README.md)
+[بخش قبل](05/02.md) · [فهرست کتاب](README.md)
 
 </div>
