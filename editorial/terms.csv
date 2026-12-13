@@ -140,3 +140,17 @@ Many-to-One,چندبه‌یک,03-04,draft
 Many-to-Many,چندبه‌چند,03-04,draft
 Join Table,جدول واسط,03-04,draft
 Secondary Index,نمایهٔ ثانویه,03-04,draft
+Star Schema,طرح‌وارهٔ ستاره‌ای,03-05,draft
+Snowflake Schema,طرح‌وارهٔ دانه‌برفی,03-05,draft
+Dimensional Modeling,مدل‌سازی بُعدی,03-05,draft
+OBT,یک جدول بزرگ,03-05,draft
+Fact Table,جدول واقعیت‌ها,03-05,draft
+Dimension Table,جدول بُعد,03-05,draft
+SKU,کد شناسایی کالا در انبار,03-05,draft
+Shredding,تقسیم ساختار سند میان چند جدول,03-06,draft
+Fractional Indexing,تعیین جایگاه با اعداد کسری,03-06,draft
+Schemaless,بدون طرح‌وارهٔ اجباری,03-06,draft
+Schema-on-read,تفسیر ساختار هنگام خواندن,03-06,draft
+Schema-on-write,اعمال طرح‌واره هنگام نوشتن,03-06,draft
+Wide-column,ستون‌گسترده,03-06,draft
+Nonsimple Domains,دامنه‌های غیرساده,03-06,draft

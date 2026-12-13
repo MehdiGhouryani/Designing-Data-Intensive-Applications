@@ -73,13 +73,35 @@ save("03-03")
 
 
 
-# Optional local source for the four numbered figures. Never store the book here.
+# Optional local source for the numbered figures. Never store the book here.
 if __name__ == "__main__":
     import sys
     if len(sys.argv)==2:
         import fitz
         with fitz.open(sys.argv[1]) as book:
-            for name,index in [('02',93),('02-tree',94),('04',99),('04-doc',100)]:
+            for name,index in [('02',93),('02-tree',94),('04',99),('04-doc',100),('05',101)]:
                 page=book[index]
                 art=max(page.get_image_info(),key=lambda a:a['width'])
                 page.get_pixmap(clip=art['bbox'],matrix=fitz.Matrix(4,4)).save('figures/03-'+name+'.png')
+
+# V-03-06-A: sum animals, not observations.
+start(584)
+for x,w,name in [(32,584,'مشاهده‌ها'),(700,385,'فقط کوسه‌ها'),(1180,389,'جمع ماهانه')]:
+    box(x,20,w,90,ink)
+    t(x+w//2,65,name,38,white)
+for i,(day,label) in enumerate([('Jan 03','۲ کوسه'),('Jan 10','۴ دلفین'),('Jan 21','۳ کوسه'),('Feb 02','۱ کوسه')]):
+    y=182+i*110
+    box(32,y-44,584,88,white)
+    t(175,y,day,36)
+    t(446,y,label,38)
+    arrow(623,688,y,orange if i==1 else sea)
+    box(700,y-44,385,88,sand if i==1 else mint)
+    t(892,y,['۲','حذف','۳','۱'][i],39,orange if i==1 else sea)
+for y in [182,402,512]:
+    end=292 if y<500 else y
+    c.D.line((1086,y,1130,y,1130,end),sea,5)
+    arrow(1130,1176,end,sea)
+for y,s in [(292,'ژانویه   ۵ کوسه'),(512,'فوریه   ۱ کوسه')]:
+    box(1180,y-47,389,94,sea)
+    t(1375,y,s,37,white)
+save("03-06")

@@ -121,6 +121,20 @@
 |<span dir="ltr">Many-to-Many</span>|چندبه‌چند|
 |<span dir="ltr">Join Table</span>|جدول واسط|
 |<span dir="ltr">Secondary Index</span>|نمایهٔ ثانویه|
+|<span dir="ltr">Star Schema</span>|طرح‌وارهٔ ستاره‌ای|
+|<span dir="ltr">Snowflake Schema</span>|طرح‌وارهٔ دانه‌برفی|
+|<span dir="ltr">Dimensional Modeling</span>|مدل‌سازی بُعدی|
+|<span dir="ltr">OBT</span>|یک جدول بزرگ|
+|<span dir="ltr">Fact Table</span>|جدول واقعیت‌ها|
+|<span dir="ltr">Dimension Table</span>|جدول بُعد|
+|<span dir="ltr">SKU</span>|کد شناسایی کالا در انبار|
+|<span dir="ltr">Shredding</span>|تقسیم ساختار سند میان چند جدول|
+|<span dir="ltr">Fractional Indexing</span>|تعیین جایگاه با اعداد کسری|
+|<span dir="ltr">Schemaless</span>|بدون طرح‌وارهٔ اجباری|
+|<span dir="ltr">Schema-on-read</span>|تفسیر ساختار هنگام خواندن|
+|<span dir="ltr">Schema-on-write</span>|اعمال طرح‌واره هنگام نوشتن|
+|<span dir="ltr">Wide-column</span>|ستون‌گسترده|
+|<span dir="ltr">Nonsimple Domains</span>|دامنه‌های غیرساده|
 
 > مثال مترجم   •   تفاوت تقسیم داده و تکثیر آن
 
@@ -133,6 +147,6 @@
 
 ---
 
-[بخش قبل](03/04.md) · [فهرست کتاب](README.md)
+[بخش قبل](03/06.md) · [فهرست کتاب](README.md)
 
 </div>
