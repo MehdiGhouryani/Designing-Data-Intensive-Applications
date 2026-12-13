@@ -352,3 +352,33 @@ assert next_replica_version >= last_seen_version
 causal_writes = ["question", "answer"]
 observed_writes = list(causal_writes)
 assert observed_writes.index("question") < observed_writes.index("answer")
+
+
+# Chapter 6: concurrent multi-leader writes and deterministic conflict resolution.
+leader_a = {"title": "A"}
+leader_b = {"title": "A"}
+leader_a["title"] = "B"
+leader_b["title"] = "C"
+concurrent_siblings = {leader_a["title"], leader_b["title"]}
+assert concurrent_siblings == {"B", "C"}
+
+# Last-write-wins chooses the greatest timestamp, but silently discards the other value.
+writes = [(100, "B"), (95, "C")]
+lww_value = max(writes, key=lambda item: item[0])[1]
+assert lww_value == "B"
+
+# A convergent set merge produces the same result regardless of input order.
+def merge_sets(left, right):
+    return frozenset(left) | frozenset(right)
+assert merge_sets({"Soap", "Book"}, {"Soap", "DVD"}) == merge_sets({"Soap", "DVD"}, {"Soap", "Book"})
+
+# A CRDT-style counter combines independent increments without double-counting.
+replica_a_increments = 3
+replica_b_increments = 2
+assert replica_a_increments + replica_b_increments == 5
+
+# A simple OT index transformation accounts for an earlier insertion.
+original_insert_index = 3
+earlier_insert_index = 0
+transformed_insert_index = original_insert_index + (1 if earlier_insert_index <= original_insert_index else 0)
+assert transformed_insert_index == 4

@@ -575,6 +575,66 @@
 |<span dir="ltr">Follower Failure</span>|ازکارافتادگی نسخهٔ پیرو در سیستم تکثیر|
 |<span dir="ltr">Leader Failure</span>|ازکارافتادگی گرهٔ رهبر در سیستم تکثیر|
 
+## تکثیر چندرهبر و توپولوژی‌ها
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Multi-Leader Replication</span>|تکثیری که در آن بیش از یک گره می‌تواند نوشتن‌ها را بپذیرد|
+|<span dir="ltr">Active/Active Replication</span>|نام دیگر تکثیر چندرهبر که در آن چند رهبر هم‌زمان فعال‌اند|
+|<span dir="ltr">Bidirectional Replication</span>|تکثیری که تغییرها در هر دو جهت میان رهبران منتقل می‌شوند|
+|<span dir="ltr">Geo-Replication</span>|تکثیر داده میان مناطق جغرافیایی مختلف|
+|<span dir="ltr">Replication Topology</span>|الگوی مسیرهای ارتباطی برای انتشار تغییرها میان رهبران|
+|<span dir="ltr">Circular Topology</span>|توپولوژی‌ای که در آن هر گره تغییرها را به گرهٔ بعدی می‌فرستد|
+|<span dir="ltr">Star Topology</span>|توپولوژی‌ای با یک گرهٔ ریشه که تغییرها را به گره‌های دیگر می‌فرستد|
+|<span dir="ltr">All-to-All Topology</span>|توپولوژی‌ای که در آن هر رهبر تغییرهای خود را به همهٔ رهبران دیگر می‌فرستد|
+|<span dir="ltr">Version Vector</span>|ساختاری برای ردیابی رابطهٔ نسخه‌ها و تشخیص نوشتن‌های هم‌زمان|
+
+## همگام‌سازی و نرم‌افزار محلی‌محور
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Sync Engine</span>|کتابخانه یا سامانه‌ای برای همگام‌سازی داده میان نسخه‌های محلی و راه دور|
+|<span dir="ltr">Offline-First</span>|طراحی برنامه به‌گونه‌ای که هنگام قطع اینترنت نیز قابل استفاده بماند|
+|<span dir="ltr">Local-First Software</span>|نرم‌افزار مشارکتی‌ای که داده و قابلیت کارکرد آن به سرویس آنلاین واحد وابسته نیست|
+|<span dir="ltr">Real-Time Collaboration</span>|همکاری هم‌زمان چند کاربر روی یک سند یا دادهٔ مشترک|
+|<span dir="ltr">Netcode</span>|روش‌ها و زیرساخت همگام‌سازی وضعیت در بازی‌های چندنفره|
+|<span dir="ltr">Automerge</span>|کتابخانهٔ متن‌باز همگام‌سازی داده با CRDT|
+|<span dir="ltr">Yjs</span>|چارچوب CRDT برای همکاری بلادرنگ روی داده‌های مشترک|
+|<span dir="ltr">ShareDB</span>|چارچوب همکاری بلادرنگ مبتنی بر Operational Transformation|
+|<span dir="ltr">PouchDB</span>|پایگاه دادهٔ جاوااسکریپتی با قابلیت همگام‌سازی با CouchDB|
+|<span dir="ltr">CouchDB</span>|پایگاه دادهٔ سندی با پشتیبانی از تکثیر چندرهبر|
+|<span dir="ltr">Google Firestore</span>|پایگاه دادهٔ سندی ابری با همگام‌سازی کلاینت|
+|<span dir="ltr">Realm</span>|پایگاه دادهٔ محلی با قابلیت همگام‌سازی|
+|<span dir="ltr">Ditto</span>|پلتفرم همگام‌سازی داده میان دستگاه‌ها|
+|<span dir="ltr">Lotus Notes</span>|سامانهٔ قدیمی همکاری و همگام‌سازی سندها|
+|<span dir="ltr">Figma</span>|برنامهٔ طراحی رابط و همکاری بلادرنگ|
+|<span dir="ltr">Linear</span>|ابزار مدیریت پروژه و پیگیری کار|
+|<span dir="ltr">Google Docs</span>|برنامهٔ ویرایش سند با همکاری بلادرنگ|
+|<span dir="ltr">Google Sheets</span>|برنامهٔ صفحه‌گسترده با همکاری بلادرنگ|
+
+## تعارض نوشتن و همگرایی نسخه‌ها
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Write Conflict</span>|تعارضی که از نوشتن‌های ناسازگار روی نسخه‌های مختلف داده ایجاد می‌شود|
+|<span dir="ltr">Concurrent Write</span>|نوشتنی که بدون آگاهی از نوشتن هم‌زمان دیگر انجام می‌شود|
+|<span dir="ltr">Conflict Avoidance</span>|طراحی سیستم برای جلوگیری از ایجاد نوشتن‌های متعارض|
+|<span dir="ltr">Last-Write-Wins</span>|سیاست حل تعارض که مقدار دارای بزرگ‌ترین برچسب زمانی را نگه می‌دارد|
+|<span dir="ltr">LWW</span>|مخفف Last-Write-Wins|
+|<span dir="ltr">Sibling</span>|یکی از چند مقدار متعارض که برای یک رکورد نگهداری می‌شوند|
+|<span dir="ltr">Manual Conflict Resolution</span>|حل تعارض با انتخاب یا ادغام مقدارهای متعارض توسط کاربر یا برنامه|
+|<span dir="ltr">Strong Eventual Consistency</span>|سازگاری نهایی همراه با تضمین همگرایی همهٔ نسخه‌ها به وضعیت یکسان|
+|<span dir="ltr">Conflict-Free Replicated Data Type</span>|نوع‌داده‌ای که عملیات آن به‌گونه‌ای طراحی شده‌اند که نسخه‌ها بتوانند بدون تعارض همگرا شوند|
+|<span dir="ltr">CRDT</span>|مخفف Conflict-Free Replicated Data Type|
+|<span dir="ltr">Operational Transformation</span>|روش تبدیل عملیات هم‌زمان برای حفظ معنای ویرایش‌ها و همگرایی نسخه‌ها|
+|<span dir="ltr">OT</span>|مخفف Operational Transformation|
+|<span dir="ltr">Logical Clock</span>|ساعتی مبتنی بر ترتیب منطقی رویدادها، نه زمان واقعی ساعت|
+|<span dir="ltr">Home Region</span>|منطقهٔ اصلی‌ای که درخواست‌های یک کاربر یا رکورد به آن هدایت می‌شوند|
+|<span dir="ltr">Conflict Resolution</span>|فرایند انتخاب یا ادغام نوشتن‌های ناسازگار|
+|<span dir="ltr">Riak</span>|پایگاه دادهٔ توزیع‌شده با تکثیر بدون رهبر و مدل Dynamo|
+|<span dir="ltr">Azure Cosmos DB</span>|پایگاه دادهٔ توزیع‌شدهٔ ابری مایکروسافت|
+|<span dir="ltr">Unique ID</span>|شناسه‌ای که برای هر رکورد یا موجودیت یکتا است|
+
 <!-- reader-nav -->
 
 ---
