@@ -635,6 +635,28 @@
 |<span dir="ltr">Azure Cosmos DB</span>|پایگاه دادهٔ توزیع‌شدهٔ ابری مایکروسافت|
 |<span dir="ltr">Unique ID</span>|شناسه‌ای که برای هر رکورد یا موجودیت یکتا است|
 
+## تکثیر بدون رهبر و نصاب‌ها
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Leaderless Replication</span>|معماری تکثیری که در آن هر نسخه می‌تواند مستقیماً نوشتن‌های کلاینت را بپذیرد|
+|<span dir="ltr">Dynamo-style Database</span>|پایگاه دادهٔ بدون رهبر با الگویی الهام‌گرفته از معماری Dynamo|
+|<span dir="ltr">Dynamo</span>|سامانهٔ ذخیره‌سازی توزیع‌شدهٔ داخلی Amazon که معماری بدون رهبر آن الهام‌بخش پایگاه‌های دادهٔ مشابه شد|
+|<span dir="ltr">DynamoDB</span>|پایگاه دادهٔ ابری Amazon با معماری تکثیر تک‌رهبر مبتنی بر Multi-Paxos|
+|<span dir="ltr">Coordinator Node</span>|گرهی که درخواست‌های کلاینت را به نمایندگی از آن به چند نسخه می‌فرستد|
+|<span dir="ltr">Read Repair</span>|سازوکاری که هنگام خواندن، مقدارهای قدیمی را تشخیص می‌دهد و با مقدار جدید جایگزین می‌کند|
+|<span dir="ltr">Hinted Handoff</span>|سازوکاری که یک نسخه، نوشتن‌های نسخهٔ ازکارافتاده را موقتاً نگه می‌دارد و پس از بازگشت به آن تحویل می‌دهد|
+|<span dir="ltr">Anti-Entropy</span>|فرایند پس‌زمینه برای مقایسهٔ نسخه‌ها و کپی کردن داده‌های مفقود|
+|<span dir="ltr">Quorum Read</span>|خواندنی که باید از حداقل r نسخه پاسخ بگیرد|
+|<span dir="ltr">Quorum Write</span>|نوشتنی که باید از حداقل w نسخه تأیید بگیرد|
+|<span dir="ltr">Read Quorum</span>|تعداد نسخه‌هایی که پاسخ آن‌ها برای موفقیت خواندن لازم است|
+|<span dir="ltr">Write Quorum</span>|تعداد نسخه‌هایی که باید نوشتن را تأیید کنند|
+|<span dir="ltr">Replication Factor</span>|تعداد نسخه‌هایی که هر مقدار مشخص از داده روی آن‌ها ذخیره می‌شود|
+|<span dir="ltr">Read Staleness</span>|قدیمی بودن داده‌ای که در پاسخ یک خواندن برگردانده می‌شود|
+|<span dir="ltr">Staleness Monitoring</span>|پایش میزان قدیمی بودن داده‌ها و عقب‌ماندگی تکثیر|
+|<span dir="ltr">Quorum Intersection</span>|هم‌پوشانی حداقل یک گره میان مجموعهٔ نسخه‌های خوانده‌شده و نوشته‌شده|
+|<span dir="ltr">Rebalancing</span>|انتقال و توزیع دوبارهٔ داده‌ها میان گره‌های یک خوشه|
+
 <!-- reader-nav -->
 
 ---

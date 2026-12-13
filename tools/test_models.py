@@ -382,3 +382,31 @@ original_insert_index = 3
 earlier_insert_index = 0
 transformed_insert_index = original_insert_index + (1 if earlier_insert_index <= original_insert_index else 0)
 assert transformed_insert_index == 4
+
+
+# Chapter 6: quorum intersection and leaderless recovery mechanisms.
+n, w, r = 5, 3, 3
+write_replicas = {1, 2, 3}
+read_replicas = {3, 4, 5}
+assert w + r > n
+assert len(write_replicas & read_replicas) >= 1
+assert len(write_replicas) == w and len(read_replicas) == r
+
+# A three-replica quorum can continue with one unavailable replica.
+assert 2 + 2 > 3
+assert 2 < 3  # reads and writes each tolerate one unavailable replica
+
+# Read repair updates a stale replica with the highest observed version.
+replica_versions = {"replica-1": 7, "replica-2": 7, "replica-3": 6}
+latest_version = max(replica_versions.values())
+for replica in replica_versions:
+    if replica_versions[replica] < latest_version:
+        replica_versions[replica] = latest_version
+assert set(replica_versions.values()) == {7}
+
+# A quorum failure does not roll back writes already accepted by individual replicas.
+partial_write_versions = [9, 9, 8]
+required_write_quorum = 3
+reported_success = len([v for v in partial_write_versions if v == 9]) >= required_write_quorum
+assert not reported_success
+assert 9 in partial_write_versions  # partial writes can remain visible

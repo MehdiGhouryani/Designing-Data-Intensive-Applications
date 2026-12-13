@@ -319,3 +319,56 @@ c.D.polygon([(385,390),(410,376),(410,404)],orange)
 box(95,565,1410,70,mint,12)
 t(800,600,'هر رهبر می‌تواند نوشتن را بپذیرد و تغییرها را به رهبر دیگر تکثیر کند.',23,ink,False)
 save('06-08')
+
+
+# Leaderless replication: parallel writes, quorum reads, and stale replica repair.
+start(650)
+card(16,15,1568,620,'تکثیر بدون رهبر و ترمیم نسخهٔ قدیمی',sea,36)
+box(55,135,260,105,white,14); t(185,170,'کلاینت',28,ink); t(185,210,'نوشتن و خواندن',21,sea,False)
+for i,x in enumerate([500,800,1100]):
+    box(x-105,135,210,105,white,14)
+    box(x-95,145,190,50,mint if i<2 else sand,10)
+    t(x,170,'نسخهٔ '+str(i+1),23,ink)
+    t(x,210,'پاسخ',20,sea,False)
+    c.D.line((315,190,x-110,190),sea,width=5)
+    c.D.polygon([(x-115,190),(x-135,177),(x-135,203)],sea)
+box(995,280,210,65,orange,12); t(1100,312,'نسخهٔ ۳ قدیمی',21,white)
+c.D.line((1100,240,1100,270),orange,width=5)
+box(450,390,760,120,mint,14)
+t(830,430,'خواندن موازی: انتخاب بالاترین شمارهٔ نسخه',27,ink)
+t(830,475,'ترمیم: بازنویسی مقدار جدید روی نسخهٔ قدیمی',23,sea,False)
+c.D.line((830,240,830,380),sea,width=5)
+save('06-12')
+
+# Quorum intersection for n=5, w=3, r=3.
+start(620)
+card(16,15,1568,590,'هم‌پوشانی نصاب خواندن و نوشتن',sea,36)
+t(800,110,'n = 5    w = 3    r = 3    و شرط w + r > n برقرار است',27,ink)
+xs=[300,550,800,1050,1300]
+for i,x in enumerate(xs):
+    fill=mint if i<3 else white
+    if i==2: fill=orange
+    box(x-85,230,170,105,fill,14)
+    t(x,270,'نسخهٔ '+str(i+1),24,ink if i!=2 else white)
+    labels=[]
+    if i<3: labels.append('نوشتن')
+    if i>=2: labels.append('خواندن')
+    t(x,310,' + '.join(labels) if labels else '—',18,ink if i!=2 else white,False)
+box(190,390,610,100,mint,14); t(495,440,'مجموعهٔ نوشتن: نسخه‌های ۱، ۲ و ۳',24,ink)
+box(800,390,610,100,sand,14); t(1105,440,'مجموعهٔ خواندن: نسخه‌های ۳، ۴ و ۵',24,ink)
+box(530,520,540,55,orange,12); t(800,547,'نسخهٔ ۳ نقطهٔ اشتراک دو نصاب است',22,white)
+save('06-13')
+
+# Three mechanisms for catching up on missed writes.
+start(620)
+card(16,15,1568,590,'سه سازوکار جبران نوشتن‌های ازدست‌رفته',sea,34)
+for x,title,desc,color in [
+    (45,'ترمیم هنگام خواندن','خواندن موازی، تشخیص مقدار کهنه و بازنویسی مقدار جدید',sea),
+    (565,'واگذاری مبتنی بر یادداشت','ذخیرهٔ موقت نوشتن‌ها و تحویل آن‌ها پس از بازگشت گره',orange),
+    (1085,'همسان‌سازی ضدآنتروپی','مقایسهٔ دوره‌ای نسخه‌ها و کپی کردن داده‌های مفقود',ink)
+]:
+    box(x,155,470,330,white,16)
+    box(x+10,165,450,65,color,12); t(x+235,197,title,24,white)
+    t(x+235,300,desc,23,ink,False)
+    box(x+65,370,340,65,mint,12); t(x+235,402,'نسخه‌ها به‌روز می‌شوند',21,ink)
+save('06-13-repair')
