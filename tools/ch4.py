@@ -93,3 +93,87 @@ flow(142,'فهرست داده‌ها','orders','یافتن جدول',sea)
 flow(322,'قالب جدول','Iceberg','طرح‌واره و فایل‌ها',ink)
 flow(502,'قالب ذخیره‌سازی','Parquet','خواندن ردیف‌ها',orange)
 save('04-09')
+
+
+# Column-oriented storage: compare row and column layouts.
+start(700)
+t(800,58,'تفاوت ذخیره‌سازی سطری و ستونی',44)
+t(800,112,'پرس‌وجوی تحلیلی فقط تاریخ، محصول و تعداد را لازم دارد',30)
+card(16,145,772,500,'ذخیره‌سازی سطری',sea)
+card(812,145,772,500,'ذخیره‌سازی ستونی',ink)
+headers=['تاریخ','محصول','تعداد','قیمت']
+xs=[105,285,465,645]
+for x,h in zip(xs,headers): t(x,245,h,28,white if False else ink)
+rows=[('۰۱/۰۱','۳۰','۳','۱۲۰'),('۰۱/۰۱','۳۱','۲','۸۰'),('۰۱/۰۲','۳۰','۴','۱۶۰'),('۰۱/۰۳','۶۹','۱','۴۰')]
+for i,row in enumerate(rows):
+    y=310+i*72
+    for j,(x,value) in enumerate(zip(xs,row)):
+        box(x-72,y-27,144,54,mint if j<3 else sand,10)
+        t(x,y,value,27,ink)
+# The same rows, grouped by column on the right.
+colxs=[925,1100,1275,1450]
+for x,h in zip(colxs,headers): t(x,245,h,28,ink)
+for j,x in enumerate(colxs):
+    for i,row in enumerate(rows):
+        y=310+i*72
+        box(x-63,y-27,126,54,mint if j<3 else sand,10)
+        t(x,y,row[j],27,ink)
+t(402,610,'برای هر ردیف، همهٔ ستون‌ها خوانده می‌شوند',27,sea)
+t(1198,610,'فقط ستون‌های موردنیاز خوانده می‌شوند',27,sea)
+t(800,670,'شمارهٔ ردیف در همهٔ ستون‌ها یکسان می‌ماند',28)
+save('04-10')
+
+# Bitmap encoding and run-length compression.
+start(720)
+card(16,15,1568,680,'بیت‌نقشه؛ یک بیت برای هر ردیف')
+t(800,150,'مقدارهای ستون شناسهٔ محصول',30,sea)
+values=['30','31','30','69','31','30','69','31']
+x0=410; step=132
+for i,value in enumerate(values):
+    x=x0+i*step
+    box(x-47,180,94,62,sand,10)
+    t(x,211,value,28,ink)
+t(150,211,'ردیف',26,ink)
+for i in range(8): t(x0+i*step,268,str(i+1),23,ink)
+bitmaps=[('محصول ۳۰',[1,0,1,0,0,1,0,0]),('محصول ۳۱',[0,1,0,0,1,0,0,1]),('محصول ۶۹',[0,0,0,1,0,0,1,0])]
+for row,(name,bits) in enumerate(bitmaps):
+    y=330+row*83
+    t(150,y,name,25,ink)
+    for i,bit in enumerate(bits):
+        x=x0+i*step
+        box(x-47,y-27,94,54,mint if bit else sand,9)
+        t(x,y,str(bit),27,sea if bit else orange)
+t(800,605,'نمونهٔ فشرده‌سازی دنباله‌ای برای محصول ۳۰',27,sea)
+t(800,647,'۱ یک، ۱ صفر، ۱ یک، ۲ صفر، ۱ یک، ۲ صفر',25,ink)
+save('04-10-bitmap')
+
+# Batch writes to immutable columnar files and combined reads.
+start(650)
+t(800,58,'مسیر نوشتن و خواندن در ذخیره‌ساز ستونی',42)
+card(16,120,370,250,'نوشتن‌های تازه',sea)
+box(52,245,298,88,sand,14)
+t(201,289,'ردیف‌های تازه',28,ink)
+arrow(390,430,290,sea)
+card(430,120,370,250,'بافر سطری در حافظه',ink)
+box(466,245,298,88,mint,14)
+t(615,289,'داده‌های مرتب‌شده',27,ink)
+arrow(804,844,290,sea)
+card(844,120,330,250,'ادغام دسته‌ای',orange)
+box(878,245,262,88,sand,14)
+t(1009,289,'نوشتن یک‌جا',27,ink)
+arrow(1178,1220,290,orange)
+card(1220,120,364,250,'فایل‌های ستونی',sea)
+box(1255,245,294,88,mint,14)
+t(1402,289,'تغییرناپذیر روی دیسک',26,ink)
+t(800,430,'مسیر خواندن',32,sea)
+box(60,475,340,105,white,18)
+t(230,528,'پرس‌وجوی تحلیلی',28,ink)
+arrow(405,470,528,sea)
+box(480,475,650,105,mint,18)
+t(805,510,'داده‌های ستونی روی دیسک',27,ink)
+t(805,550,'به‌علاوهٔ تغییرهای تازه در حافظه',25,ink)
+arrow(1135,1200,528,sea)
+box(1210,475,330,105,sand,18)
+t(1375,528,'ترکیب و پاسخ',28,ink)
+t(800,620,'موتور پرس‌وجو تفاوت این دو منبع را از تحلیلگر پنهان می‌کند',26)
+save('04-10-write')

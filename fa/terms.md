@@ -247,6 +247,24 @@
 |<span dir="ltr">Time Travel</span>|پرس‌وجو از وضعیت گذشتهٔ جدول|
 |<span dir="ltr">Data Catalog</span>|فهرست داده‌ها|
 
+## ذخیره‌سازی ستونی و فشرده‌سازی
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Column-oriented Storage</span>|ذخیره‌سازی داده‌ها به تفکیک ستون|
+|<span dir="ltr">Row-oriented Storage</span>|ذخیره‌سازی همهٔ مقدارهای یک ردیف در کنار هم|
+|<span dir="ltr">Columnar Storage</span>|ذخیره‌سازی ستونی|
+|<span dir="ltr">Column Compression</span>|فشرده‌سازی مقدارهای ذخیره‌شده در هر ستون|
+|<span dir="ltr">Bitmap Encoding</span>|کدگذاری داده با بیت‌نقشه|
+|<span dir="ltr">Bitmap Index</span>|نمایه‌ای که برای هر مقدار بیت‌نقشه‌ای از ردیف‌های منطبق دارد|
+|<span dir="ltr">Run-length Encoding</span>|فشرده‌سازی با ثبت تعداد تکرارهای پیاپی|
+|<span dir="ltr">Sparse Bitmap</span>|بیت‌نقشه‌ای با تعداد زیادی بیت صفر|
+|<span dir="ltr">Roaring Bitmap</span>|ساختار بیت‌نقشه‌ای فشرده با انتخاب نمایش مناسب|
+|<span dir="ltr">Column Family</span>|گروهی از ستون‌ها در مدل ستون‌گسترده|
+|<span dir="ltr">Sort Key</span>|ستونی که ترتیب ذخیره‌سازی ردیف‌ها را تعیین می‌کند|
+|<span dir="ltr">Bulk Import</span>|وارد کردن حجم زیادی از داده در یک مرحله|
+|<span dir="ltr">Columnar Block</span>|بخشی از جدول که مقدارهای هر ستون در آن جداگانه ذخیره می‌شوند|
+
 <!-- reader-nav -->
 
 ---

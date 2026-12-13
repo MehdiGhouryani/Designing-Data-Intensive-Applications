@@ -238,3 +238,16 @@ Storage Format,قالب ذخیره‌سازی,04-09,draft
 Table Format,قالب جدول,04-09,draft
 Time Travel,پرس‌وجو از وضعیت گذشتهٔ جدول,04-09,draft
 Data Catalog,فهرست داده‌ها,04-09,draft
+Column-oriented Storage,ذخیره‌سازی داده‌ها به تفکیک ستون,04-10,draft
+Row-oriented Storage,ذخیره‌سازی همهٔ مقدارهای یک ردیف در کنار هم,04-10,draft
+Columnar Storage,ذخیره‌سازی ستونی,04-10,draft
+Column Compression,فشرده‌سازی مقدارهای ذخیره‌شده در هر ستون,04-10,draft
+Bitmap Encoding,کدگذاری داده با بیت‌نقشه,04-10,draft
+Bitmap Index,نمایه‌ای که برای هر مقدار بیت‌نقشه‌ای از ردیف‌های منطبق دارد,04-10,draft
+Run-length Encoding,فشرده‌سازی با ثبت تعداد تکرارهای پیاپی,04-10,draft
+Sparse Bitmap,بیت‌نقشه‌ای با تعداد زیادی بیت صفر,04-10,draft
+Roaring Bitmap,ساختار بیت‌نقشه‌ای فشرده با انتخاب نمایش مناسب,04-10,draft
+Column Family,گروهی از ستون‌ها در مدل ستون‌گسترده,04-10,draft
+Sort Key,ستونی که ترتیب ذخیره‌سازی ردیف‌ها را تعیین می‌کند,04-10,draft
+Bulk Import,وارد کردن حجم زیادی از داده در یک مرحله,04-10,draft
+Columnar Block,بخشی از جدول که مقدارهای هر ستون در آن جداگانه ذخیره می‌شوند,04-10,draft

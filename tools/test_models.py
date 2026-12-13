@@ -77,3 +77,33 @@ assert orders.execute(lookup).fetchall() == expected
 assert any('COVERING INDEX amounts' in row[3] for row in orders.execute('EXPLAIN QUERY PLAN ' + lookup))
 assert orders.execute('SELECT SUM(amount) FROM orders').fetchone() == (250,)
 orders.close()
+
+
+# Execute the translated columnar-storage example against a tiny SQLite fixture.
+columnar = Path('fa/04/10.md').read_text()
+columnar_query, = re.findall('```sql\n(.*?)\n```', columnar, re.S)
+analytics = sqlite3.connect(':memory:')
+analytics.executescript("""
+CREATE TABLE dim_date(date_key INTEGER PRIMARY KEY, weekday TEXT, year INTEGER);
+CREATE TABLE dim_product(product_sk INTEGER PRIMARY KEY, category TEXT);
+CREATE TABLE fact_sales(date_key INTEGER, product_sk INTEGER, quantity INTEGER);
+INSERT INTO dim_date VALUES (1,'Monday',2024),(2,'Tuesday',2024),(3,'Wednesday',2023);
+INSERT INTO dim_product VALUES (30,'Fresh fruit'),(31,'Candy'),(32,'Vegetables');
+INSERT INTO fact_sales VALUES (1,30,3),(1,31,2),(1,32,100),(2,30,4),(2,31,1),(3,30,100);
+""")
+actual = {(weekday, category): quantity for weekday, category, quantity in analytics.execute(columnar_query)}
+assert actual == {
+    ('Monday', 'Fresh fruit'): 3,
+    ('Monday', 'Candy'): 2,
+    ('Tuesday', 'Fresh fruit'): 4,
+    ('Tuesday', 'Candy'): 1,
+}
+analytics.close()
+
+# Confirm the row-to-bitmap mapping used in the translator's compression example.
+product_values = [30,31,30,69,31,30,69,31]
+bitmap_30 = [int(value == 30) for value in product_values]
+bitmap_31 = [int(value == 31) for value in product_values]
+assert bitmap_30 == [1,0,1,0,0,1,0,0]
+assert bitmap_31 == [0,1,0,0,1,0,0,1]
+assert [a | b for a,b in zip(bitmap_30,bitmap_31)] == [1,1,1,0,1,1,0,1]
