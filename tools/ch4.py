@@ -259,3 +259,32 @@ for x,value in zip(xcols,['۳۶۰','۲۴۰','۱۳۰','۷۳۰']):
     box(x-86,580,172,64,sand,12); t(x,612,value,27,ink)
 t(800,670,'جمع ردیف‌ها فروش هر تاریخ و جمع ستون‌ها فروش هر محصول را نشان می‌دهد',24,sea)
 save('04-12-cube')
+
+
+# Concatenated indexes versus multidimensional spatial indexes.
+start(700)
+t(800,58,'نمایهٔ الحاقی در برابر نمایهٔ مکانی',42)
+card(16,125,700,535,'نمایهٔ الحاقی',sea)
+card(740,125,844,535,'نمایهٔ مکانی دوبُعدی',ink)
+t(365,225,'نام خانوادگی، سپس نام',28,sea)
+phone=[('احمدی','آوا'),('احمدی','ندا'),('محمدی','آوا'),('محمدی','رضا')]
+for i,(last,first) in enumerate(phone):
+    y=295+i*68
+    box(85,y-25,560,52,mint if i<2 else sand,10)
+    t(260,y,last,27,ink); t(490,y,first,27,ink)
+t(365,585,'جست‌وجوی نام خانوادگی: پیشوند مرتب‌شده',24,sea)
+# Coordinate grid on the right.
+x1,y1,x2,y2=900,250,1515,555
+for i in range(7):
+    x=x1+i*95
+    c.D.line((x,y1,x,y2),fill='#D5E1E8',width=2)
+for i in range(5):
+    y=y1+i*76
+    c.D.line((x1,y,x2,y),fill='#D5E1E8',width=2)
+c.D.rectangle((1080,325,1375,480),outline=orange,width=6)
+for x,y,inside in [(1030,290,False),(1140,355,True),(1220,420,True),(1310,375,True),(1410,450,False),(1460,300,False),(1000,510,False)]:
+    color=sea if inside else orange
+    c.D.ellipse((x-11,y-11,x+11,y+11),fill=color)
+t(1200,220,'محدودهٔ انتخاب‌شده',25,orange)
+t(1120,605,'فیلتر هم‌زمان روی عرض و طول جغرافیایی',25,sea)
+save('04-13')

@@ -136,3 +136,18 @@ warehouse.execute('DELETE FROM daily_product_cube')
 warehouse.execute('INSERT INTO daily_product_cube SELECT date_key, product_sk, SUM(net_price) FROM fact_sales GROUP BY date_key, product_sk')
 assert warehouse.execute('SELECT sales FROM daily_product_cube WHERE date_key=1 AND product_sk=30').fetchone() == (170.0,)
 warehouse.close()
+
+
+# Execute the translated two-dimensional geospatial range query.
+geo_query = Path('fa/04/13.md').read_text().split('```sql\n',1)[1].split('\n```',1)[0]
+geo = sqlite3.connect(':memory:')
+geo.executescript("""
+CREATE TABLE restaurants(name TEXT, latitude REAL, longitude REAL);
+INSERT INTO restaurants VALUES
+ ('A',51.5000,-0.1100),
+ ('B',51.5010,-0.1200),
+ ('C',51.4900,-0.1100),
+ ('D',51.5050,-0.1050);
+""")
+assert {row[0] for row in geo.execute(geo_query)} == {'A','D'}
+geo.close()

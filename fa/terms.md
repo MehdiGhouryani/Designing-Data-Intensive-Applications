@@ -298,6 +298,20 @@
 |<span dir="ltr">Aggregate Function</span>|تابعی مانند SUM یا COUNT که چند مقدار را به یک نتیجه تبدیل می‌کند|
 |<span dir="ltr">Precomputation</span>|محاسبهٔ نتیجه پیش از زمان درخواست برای استفادهٔ دوباره|
 
+## نمایه‌های چندبُعدی و مکانی
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Concatenated Index</span>|نمایه‌ای که چند ستون را با ترتیبی مشخص در یک کلید ترکیب می‌کند|
+|<span dir="ltr">Multidimensional Index</span>|نمایه‌ای برای جست‌وجوی هم‌زمان در چند بُعد|
+|<span dir="ltr">Spatial Index</span>|نمایه‌ای برای جست‌وجو در داده‌های مکانی|
+|<span dir="ltr">Space-filling Curve</span>|تبدیل مختصات چندبُعدی به عددی یک‌بُعدی با نگاشت منحنی|
+|<span dir="ltr">R-tree</span>|ساختار درختی برای گروه‌بندی و جست‌وجوی نقاط یا محدوده‌های مکانی|
+|<span dir="ltr">BKD-tree</span>|درختی برای نمایه‌سازی نقاط در فضای چندبُعدی|
+|<span dir="ltr">Latitude</span>|عرض جغرافیایی|
+|<span dir="ltr">Longitude</span>|طول جغرافیایی|
+|<span dir="ltr">Geospatial Data</span>|داده‌ای که موقعیت یا شکل جغرافیایی را توصیف می‌کند|
+
 <!-- reader-nav -->
 
 ---
