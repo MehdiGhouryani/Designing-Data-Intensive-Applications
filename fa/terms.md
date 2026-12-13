@@ -392,6 +392,25 @@
 |<span dir="ltr">WBXML</span>|قالب باینری برای نمایش محتوای <span dir="ltr">XML</span>|
 |<span dir="ltr">Fast Infoset</span>|قالب باینری برای نمایش فشردهٔ اطلاعات <span dir="ltr">XML</span>|
 
+## پروتکل بافرها
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Protocol Buffers</span>|کتابخانهٔ باینری گوگل برای کدگذاری داده با طرح‌واره|
+|<span dir="ltr">protobuf</span>|نام کوتاه Protocol Buffers|
+|<span dir="ltr">Apache Thrift</span>|کتابخانهٔ کدگذاری و تبادل داده با طرح‌واره|
+|<span dir="ltr">Interface Definition Language</span>|زبان تعریف رابط برای توصیف ساختار پیام‌ها|
+|<span dir="ltr">Field Tag</span>|شماره‌ای که یک فیلد را در دادهٔ کدگذاری‌شده مشخص می‌کند|
+|<span dir="ltr">Varint</span>|روش کدگذاری عدد صحیح با تعداد متغیر بایت‌ها|
+|<span dir="ltr">Wire Type</span>|مشخصه‌ای برای تعیین شیوهٔ خواندن مقدار فیلد در جریان بایت‌ها|
+|<span dir="ltr">Schema Evolution</span>|تغییر تدریجی طرح‌واره در طول زمان با حفظ سازگاری|
+|<span dir="ltr">Repeated Field</span>|فیلدی که می‌تواند چند مقدار از یک نوع را نگهداری کند|
+|<span dir="ltr">ZigZag Encoding</span>|تبدیل عددهای علامت‌دار به عددهای نامنفی برای کدگذاری فشرده|
+|<span dir="ltr">Field Number</span>|شمارهٔ یکتای فیلد در تعریف Protocol Buffers|
+|<span dir="ltr">Default Value</span>|مقداری که هنگام نبودن فیلد در دادهٔ قدیمی جایگزین می‌شود|
+|<span dir="ltr">sint32</span>|نوع عدد صحیح ۳۲بیتی با کدگذاری ZigZag|
+|<span dir="ltr">sint64</span>|نوع عدد صحیح ۶۴بیتی با کدگذاری ZigZag|
+
 <!-- reader-nav -->
 
 ---

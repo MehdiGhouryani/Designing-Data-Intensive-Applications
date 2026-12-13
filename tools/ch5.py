@@ -96,3 +96,42 @@ t(1198,588,'۶۶ بایت',29,orange)
 t(402,588,'۸۱ بایت بدون فاصله',27,sea)
 t(800,715,'کاهش حجم در این نمونه اندک است؛ قالب باینری خوانایی متن را هم از بین می‌برد.',24,ink,False)
 save('05-03')
+
+
+# Protocol Buffers: field tags replace field names and support schema evolution.
+start(760)
+card(16,15,1568,730,'Protocol Buffers: شمارهٔ فیلد به‌جای نام فیلد',sea,36)
+box(40,135,700,320,white,18)
+box(52,147,676,65,sea,14)
+t(390,180,'طرح‌وارهٔ Person',31,white)
+schema_rows=[
+    ('۱','string','user_name'),
+    ('۲','int64','favorite_number'),
+    ('۳','repeated string','interests')
+]
+for i,(number,kind,name) in enumerate(schema_rows):
+    y=260+i*62
+    box(75,y-25,65,48,mint,9); t(107,y,number,24,ink)
+    t(320,y,kind,24,sea,False)
+    t(565,y,name,24,ink,False)
+box(800,135,760,320,white,18)
+box(812,147,736,65,orange,14)
+t(1180,180,'رکورد کدگذاری‌شده',31,white)
+fields=[
+    ('برچسب ۱','Martin',mint),
+    ('برچسب ۲','0xB9  0x0A',sand),
+    ('برچسب ۳','daydreaming',mint),
+    ('برچسب ۳','hacking',mint)
+]
+for i,(tag,value,color) in enumerate(fields):
+    y=250+i*48
+    box(855,y-20,160,40,color,8)
+    t(935,y,tag,21,ink)
+    t(1265,y,value,23,ink,False)
+box(40,485,1520,190,white,18)
+box(52,497,1496,58,mint,14)
+t(800,526,'تکامل طرح‌واره',29,sea)
+t(800,592,'فیلد تازه با برچسب تازه؛ کد قدیمی فیلد ناشناخته را رد می‌کند و حفظ می‌کند.',25,ink,False)
+t(800,635,'شمارهٔ برچسب حذف‌شده را دوباره به کار نبرید؛ تغییر نوع داده ممکن است مقدار را ببُرد.',23,orange,False)
+t(800,715,'نام فیلد در دادهٔ باینری نیست؛ شمارهٔ برچسب و نوع داده برای خواندن کافی‌اند.',23,sea,False)
+save('05-04')

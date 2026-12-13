@@ -199,3 +199,32 @@ assert len(base64_value) == 8
 # The JSON Schema example permits digit-only keys and rejects other key patterns.
 assert re.fullmatch(r"[0-9]+", "12345")
 assert not re.fullmatch(r"[0-9]+", "userName")
+
+
+# Chapter 5: Protocol Buffers field tags, varints, and the 33-byte example.
+def protobuf_varint(value):
+    encoded = bytearray()
+    while value > 0x7f:
+        encoded.append((value & 0x7f) | 0x80)
+        value >>= 7
+    encoded.append(value)
+    return bytes(encoded)
+
+def protobuf_string_field(number, value):
+    raw = value.encode("utf-8")
+    tag = protobuf_varint((number << 3) | 2)
+    return tag + protobuf_varint(len(raw)) + raw
+
+assert protobuf_varint(1337) == bytes([0xB9, 0x0A])
+assert protobuf_varint(63) == bytes([0x3F])
+assert protobuf_varint(64) == bytes([0x40])
+assert protobuf_varint(8191) == bytes([0xFF, 0x3F])
+assert protobuf_varint(8192) == bytes([0x80, 0x40])
+
+protobuf_example = (
+    protobuf_string_field(1, "Martin")
+    + protobuf_varint((2 << 3) | 0) + protobuf_varint(1337)
+    + protobuf_string_field(3, "daydreaming")
+    + protobuf_string_field(3, "hacking")
+)
+assert len(protobuf_example) == 33
