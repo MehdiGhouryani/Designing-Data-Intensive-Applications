@@ -475,6 +475,33 @@
 |<span dir="ltr">Executor</span>|اجراکنندهٔ وظیفه‌ها|
 |<span dir="ltr">Durable Execution</span>|اجرای ماندگار|
 
+## معماری رویدادمحور و کنشگرها
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Event-Driven Architecture</span>|معماری مبتنی بر انتشار و پردازش رویدادها|
+|<span dir="ltr">Message Broker</span>|واسطی برای ذخیره و توزیع پیام میان فرستنده و گیرنده|
+|<span dir="ltr">Message Queue</span>|صفی که پیام‌ها را تا زمان دریافت مصرف‌کننده نگه می‌دارد|
+|<span dir="ltr">Topic</span>|کانالی نام‌گذاری‌شده برای انتشار پیام به مشترکان|
+|<span dir="ltr">Subscriber</span>|فرایندی که پیام‌های یک موضوع را دریافت می‌کند|
+|<span dir="ltr">AsyncAPI</span>|مشخصاتی برای تعریف و مستندسازی رابط‌های پیام‌محور|
+|<span dir="ltr">RabbitMQ</span>|کارگزار پیام متن‌باز|
+|<span dir="ltr">ActiveMQ</span>|کارگزار پیام متن‌باز|
+|<span dir="ltr">HornetQ</span>|کارگزار پیام|
+|<span dir="ltr">NATS</span>|سامانهٔ پیام‌رسانی سبک و توزیع‌شده|
+|<span dir="ltr">Redpanda</span>|سامانهٔ توزیع‌شدهٔ جریان رویداد|
+|<span dir="ltr">Amazon Kinesis</span>|سرویس ابری جریان داده و رویداد|
+|<span dir="ltr">Azure Service Bus</span>|سرویس پیام‌رسانی ابری مایکروسافت|
+|<span dir="ltr">Google Cloud Pub/Sub</span>|سرویس پیام‌رسانی و انتشار/اشتراک ابری گوگل|
+|<span dir="ltr">Actor Model</span>|مدل هم‌روندی مبتنی بر کنشگرها و پیام‌های ناهمگام|
+|<span dir="ltr">Actor</span>|واحد مستقل محاسبه با وضعیت محلی و ارتباط پیام‌محور|
+|<span dir="ltr">Akka</span>|چارچوب ساخت سامانه‌های مبتنی بر کنشگر|
+|<span dir="ltr">Orleans</span>|چارچوب کنشگر توزیع‌شدهٔ مایکروسافت|
+|<span dir="ltr">Erlang/OTP</span>|پلتفرم هم‌روندی و تحمل خطا بر پایهٔ پیام‌رسانی|
+|<span dir="ltr">Queue</span>|ساختاری برای نگهداری پیام تا دریافت آن توسط مصرف‌کننده|
+|<span dir="ltr">Publisher</span>|فرایندی که پیام را در یک موضوع منتشر می‌کند|
+|<span dir="ltr">Consumer</span>|فرایندی که پیام را از صف یا موضوع دریافت می‌کند|
+
 <!-- reader-nav -->
 
 ---

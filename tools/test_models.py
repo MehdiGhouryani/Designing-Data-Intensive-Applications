@@ -277,3 +277,18 @@ workflow = ast.parse(chapter_five_example('10', 'python'))
 calls = sorted((n for n in ast.walk(workflow) if isinstance(n, ast.Await)), key=lambda n:n.lineno)
 assert [n.value.args[0].id for n in calls] == ['check_fraud', 'debit_credit_card']
 assert all(ast.unparse(n.value.keywords[0]) == 'start_to_close_timeout=timedelta(seconds=15)' for n in calls)
+
+
+# Chapter 5: queue/topic fan-out and independent actor state.
+queue_messages = ["message-1"]
+first_consumer = queue_messages.pop(0)
+assert first_consumer == "message-1" and queue_messages == []
+
+topic_subscribers = {"A": [], "B": [], "C": []}
+for subscriber_messages in topic_subscribers.values():
+    subscriber_messages.append("event-1")
+assert all(messages == ["event-1"] for messages in topic_subscribers.values())
+
+actor_states = {"account-A": 10, "account-B": 20}
+actor_states["account-A"] += 5
+assert actor_states == {"account-A": 15, "account-B": 20}
