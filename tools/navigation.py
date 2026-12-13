@@ -32,6 +32,7 @@ for i, page in enumerate(pages):
     write(page,body+'\n\n'+marker+'\n\n---\n\n'+' · '.join(links)+'\n\n</div>\n')
 write(index,'\n'.join(toc)+'\n\n</div>\n')
 for file in [*pages,index,Path('README.md')]:
-    for link in re.findall(r'\]\(([^)]+)\)',file.read_text()):
+    for raw_link in re.findall(r'\]\(([^)]+)\)',file.read_text()):
+        link = plain(raw_link)
         dest = Path(link.split('/refs/heads/main/')[-1]) if link.startswith('https://github.com/') else file.parent/link
         assert dest.is_file(), (file,link)
