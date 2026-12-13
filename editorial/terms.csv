@@ -177,3 +177,10 @@ URI,شناسهٔ یکنواخت منبع,03-11,draft
 Namespace,فضای نام,03-11,draft
 SPARQL,زبان پرس‌وجو از داده‌های RDF,03-11,draft
 GraphQL,زبان پرس‌وجو برای رابط‌های برنامه‌نویسی,preface-02,draft
+Event Log,دفتر ثبت رویدادها,03-14,draft
+Read Model,مدل خواندن,03-14,draft
+CQRS,تفکیک مسئولیت فرمان و پرس‌وجو,03-14,draft
+Command,فرمان,03-14,draft
+Crypto-shredding,حذف کلید رمز برای ناممکن کردن بازیابی داده,03-14,draft
+Merge,ادغام,03-15,draft
+One-hot Encoding,کدگذاری با یک ستون برای هر مقدار ممکن,03-15,draft

@@ -163,6 +163,13 @@
 |<span dir="ltr">Namespace</span>|فضای نام|
 |<span dir="ltr">SPARQL</span>|زبان پرس‌وجو از داده‌های <span dir="ltr">RDF</span>|
 |<span dir="ltr">GraphQL</span>|زبان پرس‌وجو برای رابط‌های برنامه‌نویسی|
+|<span dir="ltr">Event Log</span>|دفتر ثبت رویدادها|
+|<span dir="ltr">Read Model</span>|مدل خواندن|
+|<span dir="ltr">CQRS</span>|تفکیک مسئولیت فرمان و پرس‌وجو|
+|<span dir="ltr">Command</span>|فرمان|
+|<span dir="ltr">Crypto-shredding</span>|حذف کلید رمز برای ناممکن کردن بازیابی داده|
+|<span dir="ltr">Merge</span>|ادغام|
+|<span dir="ltr">One-hot Encoding</span>|کدگذاری با یک ستون برای هر مقدار ممکن|
 
 > مثال مترجم   •   تفاوت تقسیم داده و تکثیر آن
 
@@ -175,6 +182,6 @@
 
 ---
 
-[بخش قبل](03/13.md) · [فهرست کتاب](README.md)
+[بخش قبل](03/15.md) · [فهرست کتاب](README.md)
 
 </div>

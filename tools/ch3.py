@@ -172,3 +172,79 @@ for x, path, name, color in [(30,'sender','Caleb',sea),(820,'replyTo.sender','Aa
     box(x+24,294,702,78,mint if x==30 else sand)
     t(x+375,333,'imageUrl = "https://..."' if x==30 else 'نشانی تصویر درخواست نشده است',33)
 save('03-13')
+
+# Figure 3-8. The cancellation belongs to another booking.
+start(1270)
+card(12,12,628,1246,'دفتر رویدادها')
+events = [
+ ('conference_created','2025-10-28 14:53:20',['name: Data-Intensive App Developers']),
+ ('registrations_opened','2025-10-30 07:03:19',[]),
+ ('seats_reserved','2025-10-30 07:06:01',['customer_id: 331','num_seats: 3','booking_id: 4001']),
+ ('booking_payment_confirmed','2025-10-30 07:10:42',['customer_id: 331','paid_amount: 1497.00','paid_currency: USD']),
+ ('booking_canceled','2025-10-31 21:52:35',['customer_id: 345','booking_id: 4003'])]
+y=143
+for name,stamp,fields in events:
+    t(326,y,name,31,sea if name!='booking_canceled' else orange)
+    for val in ['timestamp: '+stamp,'conf_id: 123',*fields]:
+        y+=40
+        t(326,y,val,28,ink,False)
+    y+=62
+t(326,1214,'...',36)
+for y in [330,940]:
+    arrow(651,740,y)
+card(750,12,836,624,'نمای تأییدیهٔ رزرو مشتری',sea,33)
+import json
+booking=dict(booking_id=4001,conference_name='Data-Intensive App ...',paid_amount=1497.0,
+             paid_currency='USD',unassigned_seats=1,assigned_seats=[
+                 dict(badge_id=501,badge_name='Aaliyah'),dict(badge_id=502,badge_name='Caleb')])
+lines=['{']+['  '+json.dumps(k)+': '+json.dumps(v)+',' for k,v in list(booking.items())[:-1]]
+lines+=['  "assigned_seats": [','    '+json.dumps(booking['assigned_seats'][0])+',',
+        '    '+json.dumps(booking['assigned_seats'][1]),'  ]','}']
+assert json.loads('\n'.join(lines))==booking
+for i,line in enumerate(lines):
+    c.D.text((779,128+i*44),line,font=c.font(29,False,True),fill=ink)
+card(750,660,836,598,'نمای داشبورد برگزارکننده',sea,31)
+t(963,808,'صندلی‌های رزروشده',29)
+t(1360,820,'ظرفیت سالن',28,orange)
+for x in range(823,1470,26):
+    c.D.line((x,858,x+13,858),orange,4)
+for y in range(858,1120,24):
+    c.D.line((1470,y,1470,y+12),orange,4)
+arrow(820,1550,1120,ink)
+c.D.line((820,1120,820,853),ink,6)
+c.D.polygon([(804,863),(836,863),(820,838)],ink)
+c.D.line([(873,1120),(920,1040),(1000,1040),(1030,1030),(1070,1030),(1130,1014),
+          (1147,979),(1186,979),(1210,968),(1245,968),(1290,950),(1310,888)],sea,8)
+t(910,1173,'آغاز ثبت‌نام',29)
+t(1450,1173,'آغاز همایش',29)
+t(1180,1210,'زمان',27)
+save('03-14')
+
+# Figure 3-9. Generate both representations from the same observations.
+ratings=[
+ (100,12,4,'2017-12-14'),(100,14,5,'2021-10-28'),(101,10,1,'2024-04-18'),
+ (101,11,3,'2004-05-25'),(101,13,2,'2020-07-13'),(102,15,4,'2010-05-11'),
+ (103,13,3,'2007-02-07'),(104,13,3,'2000-02-25'),(104,14,5,'2009-11-15'),
+ (105,11,4,'2005-10-24'),(106,14,5,'2024-03-10')]
+start(820)
+card(10,10,674,800,'movie_ratings')
+for i,row in enumerate([('user_id','movie_id','rating','date'),*ratings]):
+    y=140+56*i
+    if i%2: box(24,y-25,645,50,'#EAF4F6',8)
+    for x,v in zip([96,255,395,556],row):
+        t(x,y,str(v),27 if not i else 30,sea if not i else ink,not i)
+arrow(696,827,415)
+card(840,10,750,800,'شناسهٔ فیلم‌ها',sea)
+t(920,155,'کاربر',30)
+cells={(u,m):r for u,m,r,_ in ratings}
+assert len(cells)==len(ratings)
+for j in range(6):
+    x=1040+j*97
+    t(x,155,str(10+j),34,sea)
+    for i in range(7):
+        y=234+82*i
+        if j==0: t(920,y,str(100+i),32)
+        r=cells.get((100+i,10+j))
+        box(x-44,y-37,88,74,mint if r else '#EFF3F6',10)
+        if r: t(x,y,str(r),40,sea)
+save('03-15')
