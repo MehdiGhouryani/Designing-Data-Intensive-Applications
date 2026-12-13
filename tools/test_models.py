@@ -410,3 +410,25 @@ required_write_quorum = 3
 reported_success = len([v for v in partial_write_versions if v == 9]) >= required_write_quorum
 assert not reported_success
 assert 9 in partial_write_versions  # partial writes can remain visible
+
+
+# Chapter 6: request hedging and regional quorum behavior.
+replica_latencies_ms = [18, 24, 110]
+hedged_response_ms = min(replica_latencies_ms)
+assert hedged_response_ms == 18
+assert hedged_response_ms < max(replica_latencies_ms)
+
+# A local quorum waits only for replicas in the local region.
+local_region_responses = [True, True, False]
+remote_region_responses = [False, False]
+local_quorum_succeeded = sum(local_region_responses) >= 2
+global_quorum_succeeded = sum(local_region_responses) + sum(remote_region_responses) >= 4
+assert local_quorum_succeeded
+assert not global_quorum_succeeded
+
+# Sloppy quorum may accept a write on a reachable non-preferred replica,
+# but does not guarantee that a subsequent ordinary read sees that value.
+preferred_replicas = {"A", "B", "C"}
+reachable_replicas = {"D", "E"}
+sloppy_write_targets = reachable_replicas
+assert sloppy_write_targets.isdisjoint(preferred_replicas)
