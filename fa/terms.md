@@ -170,6 +170,10 @@
 |<span dir="ltr">Crypto-shredding</span>|حذف کلید رمز برای ناممکن کردن بازیابی داده|
 |<span dir="ltr">Merge</span>|ادغام|
 |<span dir="ltr">One-hot Encoding</span>|کدگذاری با یک ستون برای هر مقدار ممکن|
+|<span dir="ltr">Storage Engine</span>|موتور ذخیره‌سازی|
+|<span dir="ltr">B-Tree</span>|درخت بی|
+|<span dir="ltr">Log</span>|دنبالهٔ رکوردها با امکان افزودن فقط به انتها|
+|<span dir="ltr">Index</span>|نمایه|
 
 > مثال مترجم   •   تفاوت تقسیم داده و تکثیر آن
 
@@ -182,6 +186,6 @@
 
 ---
 
-[بخش قبل](03/15.md) · [فهرست کتاب](README.md)
+[بخش قبل](04/01.md) · [فهرست کتاب](README.md)
 
 </div>

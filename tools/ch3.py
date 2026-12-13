@@ -248,3 +248,10 @@ for j in range(6):
         box(x-44,y-37,88,74,mint if r else '#EFF3F6',10)
         if r: t(x,y,str(r),40,sea)
 save('03-15')
+
+start(510)
+for i,(model,example) in enumerate([('Document','سند مستقل'),('Graph','مسیر چندمرحله‌ای'),('DataFrame','جدول عریض'),('Event Sourcing','تاریخچهٔ تغییرات')]):
+    x,y=20+790*(i%2),15+250*(i//2)
+    card(x,y,770,230,model,sea if i in (0,3) else ink)
+    t(x+385,y+157,example,42)
+save('03-16')

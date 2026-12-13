@@ -184,3 +184,7 @@ Command,فرمان,03-14,draft
 Crypto-shredding,حذف کلید رمز برای ناممکن کردن بازیابی داده,03-14,draft
 Merge,ادغام,03-15,draft
 One-hot Encoding,کدگذاری با یک ستون برای هر مقدار ممکن,03-15,draft
+Storage Engine,موتور ذخیره‌سازی,04-00,draft
+B-Tree,درخت بی,04-00,draft
+Log,دنبالهٔ رکوردها با امکان افزودن فقط به انتها,04-00,draft
+Index,نمایه,04-01,draft

@@ -8,7 +8,7 @@ import unittest
 
 class Editions(unittest.TestCase):
     def test_chapter_three(self):
-        pages = sorted(Path('fa/03').glob('*.md'))
+        pages = sorted(Path('fa').glob('0[34]/*.md'))
         figures = [alt for page in pages for alt in
                    re.findall(r'!\[([^\]]+)\]\(', page.read_text())]
         for suffix in ('', '-mobile'):
@@ -19,7 +19,7 @@ class Editions(unittest.TestCase):
                 for alt in figures:
                     self.assertIn(alt, descriptions)
                 pdf = check_output(['pdftotext', str(stem.with_suffix('.pdf')), '-']).decode()
-                for name in ('ChatApp', 'EventStoreDB', 'TileDB'):
+                for name in ('ChatApp', 'EventStoreDB', 'TileDB', 'Exploratorium', 'gkm929'):
                     self.assertIn(name, pdf)
                     self.assertTrue(any(name in p.text for p in doc.paragraphs))
 
