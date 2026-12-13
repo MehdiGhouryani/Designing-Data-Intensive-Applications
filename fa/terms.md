@@ -690,10 +690,10 @@
 |<span dir="ltr">Shard</span>|بخشی از مجموعه‌داده که به‌صورت مستقل روی یک یا چند گره نگهداری می‌شود|
 |<span dir="ltr">Partitioning</span>|روش تقسیم داده به بخش‌های مستقل برای توزیع یا مدیریت بهتر آن|
 |<span dir="ltr">Partition</span>|بخش مستقلی از داده که با یک کلید یا بازه مشخص می‌شود|
-|<span dir="ltr">vBucket</span>|نام بخش داده در Couchbase|
-|<span dir="ltr">Vnode</span>|گرهٔ مجازی که بخشی از فضای کلیدها را در Riak مدیریت می‌کند|
+|<span dir="ltr">vBucket</span>|نام بخش داده در <span dir="ltr">Couchbase</span>|
+|<span dir="ltr">Vnode</span>|گرهٔ مجازی که بخشی از فضای کلیدها را در <span dir="ltr">Riak</span> مدیریت می‌کند|
 |<span dir="ltr">Token Range</span>|بازه‌ای از مقادیر توکن که به یک بخش یا گره اختصاص داده می‌شود|
-|<span dir="ltr">Tablet</span>|نام بخش داده در Bigtable و برخی پایگاه‌های دادهٔ توزیع‌شده|
+|<span dir="ltr">Tablet</span>|نام بخش داده در <span dir="ltr">Bigtable</span> و برخی پایگاه‌های دادهٔ توزیع‌شده|
 |<span dir="ltr">Network Partition</span>|اختلالی که ارتباط شبکه میان بخشی از گره‌ها را قطع می‌کند و با بخش‌بندی داده متفاوت است|
 |<span dir="ltr">Scale-Out Architecture</span>|معماری‌ای که با افزودن ماشین‌های بیشتر ظرفیت خود را افزایش می‌دهد|
 |<span dir="ltr">Distributed Transaction</span>|تراکنشی که عملیات آن چند گره یا بخش را درگیر می‌کند|
@@ -711,6 +711,6 @@
 
 ---
 
-[بخش قبل](06/17.md) · [فهرست کتاب](README.md)
+[بخش قبل](07/03.md) · [فهرست کتاب](README.md)
 
 </div>
