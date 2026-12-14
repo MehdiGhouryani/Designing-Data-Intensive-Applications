@@ -702,3 +702,34 @@ assert (replica_a + replica_b) == (replica_b + replica_a)
 # Noncommutative last-write-wins can discard one concurrent update.
 writes = [(100, "A"), (101, "B")]
 assert max(writes, key=lambda item: item[0])[1] == "B"
+
+
+# Chapter 8: write skew, phantom conflicts, and materialized lock rows.
+doctors_on_call = {"Aaliyah": True, "Bryce": True}
+tx_a_snapshot = sum(doctors_on_call.values())
+tx_b_snapshot = sum(doctors_on_call.values())
+assert tx_a_snapshot == 2 and tx_b_snapshot == 2
+doctors_on_call["Aaliyah"] = False
+doctors_on_call["Bryce"] = False
+assert sum(doctors_on_call.values()) == 0  # write skew under snapshot isolation
+
+# A serial execution rejects the second doctor going off call.
+serial_on_call = {"Aaliyah": True, "Bryce": True}
+if sum(serial_on_call.values()) > 1:
+    serial_on_call["Aaliyah"] = False
+if sum(serial_on_call.values()) > 1:
+    serial_on_call["Bryce"] = False
+assert sum(serial_on_call.values()) == 1
+
+# A phantom booking can appear after a transaction checks that no booking exists.
+bookings = []
+tx_a_saw = [b for b in bookings if b["room"] == 123 and b["start"] < 13 and b["end"] > 12]
+tx_b_saw = [b for b in bookings if b["room"] == 123 and b["start"] < 13 and b["end"] > 12]
+assert tx_a_saw == [] and tx_b_saw == []
+bookings.extend([{"room": 123, "start": 12, "end": 13}, {"room": 123, "start": 12, "end": 13}])
+assert len(bookings) == 2
+
+# Materialized conflict rows provide a concrete lock target for a time slot.
+locked_slots = {(123, "2025-01-01T12:00")}
+requested_slot = (123, "2025-01-01T12:00")
+assert requested_slot in locked_slots
