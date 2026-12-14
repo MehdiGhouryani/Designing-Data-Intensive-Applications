@@ -584,3 +584,33 @@ assert serial_counter == 44
 def balanced(accounts):
     return sum(a["debit"] for a in accounts) == sum(a["credit"] for a in accounts)
 assert balanced([{"debit": 50, "credit": 50}, {"debit": 25, "credit": 25}])
+
+
+# Chapter 8: multi-object atomicity, conditional writes, and retry safety.
+mailbox = {"emails": [], "unread_count": 0}
+mailbox["emails"].append({"id": 1, "unread": True})
+mailbox["unread_count"] += 1
+assert len(mailbox["emails"]) == mailbox["unread_count"]
+
+# An aborted multi-object transaction rolls back both the message and counter.
+before_abort = {"emails": [], "unread_count": 0}
+after_abort = {"emails": list(before_abort["emails"]), "unread_count": before_abort["unread_count"]}
+assert after_abort == before_abort
+
+# Conditional writes only apply if the observed version is still current.
+current_version = 7
+expected_version = 7
+conditional_write_succeeds = current_version == expected_version
+assert conditional_write_succeeds
+current_version = 8
+assert not (current_version == expected_version)
+
+# Idempotency keys prevent a retried external side effect from happening twice.
+processed_keys = {"payment-123"}
+retry_key = "payment-123"
+should_process_retry = retry_key not in processed_keys
+assert not should_process_retry
+
+# Exponential backoff increases delay between repeated attempts.
+delays = [1, 2, 4, 8]
+assert all(delays[i + 1] == delays[i] * 2 for i in range(len(delays) - 1))
