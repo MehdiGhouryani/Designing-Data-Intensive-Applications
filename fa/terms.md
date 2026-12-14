@@ -929,10 +929,21 @@
 |<span dir="ltr">Callback</span>|تابع بازفراخوانی درایور برای ارتباط با شرکت‌کننده|
 |<span dir="ltr">Heuristic Decision</span>|تصمیم یک‌جانبهٔ اضطراری با خطر نقض ثبت اتمی|
 
+## اصطلاحات فصل نهم
+
+|اصطلاح|توضیح|
+|---|---|
+|<span dir="ltr">Happy Path</span>|روند معمول اجرای برنامه بدون بروز خطا|
+|<span dir="ltr">Partial Failure</span>|خرابی بخشی از سیستم در حالی که بخش‌های دیگر کار می‌کنند|
+|<span dir="ltr">Asynchronous Packet Network</span>|شبکه‌ای بدون تضمین تحویل بسته یا زمان رسیدن آن|
+|<span dir="ltr">Congestion Control</span>|تنظیم نرخ ارسال متناسب با ظرفیت شبکه|
+|<span dir="ltr">Flow Control</span>|تنظیم ارسال متناسب با توان دریافت گیرنده|
+|<span dir="ltr">False Negative</span>|تشخیص ندادن خرابی گرهی که واقعاً از کار افتاده است|
+
 <!-- reader-nav -->
 
 ---
 
-[بخش قبل](08/references.md) · [فهرست کتاب](README.md)
+[بخش قبل](09/05.md) · [فهرست کتاب](README.md)
 
 </div>
