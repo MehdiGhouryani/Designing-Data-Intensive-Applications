@@ -824,13 +824,31 @@
 |<span dir="ltr">Cascading Abort</span>|لغو زنجیره‌ای تراکنش‌هایی که دادهٔ ثبت‌نشدهٔ یک تراکنش لغوشده را خوانده‌اند|
 |<span dir="ltr">Read Skew</span>|ناهنجاری‌ای که در آن یک تراکنش ترکیبی از مقدارهای متعلق به زمان‌های متفاوت را می‌خواند|
 |<span dir="ltr">Lock Contention</span>|رقابت چند تراکنش برای به‌دست آوردن قفل یک منبع داده|
-|<span dir="ltr">Secure FTP</span>|روش انتقال فایل از طریق <span dir="ltr">FTP</span> همراه با سازوکارهای امنیتی|
+|<span dir="ltr">Secure FTP</span>|روش انتقال فایل از طریق FTP همراه با سازوکارهای امنیتی|
 |<span dir="ltr">Isolation Anomaly</span>|نتیجهٔ نامعتبری که از تعامل تراکنش‌های هم‌زمان در یک سطح جداسازی ایجاد می‌شود|
+
+## جداسازی نماگرفت و کنترل هم‌روندی چندنسخه‌ای
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Multiversion Concurrency Control</span>|روش نگهداری چند نسخه از یک سطر برای فراهم کردن نماگرفت سازگار به تراکنش‌های هم‌زمان|
+|<span dir="ltr">MVCC</span>|مخفف Multiversion Concurrency Control|
+|<span dir="ltr">Transaction ID</span>|شناسهٔ یکتایی که به هر تراکنش اختصاص داده می‌شود و برای تعیین رؤیت نسخه‌ها کاربرد دارد|
+|<span dir="ltr">Visibility Rule</span>|قاعده‌ای که مشخص می‌کند یک تراکنش کدام نسخه‌های سطر را می‌تواند ببیند|
+|<span dir="ltr">Vacuum</span>|فرایند پاک‌سازی و بازیابی فضای نسخه‌های قدیمی در PostgreSQL|
+|<span dir="ltr">Immutable B-Tree</span>|درخت B تغییرناپذیری که با ساخت ریشه و صفحه‌های جدید به‌روزرسانی می‌شود|
+|<span dir="ltr">Heap</span>|ساختار ذخیره‌سازی سطرهای جدول در PostgreSQL|
+|<span dir="ltr">Row Version</span>|یکی از نسخه‌های ثبت‌شدهٔ یک سطر که در MVCC نگهداری می‌شود|
+|<span dir="ltr">Version Chain</span>|فهرست پیوندی نسخه‌های قدیمی و جدید یک سطر|
+|<span dir="ltr">HOT Update</span>|بهینه‌سازی PostgreSQL برای به‌روزرسانی سطر بدون تغییر مدخل‌های نمایه در شرایط مشخص|
+|<span dir="ltr">Repeatable Read</span>|نام یک سطح جداسازی در SQL که معنای دقیق آن میان پایگاه‌های داده متفاوت است|
+|<span dir="ltr">Consistent Snapshot</span>|نمایی از داده که همهٔ تغییرهای قابل‌مشاهدهٔ آن با یک نقطهٔ زمانی سازگارند|
+|<span dir="ltr">Read-Only Transaction</span>|تراکنشی که داده را می‌خواند اما هیچ تغییری در پایگاه داده ثبت نمی‌کند|
 
 <!-- reader-nav -->
 
 ---
 
-[بخش قبل](08/05.md) · [فهرست کتاب](README.md)
+[بخش قبل](08/03.md) · [فهرست کتاب](README.md)
 
 </div>

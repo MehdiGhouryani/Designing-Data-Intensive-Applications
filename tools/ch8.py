@@ -165,3 +165,59 @@ box(950,380,500,65,mint,10); t(1200,412,'پس از ثبت، مقدار جدید 
 c.D.line((400,345,400,370),sea,width=4)
 c.D.line((1200,345,1200,370),orange,width=4)
 save('08-05-locks')
+
+
+# Read skew during a transfer between two bank accounts.
+start(620)
+card(16,15,1568,590,'خواندن نامتوازن هنگام انتقال میان دو حساب',sea,34)
+box(70,150,660,330,white,14); box(870,150,660,330,white,14)
+box(80,160,640,58,sea,12); t(400,189,'پیش از انتقال',26,white)
+box(880,160,640,58,orange,12); t(1200,189,'خواندن در میانهٔ انتقال',25,white)
+box(160,265,220,80,mint,10); t(270,305,'حساب A: ۵۰۰',23,ink)
+box(430,265,220,80,mint,10); t(540,305,'حساب B: ۵۰۰',23,ink)
+box(960,265,220,80,sand,10); t(1070,305,'حساب A: ۴۰۰',23,ink)
+box(1230,265,220,80,sand,10); t(1340,305,'حساب B: ۵۰۰',23,ink)
+box(300,405,1000,55,orange,10); t(800,432,'جمع دیده‌شده: ۹۰۰ دلار؛ در حالی که مجموع واقعی ۱۰۰۰ دلار است.',22,white)
+save('08-06')
+
+# MVCC stores row versions tagged by inserting and deleting transaction IDs.
+start(620)
+card(16,15,1568,590,'نسخه‌های سطر در کنترل هم‌روندی چندنسخه‌ای',sea,36)
+box(80,150,1440,360,white,14)
+box(90,160,1420,58,sea,12); t(800,189,'حساب ۲ • زنجیرهٔ نسخه‌ها',27,white)
+box(170,275,480,105,mint,12); t(410,310,'نسخهٔ قدیمی: ۵۰۰ دلار',24,ink); t(410,350,'inserted_by = 3 • deleted_by = 13',18,ink,False)
+box(920,275,480,105,sand,12); t(1160,310,'نسخهٔ جدید: ۴۰۰ دلار',24,ink); t(1160,350,'inserted_by = 13 • deleted_by = NULL',18,ink,False)
+c.D.line((650,327,910,327),orange,width=5)
+c.D.polygon([(910,327),(888,313),(888,341)],orange)
+box(180,430,440,50,mint,10); t(400,455,'تراکنش قدیمی: ۵۰۰ دلار را می‌بیند',20,ink)
+box(980,430,440,50,sand,10); t(1200,455,'تراکنش جدید: ۴۰۰ دلار را می‌بیند',20,ink)
+save('08-06-mvcc')
+
+# Visibility rules select the row versions visible to a transaction snapshot.
+start(620)
+card(16,15,1568,590,'قواعد رؤیت در یک نماگرفت سازگار',sea,36)
+for i,(title,desc,color) in enumerate([
+    ('۱. تراکنش‌های در حال اجرا','نوشتن‌های آن‌ها در نماگرفت دیده نمی‌شود',sea),
+    ('۲. تراکنش‌های آغازشده بعدتر','نوشتن‌های آن‌ها نادیده گرفته می‌شود',orange),
+    ('۳. تراکنش‌های لغوشده','همهٔ تغییرهای آن‌ها نامرئی است',ink),
+    ('۴. تراکنش‌های ثبت‌شدهٔ قبلی','نوشتن‌های آن‌ها قابل‌مشاهده است',mint)
+]):
+    y=135+i*105
+    box(120,y,1360,85,white,12)
+    box(130,y+8,400,69,color,10); t(330,y+42,title,21,white)
+    t(990,y+43,desc,22,ink,False)
+save('08-06-visibility')
+
+# Immutable B-tree copy-on-write creates a new root and shares unchanged pages.
+start(620)
+card(16,15,1568,590,'درخت B تغییرناپذیر و کپی هنگام نوشتن',sea,34)
+box(55,145,690,390,white,14); box(855,145,690,390,white,14)
+box(65,155,670,58,sea,12); t(400,184,'ریشهٔ قدیمی',26,white)
+box(865,155,670,58,orange,12); t(1200,184,'ریشهٔ جدید',26,white)
+for x,label,color in [(240,'صفحه A',mint),(500,'صفحه B',mint),(1040,'صفحه A',mint),(1300,'صفحه C',orange)]:
+    box(x-90,275,180,70,color,10); t(x,310,label,23,ink)
+c.D.line((400,213,240,265),sea,width=4); c.D.line((400,213,500,265),sea,width=4)
+c.D.line((1200,213,1040,265),orange,width=4); c.D.line((1200,213,1300,265),orange,width=4)
+box(180,405,440,65,sand,10); t(400,438,'صفحهٔ A مشترک می‌ماند',22,ink)
+box(960,405,480,65,sand,10); t(1200,438,'فقط صفحهٔ تغییرکرده کپی می‌شود',22,ink)
+save('08-06-immutable')

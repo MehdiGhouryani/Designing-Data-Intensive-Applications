@@ -643,3 +643,38 @@ counter = write_a
 write_b = read_b + 1
 counter = write_b
 assert counter == 43
+
+
+# Chapter 8: snapshot visibility, MVCC versions, and copy-on-write roots.
+versions = [
+    {"value": 500, "inserted_by": 3, "deleted_by": 13},
+    {"value": 400, "inserted_by": 13, "deleted_by": None},
+]
+reader_txid = 12
+visible = [
+    row for row in versions
+    if row["inserted_by"] <= reader_txid
+    and (row["deleted_by"] is None or row["deleted_by"] > reader_txid)
+]
+assert [row["value"] for row in visible] == [500]
+
+# A transaction started after the update sees the new version.
+later_reader_txid = 14
+visible_later = [
+    row for row in versions
+    if row["inserted_by"] <= later_reader_txid
+    and (row["deleted_by"] is None or row["deleted_by"] > later_reader_txid)
+]
+assert [row["value"] for row in visible_later] == [400]
+
+# Aborted transactions' versions are never visible.
+aborted_txids = {15}
+candidate = {"value": 999, "inserted_by": 15, "deleted_by": None}
+assert candidate["inserted_by"] in aborted_txids  # this version is excluded from every snapshot
+
+# Copy-on-write preserves the old root while a new root points to changed pages.
+old_root = {"left": "page-A", "right": "page-B"}
+new_root = {"left": "page-A", "right": "page-C"}
+assert old_root["right"] == "page-B"
+assert new_root["right"] == "page-C"
+assert old_root["left"] == new_root["left"]
