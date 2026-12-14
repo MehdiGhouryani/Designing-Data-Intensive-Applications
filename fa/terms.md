@@ -926,11 +926,13 @@
 |<span dir="ltr">In Doubt</span>|وضعیت تراکنش پس از رأی مثبت و پیش از دریافت تصمیم نهایی|
 |<span dir="ltr">Three-Phase Commit</span>|پروتکل ثبت اتمی با فرض کران‌دار بودن تأخیر و زمان پاسخ|
 |<span dir="ltr">3PC</span>|نام اختصاری پروتکل ثبت سه‌مرحله‌ای|
+|<span dir="ltr">Callback</span>|تابع بازفراخوانی درایور برای ارتباط با شرکت‌کننده|
+|<span dir="ltr">Heuristic Decision</span>|تصمیم یک‌جانبهٔ اضطراری با خطر نقض ثبت اتمی|
 
 <!-- reader-nav -->
 
 ---
 
-[بخش قبل](08/14.md) · [فهرست کتاب](README.md)
+[بخش قبل](08/17.md) · [فهرست کتاب](README.md)
 
 </div>
