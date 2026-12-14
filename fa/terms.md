@@ -41,6 +41,32 @@
 |<span dir="ltr">Eventual Consistency</span>|اگر نوشتن متوقف شود، نسخه‌ها سرانجام به وضعیت یکسانی می‌رسند.|
 |<span dir="ltr">Write-Ahead Log</span>|گزارشی که تغییرات پیش از اعمال در فایل‌های اصلی داده در آن ثبت می‌شوند|
 
+## انبار داده، پردازش تحلیلی و میزبانی
+
+|اصطلاح|معنای مورد استفاده در ترجمه|
+|---|---|
+|<span dir="ltr">Data Warehouse</span>|انبار داده؛ پایگاه مستقل برای پرس‌وجوهای تحلیلی|
+|<span dir="ltr">Data Silos</span>|جزیره‌های داده؛ مجموعه‌های جدا و دشوار برای ترکیب|
+|<span dir="ltr">Schema</span>|طرح‌واره یا تعریف ساختار داده|
+|<span dir="ltr">ELT</span>|استخراج، بارگذاری و تبدیل|
+|<span dir="ltr">HTAP</span>|پردازش ترکیبی تراکنشی و تحلیلی|
+|<span dir="ltr">Features</span>|ویژگی‌های ورودی مدل یادگیری ماشین|
+|<span dir="ltr">Feature Engineering</span>|مهندسی ویژگی برای آماده‌سازی ورودی مدل|
+|<span dir="ltr">NLP</span>|پردازش زبان طبیعی|
+|<span dir="ltr">Data Lake</span>|دریاچهٔ داده؛ مخزن متمرکز داده‌های خام|
+|<span dir="ltr">Data Pipeline</span>|خط لولهٔ داده برای انتقال و تبدیل داده|
+|<span dir="ltr">DataOps</span>|عملیات داده و مدیریت چرخهٔ عمر آن|
+|<span dir="ltr">CCPA</span>|قانون حریم خصوصی مصرف‌کنندگان کالیفرنیا|
+|<span dir="ltr">Reverse ETL</span>|انتقال معکوس از بخش تحلیلی به بخش عملیاتی|
+|<span dir="ltr">CRM</span>|مدیریت ارتباط با مشتری|
+|<span dir="ltr">System of Record</span>|سیستم مرجع؛ محل نگهداری نسخهٔ معتبر داده|
+|<span dir="ltr">Source of Truth</span>|منبع حقیقت؛ مرجع تعیین مقدار معتبر|
+|<span dir="ltr">Self-Hosting</span>|میزبانی و ادارهٔ نرم‌افزار توسط خود سازمان|
+|<span dir="ltr">On-Premises</span>|استقرار در محل یا زیرساخت تحت کنترل سازمان|
+|<span dir="ltr">VM</span>|ماشین مجازی|
+|<span dir="ltr">IaaS</span>|زیرساخت به‌عنوان خدمت|
+|<span dir="ltr">CPU</span>|واحد پردازش مرکزی رایانه|
+
 ## اصطلاحات فصل دوم
 
 |اصطلاح|معنا|
