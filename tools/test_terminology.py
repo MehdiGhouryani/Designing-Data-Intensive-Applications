@@ -43,8 +43,14 @@ class FirstUseTerminology(unittest.TestCase):
                 continue
 
             content = path.read_text(encoding="utf-8")
+            searchable = re.sub(
+                r"```.*?```",
+                lambda match: re.sub(r"[^\n]", " ", match.group(0)),
+                content,
+                flags=re.S,
+            )
             pattern = re.compile(r"(?<![A-Za-z0-9])" + re.escape(name) + r"(?![A-Za-z0-9])", re.I)
-            english = pattern.search(content)
+            english = pattern.search(searchable)
             if not english:
                 failures.append(f"{name}: English term is absent from {first_unit}")
                 continue
