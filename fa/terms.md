@@ -722,14 +722,14 @@
 |<span dir="ltr">Resharding</span>|تقسیم دوبارهٔ شاردهای موجود برای تغییر تعداد آن‌ها|
 |<span dir="ltr">Hash-Range Sharding</span>|بخش‌بندی بر اساس بازه‌های پیوسته از مقدارهای هش|
 |<span dir="ltr">Consistent Hashing</span>|روش هش‌گذاری‌ای که توزیع تقریباً یکنواخت و جابه‌جایی حداقلی کلیدها را هنگام تغییر تعداد شاردها هدف می‌گیرد|
-|<span dir="ltr">Rendezvous Hashing</span>|الگوریتم هش‌گذاری سازگار که به نام Highest Random Weight نیز شناخته می‌شود|
+|<span dir="ltr">Rendezvous Hashing</span>|الگوریتم هش‌گذاری سازگار که به نام <span dir="ltr">Highest Random Weight</span> نیز شناخته می‌شود|
 |<span dir="ltr">Highest Random Weight</span>|روش انتخاب گره بر اساس بالاترین وزن هش تصادفی|
 |<span dir="ltr">Jump Consistent Hashing</span>|الگوریتم هش‌گذاری سازگار با جابه‌جایی محدود کلیدها هنگام تغییر تعداد گره‌ها|
 |<span dir="ltr">Cluster Key</span>|ستون یا مجموعه‌ستون‌هایی که ترتیب رکوردها را درون یک بخش تعیین می‌کنند|
-|<span dir="ltr">Micro-Partition</span>|واحد کوچک خودکار ذخیره‌سازی داده در Snowflake|
+|<span dir="ltr">Micro-Partition</span>|واحد کوچک خودکار ذخیره‌سازی داده در <span dir="ltr">Snowflake</span>|
 |<span dir="ltr">Clustering</span>|مرتب‌سازی و گروه‌بندی داده‌ها بر اساس کلیدهای خوشه‌بندی برای بهبود اسکن و فشرده‌سازی|
-|<span dir="ltr">Murmur3</span>|تابع هش غیررمزنگاری مورد استفاده در Cassandra و ScyllaDB|
-|<span dir="ltr">MD5</span>|تابع هش که در MongoDB برای بخش‌بندی به کار می‌رود|
+|<span dir="ltr">Murmur3</span>|تابع هش غیررمزنگاری مورد استفاده در <span dir="ltr">Cassandra</span> و <span dir="ltr">ScyllaDB</span>|
+|<span dir="ltr">MD5</span>|تابع هش که در <span dir="ltr">MongoDB</span> برای بخش‌بندی به کار می‌رود|
 
 ## نقاط داغ، متعادل‌سازی و مسیریابی
 
@@ -771,6 +771,6 @@
 
 ---
 
-[بخش قبل](07/03.md) · [فهرست کتاب](README.md)
+[بخش قبل](07/12.md) · [فهرست کتاب](README.md)
 
 </div>
