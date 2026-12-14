@@ -22,9 +22,6 @@ def plain(line):
 
 def runs(text):
     """Keep surrounding punctuation in the paragraph's direction."""
-    if not FA.search(text):
-        yield text, True
-        return
     i = 0
     for m in LATIN.finditer(text):
         if m.start() > i:
@@ -85,6 +82,11 @@ def render(src):
             out.append(line)
         elif line.startswith('>'):
             out.append(line if line.strip() == '>' else inline(line))
+        elif re.match(r'^\s*(?:[-*+]|[0-9]+[.)])\s+', line):
+            marker = re.match(r'^\s*(?:[-*+]|[0-9]+[.)])\s+', line).group()
+            out.append(marker + inline(line[len(marker):]))
+        elif line.startswith('#'):
+            out.append(inline(line))
         elif line.startswith('|'):
             out.append('|'.join(inline(cell) for cell in line.split('|')))
         elif not FA.search(line):

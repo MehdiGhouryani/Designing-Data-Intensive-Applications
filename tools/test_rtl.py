@@ -26,5 +26,19 @@ class MarkdownDirectionTests(unittest.TestCase):
         self.assertNotIn('<div dir="ltr" align="left">\n\n>\n', result)
 
 
+    def test_english_headings_and_list_items_remain_markdown(self) -> None:
+        source = (
+            '<div dir="rtl" align="right">\\n\\n'
+            '## Snapshot Isolation\\n\\n'
+            '- **Atomicity**\\n'
+            '- **Consistency**\\n\\n'
+            '</div>\\n'
+        )
+        result = render(source)
+        self.assertEqual(render(result), result)
+        self.assertIn('## <span dir="ltr">Snapshot Isolation</span>', result)
+        self.assertIn('- **<span dir="ltr">Atomicity</span>**', result)
+        self.assertNotIn('<div dir="ltr" align="left">\\n\\n- ', result)
+
 if __name__ == "__main__":
     unittest.main()
