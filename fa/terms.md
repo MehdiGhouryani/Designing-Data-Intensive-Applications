@@ -20,6 +20,16 @@
 |<span dir="ltr">Search Index</span>|نمایهٔ جست‌وجو برای یافتن داده‌های منطبق با یک شرط|
 |<span dir="ltr">Stream Processing</span>|پردازش پیوستهٔ جریان رویدادها|
 |<span dir="ltr">Batch Processing</span>|پردازش دسته‌ای مجموعه‌ای از داده‌ها|
+|<span dir="ltr">BI</span>|هوش تجاری؛ تحلیل داده برای پشتیبانی از تصمیم‌گیری|
+|<span dir="ltr">ML</span>|یادگیری ماشین؛ استخراج الگو از داده‌ها|
+|<span dir="ltr">AI</span>|هوش مصنوعی؛ سامانه‌هایی برای انجام وظایف نیازمند توانایی شناختی|
+|<span dir="ltr">Data Engineers</span>|مهندسان داده؛ مسئول ساخت و نگهداری زیرساخت داده|
+|<span dir="ltr">Analytics Engineers</span>|مهندسان تحلیل؛ مسئول مدل‌سازی و تبدیل داده برای تحلیل|
+|<span dir="ltr">Point Query</span>|پرس‌وجوی نقطه‌ای بر پایهٔ یک کلید|
+|<span dir="ltr">OLTP</span>|پردازش برخط تراکنش‌ها|
+|<span dir="ltr">ETL</span>|استخراج، تبدیل و بارگذاری داده|
+|<span dir="ltr">Product Analytics</span>|تحلیل داده‌های استفاده و عملکرد محصول|
+|<span dir="ltr">Real-time Analytics</span>|تحلیل بلادرنگ داده‌ها با تأخیر اندک|
 
 ## اصطلاحات تکمیلی
 
