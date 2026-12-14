@@ -528,3 +528,30 @@ assert shard_owner[target_shard] == "node-2"
 old_owner = {"shard-1": "node-2"}
 new_owner = {"shard-1": "node-3"}
 assert old_owner["shard-1"] != new_owner["shard-1"]
+
+
+# Chapter 7: local and global secondary-index behavior.
+local_index = {
+    "shard-0": {"red": [191, 214]},
+    "shard-1": {"red": [515]},
+    "shard-2": {"blue": [702]},
+}
+# A local secondary-index lookup without a partition key fans out to all shards.
+local_red_results = [
+    record_id
+    for shard in local_index.values()
+    for record_id in shard.get("red", [])
+]
+assert set(local_red_results) == {191, 214, 515}
+
+# A global index can return the postings list from one index shard,
+# but fetching the underlying records can still touch multiple primary shards.
+global_index = {"color:red": [191, 214, 515]}
+primary_shard = {191: 0, 214: 0, 515: 1}
+postings = global_index["color:red"]
+fetch_shards = {primary_shard[record_id] for record_id in postings}
+assert fetch_shards == {0, 1}
+
+# Updating a document with several indexed terms can require multiple index shards.
+document_terms = {"color:red", "make:honda", "location:west"}
+assert len(document_terms) == 3
