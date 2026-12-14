@@ -894,6 +894,28 @@
 |<span dir="ltr">Memory-Resident Dataset</span>|مجموعه‌دادهٔ فعالی که به‌طور کامل در حافظهٔ اصلی نگهداری می‌شود|
 |<span dir="ltr">Deterministic Stored Procedure</span>|رویهٔ ذخیره‌شده‌ای که با ورودی یکسان روی همهٔ نسخه‌ها نتیجهٔ یکسان تولید می‌کند|
 
+## قفل‌گذاری دومرحله‌ای و جداسازی نماگرفت سریال‌پذیر
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Two-Phase Locking</span>|روش کنترل هم‌روندی که قفل‌ها را در مرحلهٔ رشد می‌گیرد و پس از شروع آزادسازی قفل تازه‌ای نمی‌گیرد|
+|<span dir="ltr">2PL</span>|مخفف Two-Phase Locking|
+|<span dir="ltr">Shared Lock</span>|قفل خواندنی که چند تراکنش می‌توانند هم‌زمان روی یک شیء داشته باشند|
+|<span dir="ltr">Exclusive Lock</span>|قفل نوشتنی که دسترسی خواندن و نوشتن تراکنش‌های دیگر را مسدود می‌کند|
+|<span dir="ltr">Lock Mode</span>|نوع قفل، مانند مشترک یا انحصاری، که نوع دسترسی مجاز را مشخص می‌کند|
+|<span dir="ltr">Predicate Lock</span>|قفل روی شرط یک پرس‌وجو که سطرهای فعلی و درج‌های آیندهٔ منطبق با شرط را پوشش می‌دهد|
+|<span dir="ltr">Index-Range Lock</span>|قفل روی بازه‌ای از مدخل‌های نمایه برای جلوگیری از تغییرات متعارض در آن بازه|
+|<span dir="ltr">Next-Key Lock</span>|نوعی قفل بازه‌ای که مدخل نمایه و فاصلهٔ میان مدخل‌ها را پوشش می‌دهد|
+|<span dir="ltr">Strict Two-Phase Locking</span>|گونه‌ای از 2PL که قفل‌ها را تا ثبت نهایی یا لغو تراکنش نگه می‌دارد|
+|<span dir="ltr">Pessimistic Concurrency Control</span>|رویکردی که پیش از وقوع تعارض، دسترسی‌های متعارض را با قفل مسدود می‌کند|
+|<span dir="ltr">Serializable Snapshot Isolation</span>|روش خوش‌بینانه‌ای که نماگرفت سازگار را با تشخیص وابستگی‌های خطرناک ترکیب می‌کند|
+|<span dir="ltr">SSI</span>|مخفف Serializable Snapshot Isolation|
+|<span dir="ltr">Read-Write Dependency</span>|وابستگی‌ای که وقتی یک تراکنش داده‌ای را می‌خواند و تراکنش دیگر همان داده را می‌نویسد ایجاد می‌شود|
+|<span dir="ltr">Serialization Graph</span>|گرافی که تراکنش‌ها و وابستگی‌های ترتیب اجرای آن‌ها را نشان می‌دهد|
+|<span dir="ltr">Dangerous Structure</span>|الگوی وابستگی‌ای که می‌تواند چرخهٔ غیرسریال‌پذیر ایجاد کند|
+|<span dir="ltr">Serialization Failure</span>|لغو تراکنش به‌دلیل اینکه ثبت آن نتیجه‌ای ناسازگار با اجرای سریالی ایجاد می‌کند|
+|<span dir="ltr">Conflict Detection</span>|شناسایی وابستگی‌های متعارض میان تراکنش‌های هم‌زمان|
+
 <!-- reader-nav -->
 
 ---

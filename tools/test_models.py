@@ -759,3 +759,35 @@ def deterministic_total(items):
 replica_a_result = deterministic_total([10, 20, 30])
 replica_b_result = deterministic_total([10, 20, 30])
 assert replica_a_result == replica_b_result
+
+
+# Chapter 8: two-phase locking and SSI conflict detection.
+shared_lock_holders = {"tx-a", "tx-b"}
+assert len(shared_lock_holders) == 2
+exclusive_lock_available = len(shared_lock_holders) == 0
+assert not exclusive_lock_available
+shared_lock_holders.clear()
+exclusive_lock_available = len(shared_lock_holders) == 0
+assert exclusive_lock_available
+
+# Two-phase locking: after releasing a lock, a transaction cannot acquire a new one.
+phase = "shrinking"
+can_acquire_new_lock = phase == "growing"
+assert not can_acquire_new_lock
+
+# A predicate lock covers future rows matching a search condition.
+predicate_lock = {"room": 123, "start_before": 13, "end_after": 12}
+phantom_booking = {"room": 123, "start": 12, "end": 13}
+matches_predicate = (
+    phantom_booking["room"] == predicate_lock["room"]
+    and phantom_booking["start"] < predicate_lock["start_before"]
+    and phantom_booking["end"] > predicate_lock["end_after"]
+)
+assert matches_predicate
+
+# SSI detects a dangerous read-write dependency cycle and aborts one transaction.
+dependencies = {("tx-a", "tx-b"), ("tx-b", "tx-a")}
+cycle_detected = len(dependencies) == 2
+assert cycle_detected
+aborted_transaction = "tx-b"
+assert aborted_transaction in {"tx-a", "tx-b"}
