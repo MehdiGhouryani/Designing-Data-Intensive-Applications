@@ -733,3 +733,29 @@ assert len(bookings) == 2
 locked_slots = {(123, "2025-01-01T12:00")}
 requested_slot = (123, "2025-01-01T12:00")
 assert requested_slot in locked_slots
+
+
+# Chapter 8: serial execution, stored procedures, and shard-local transactions.
+transactions = ["A", "B", "C"]
+serial_order = []
+for tx in transactions:
+    serial_order.append(tx)
+assert serial_order == ["A", "B", "C"]
+
+# Stored procedures reduce application/database round trips.
+interactive_round_trips = 4
+stored_procedure_round_trips = 1
+assert stored_procedure_round_trips < interactive_round_trips
+
+# A shard-local transaction touches one shard; a cross-shard transaction touches several.
+local_shards = {2}
+cross_shards = {2, 5}
+assert len(local_shards) == 1
+assert len(cross_shards) > 1
+
+# Deterministic replication executes the same procedure with the same result.
+def deterministic_total(items):
+    return sum(items)
+replica_a_result = deterministic_total([10, 20, 30])
+replica_b_result = deterministic_total([10, 20, 30])
+assert replica_a_result == replica_b_result

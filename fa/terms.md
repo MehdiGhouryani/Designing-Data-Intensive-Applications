@@ -878,6 +878,22 @@
 |<span dir="ltr">Time Range Overlap</span>|هم‌پوشانی دو بازهٔ زمانی که برای بررسی تعارض رزروها استفاده می‌شود|
 |<span dir="ltr">Multi-Object Constraint</span>|محدودیتی که اعتبار آن به وضعیت چند رکورد یا شیء داده وابسته است|
 
+## سریال‌پذیری و اجرای تک‌ریسمانی
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Actual Serial Execution</span>|اجرای تراکنش‌ها به‌ترتیب و روی یک رشتهٔ اجرایی برای حذف هم‌روندی|
+|<span dir="ltr">Single-Threaded Transaction Processing</span>|پردازش تراکنش‌ها با یک رشتهٔ اجرایی در هر پردازشگر یا شارد|
+|<span dir="ltr">Stored Procedure</span>|کدی که از پیش در پایگاه داده ذخیره و در همان سرور اجرا می‌شود|
+|<span dir="ltr">Interactive Transaction</span>|تراکنشی که برنامه در چند مرحله و با رفت‌وبرگشت‌های متوالی به پایگاه داده اجرا می‌کند|
+|<span dir="ltr">SQL/PSM</span>|استاندارد SQL برای ماژول‌ها و رویه‌های ذخیره‌شده|
+|<span dir="ltr">Cross-Shard Transaction</span>|تراکنشی که داده یا شاردهای بیش از یک بخش را درگیر می‌کند|
+|<span dir="ltr">Shard-Local Transaction</span>|تراکنشی که همهٔ خواندن‌ها و نوشتن‌های آن در یک شارد انجام می‌شود|
+|<span dir="ltr">Cross-Shard Coordination</span>|هماهنگی لازم میان چند شارد برای اجرای یک تراکنش مشترک|
+|<span dir="ltr">Transaction Processor</span>|بخشی از پایگاه داده که اجرای تراکنش‌ها را مدیریت می‌کند|
+|<span dir="ltr">Memory-Resident Dataset</span>|مجموعه‌دادهٔ فعالی که به‌طور کامل در حافظهٔ اصلی نگهداری می‌شود|
+|<span dir="ltr">Deterministic Stored Procedure</span>|رویهٔ ذخیره‌شده‌ای که با ورودی یکسان روی همهٔ نسخه‌ها نتیجهٔ یکسان تولید می‌کند|
+
 <!-- reader-nav -->
 
 ---
