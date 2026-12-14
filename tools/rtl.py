@@ -83,6 +83,8 @@ def render(src):
                 math_block = True
         elif line.startswith(('<!--', '![', '|---')):
             out.append(line)
+        elif line.startswith('>'):
+            out.append(line if line.strip() == '>' else inline(line))
         elif line.startswith('|'):
             out.append('|'.join(inline(cell) for cell in line.split('|')))
         elif not FA.search(line):
