@@ -767,7 +767,7 @@
 |<span dir="ltr">Index Staleness</span>|قدیمی بودن نتیجهٔ نمایه نسبت به دادهٔ اصلی|
 |<span dir="ltr">Index Fan-Out</span>|ارسال یک پرس‌وجوی نمایه به چند شارد و ترکیب پاسخ‌ها|
 
-## تراکنش‌ها و تضمین‌های ACID
+## تراکنش‌ها و تضمین‌های <span dir="ltr">ACID</span>
 
 |اصطلاح|معنا|
 |---|---|
@@ -775,7 +775,7 @@
 |<span dir="ltr">Abort</span>|لغو تراکنش و کنار گذاشتن تغییرهای انجام‌شده در آن|
 |<span dir="ltr">Rollback</span>|بازگرداندن پایگاه داده به وضعیت پیش از تغییرهای تراکنش لغوشده|
 |<span dir="ltr">ACID</span>|چهار ویژگی اتمی‌بودن، سازگاری، جداسازی و دوام در تراکنش‌ها|
-|<span dir="ltr">BASE</span>|توصیفی مبهم برای سیستم‌هایی که تضمین‌های ACID را فراهم نمی‌کنند|
+|<span dir="ltr">BASE</span>|توصیفی مبهم برای سیستم‌هایی که تضمین‌های <span dir="ltr">ACID</span> را فراهم نمی‌کنند|
 |<span dir="ltr">Atomicity</span>|تضمین ثبت همهٔ تغییرهای تراکنش یا کنار گذاشتن همهٔ آن‌ها|
 |<span dir="ltr">Consistency</span>|حفظ ناورداها و قواعد اعتبار داده در مرز تراکنش|
 |<span dir="ltr">Isolation</span>|جلوگیری از تداخل نامعتبر تراکنش‌های هم‌زمان|
@@ -788,8 +788,8 @@
 |<span dir="ltr">Snapshot Isolation</span>|سطح جداسازی‌ای که هر تراکنش را بر اساس یک نماگرفت سازگار از داده اجرا می‌کند|
 |<span dir="ltr">fsync</span>|فراخوانی سیستمی برای اطمینان از نوشته شدن داده روی ذخیره‌سازی پایدار|
 |<span dir="ltr">Nonvolatile Storage</span>|ذخیره‌سازی‌ای که داده را پس از قطع برق نیز حفظ می‌کند|
-|<span dir="ltr">System R</span>|پروژهٔ پژوهشی IBM که مدل تراکنش و نخستین پیاده‌سازی SQL را شکل داد|
-|<span dir="ltr">ACID Compliance</span>|ادعای پشتیبانی یک پایگاه داده از تضمین‌های تراکنشی ACID|
+|<span dir="ltr">System R</span>|پروژهٔ پژوهشی <span dir="ltr">IBM</span> که مدل تراکنش و نخستین پیاده‌سازی <span dir="ltr">SQL</span> را شکل داد|
+|<span dir="ltr">ACID Compliance</span>|ادعای پشتیبانی یک پایگاه داده از تضمین‌های تراکنشی <span dir="ltr">ACID</span>|
 |<span dir="ltr">Race Condition</span>|خطایی که از وابستگی نتیجه به ترتیب نامطمئن عملیات هم‌زمان ایجاد می‌شود|
 |<span dir="ltr">Concurrency Control</span>|سازوکار مدیریت دسترسی و تغییر هم‌زمان داده توسط چند تراکنش|
 
@@ -815,6 +815,6 @@
 
 ---
 
-[بخش قبل](07/12.md) · [فهرست کتاب](README.md)
+[بخش قبل](08/03.md) · [فهرست کتاب](README.md)
 
 </div>
