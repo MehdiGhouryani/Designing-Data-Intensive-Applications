@@ -824,7 +824,7 @@
 |<span dir="ltr">Cascading Abort</span>|لغو زنجیره‌ای تراکنش‌هایی که دادهٔ ثبت‌نشدهٔ یک تراکنش لغوشده را خوانده‌اند|
 |<span dir="ltr">Read Skew</span>|ناهنجاری‌ای که در آن یک تراکنش ترکیبی از مقدارهای متعلق به زمان‌های متفاوت را می‌خواند|
 |<span dir="ltr">Lock Contention</span>|رقابت چند تراکنش برای به‌دست آوردن قفل یک منبع داده|
-|<span dir="ltr">Secure FTP</span>|روش انتقال فایل از طریق FTP همراه با سازوکارهای امنیتی|
+|<span dir="ltr">Secure FTP</span>|روش انتقال فایل از طریق <span dir="ltr">FTP</span> همراه با سازوکارهای امنیتی|
 |<span dir="ltr">Isolation Anomaly</span>|نتیجهٔ نامعتبری که از تعامل تراکنش‌های هم‌زمان در یک سطح جداسازی ایجاد می‌شود|
 
 ## جداسازی نماگرفت و کنترل هم‌روندی چندنسخه‌ای
@@ -832,16 +832,16 @@
 |اصطلاح|معنا|
 |---|---|
 |<span dir="ltr">Multiversion Concurrency Control</span>|روش نگهداری چند نسخه از یک سطر برای فراهم کردن نماگرفت سازگار به تراکنش‌های هم‌زمان|
-|<span dir="ltr">MVCC</span>|مخفف Multiversion Concurrency Control|
+|<span dir="ltr">MVCC</span>|مخفف <span dir="ltr">Multiversion Concurrency Control</span>|
 |<span dir="ltr">Transaction ID</span>|شناسهٔ یکتایی که به هر تراکنش اختصاص داده می‌شود و برای تعیین رؤیت نسخه‌ها کاربرد دارد|
 |<span dir="ltr">Visibility Rule</span>|قاعده‌ای که مشخص می‌کند یک تراکنش کدام نسخه‌های سطر را می‌تواند ببیند|
-|<span dir="ltr">Vacuum</span>|فرایند پاک‌سازی و بازیابی فضای نسخه‌های قدیمی در PostgreSQL|
-|<span dir="ltr">Immutable B-Tree</span>|درخت B تغییرناپذیری که با ساخت ریشه و صفحه‌های جدید به‌روزرسانی می‌شود|
-|<span dir="ltr">Heap</span>|ساختار ذخیره‌سازی سطرهای جدول در PostgreSQL|
-|<span dir="ltr">Row Version</span>|یکی از نسخه‌های ثبت‌شدهٔ یک سطر که در MVCC نگهداری می‌شود|
+|<span dir="ltr">Vacuum</span>|فرایند پاک‌سازی و بازیابی فضای نسخه‌های قدیمی در <span dir="ltr">PostgreSQL</span>|
+|<span dir="ltr">Immutable B-Tree</span>|درخت <span dir="ltr">B</span> تغییرناپذیری که با ساخت ریشه و صفحه‌های جدید به‌روزرسانی می‌شود|
+|<span dir="ltr">Heap</span>|ساختار ذخیره‌سازی سطرهای جدول در <span dir="ltr">PostgreSQL</span>|
+|<span dir="ltr">Row Version</span>|یکی از نسخه‌های ثبت‌شدهٔ یک سطر که در <span dir="ltr">MVCC</span> نگهداری می‌شود|
 |<span dir="ltr">Version Chain</span>|فهرست پیوندی نسخه‌های قدیمی و جدید یک سطر|
-|<span dir="ltr">HOT Update</span>|بهینه‌سازی PostgreSQL برای به‌روزرسانی سطر بدون تغییر مدخل‌های نمایه در شرایط مشخص|
-|<span dir="ltr">Repeatable Read</span>|نام یک سطح جداسازی در SQL که معنای دقیق آن میان پایگاه‌های داده متفاوت است|
+|<span dir="ltr">HOT Update</span>|بهینه‌سازی <span dir="ltr">PostgreSQL</span> برای به‌روزرسانی سطر بدون تغییر مدخل‌های نمایه در شرایط مشخص|
+|<span dir="ltr">Repeatable Read</span>|نام یک سطح جداسازی در <span dir="ltr">SQL</span> که معنای دقیق آن میان پایگاه‌های داده متفاوت است|
 |<span dir="ltr">Consistent Snapshot</span>|نمایی از داده که همهٔ تغییرهای قابل‌مشاهدهٔ آن با یک نقطهٔ زمانی سازگارند|
 |<span dir="ltr">Read-Only Transaction</span>|تراکنشی که داده را می‌خواند اما هیچ تغییری در پایگاه داده ثبت نمی‌کند|
 
@@ -860,13 +860,13 @@
 |<span dir="ltr">Deadlock Detection</span>|تشخیص چرخهٔ انتظار قفل‌ها و لغو یکی از تراکنش‌های درگیر|
 |<span dir="ltr">Commutative Operation</span>|عملیاتی که نتیجهٔ آن با تغییر ترتیب اجرای عملیات مستقل یکسان می‌ماند|
 |<span dir="ltr">Noncommutative Operation</span>|عملیاتی که نتیجهٔ آن به ترتیب اجرای عملیات وابسته است|
-|<span dir="ltr">FOR UPDATE</span>|بند SQL برای قفل کردن سطرهای برگردانده‌شده توسط یک پرس‌وجو|
-|<span dir="ltr">CAS</span>|مخفف Compare-and-Swap یا Compare-and-Set|
+|<span dir="ltr">FOR UPDATE</span>|بند <span dir="ltr">SQL</span> برای قفل کردن سطرهای برگردانده‌شده توسط یک پرس‌وجو|
+|<span dir="ltr">CAS</span>|مخفف <span dir="ltr">Compare-and-Swap</span> یا <span dir="ltr">Compare-and-Set</span>|
 
 <!-- reader-nav -->
 
 ---
 
-[بخش قبل](08/03.md) · [فهرست کتاب](README.md)
+[بخش قبل](08/07.md) · [فهرست کتاب](README.md)
 
 </div>
