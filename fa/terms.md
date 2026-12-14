@@ -731,6 +731,28 @@
 |<span dir="ltr">Murmur3</span>|تابع هش غیررمزنگاری مورد استفاده در Cassandra و ScyllaDB|
 |<span dir="ltr">MD5</span>|تابع هش که در MongoDB برای بخش‌بندی به کار می‌رود|
 
+## نقاط داغ، متعادل‌سازی و مسیریابی
+
+|اصطلاح|معنا|
+|---|---|
+|<span dir="ltr">Skewed Workload</span>|بار کاری‌ای که داده یا تعداد درخواست‌ها به‌طور نامتوازن میان کلیدها و بخش‌ها توزیع شده است|
+|<span dir="ltr">Hot Key Splitting</span>|تقسیم بار یک کلید داغ میان چند کلید مشتق‌شده برای توزیع نوشتن‌ها|
+|<span dir="ltr">Heat Management</span>|قابلیت خودکار برای تشخیص و مدیریت بخش‌های داغ|
+|<span dir="ltr">Adaptive Capacity</span>|سازوکار تنظیم خودکار ظرفیت برای پاسخ به تغییر بار کاری|
+|<span dir="ltr">Automatic Rebalancing</span>|تقسیم یا جابه‌جایی خودکار شاردها میان گره‌ها|
+|<span dir="ltr">Manual Rebalancing</span>|متعادل‌سازی شاردها با تصمیم و تأیید مدیر سیستم|
+|<span dir="ltr">Cascading Failure</span>|زنجیره‌ای از خرابی‌ها که در آن فشار یا خرابی یک گره باعث ازکارافتادگی گره‌های دیگر می‌شود|
+|<span dir="ltr">Request Routing</span>|تعیین گرهٔ مناسب برای پردازش درخواست مربوط به یک کلید یا شارد|
+|<span dir="ltr">Routing Tier</span>|لایه‌ای آگاه از شارد که درخواست‌ها را به گرهٔ مسئول هدایت می‌کند|
+|<span dir="ltr">Shard Assignment</span>|نگاشت شاردها به گره‌هایی که آن‌ها را نگهداری می‌کنند|
+|<span dir="ltr">Coordination Service</span>|سرویسی برای ثبت و انتشار وضعیت مرجع و هماهنگی میان گره‌ها|
+|<span dir="ltr">ZooKeeper</span>|سرویس هماهنگی توزیع‌شده برای نگهداری وضعیت و تخصیص منابع|
+|<span dir="ltr">etcd</span>|ذخیره‌ساز کلید-مقدار توزیع‌شده برای هماهنگی و نگهداری پیکربندی خوشه|
+|<span dir="ltr">Gossip Protocol</span>|پروتکلی که گره‌ها با تبادل دوره‌ای اطلاعات، تغییرات وضعیت خوشه را منتشر می‌کنند|
+|<span dir="ltr">Raft Consensus</span>|الگوریتم اجماعی برای توافق گره‌ها بر سر ترتیب و وضعیت مشترک|
+|<span dir="ltr">Round-Robin Load Balancer</span>|متعادل‌کنندهٔ باری که درخواست‌ها را به‌نوبت میان گره‌ها توزیع می‌کند|
+|<span dir="ltr">Cutover</span>|مرحلهٔ انتقال مالکیت یا مسیریابی از گرهٔ قدیمی به گرهٔ جدید|
+
 <!-- reader-nav -->
 
 ---

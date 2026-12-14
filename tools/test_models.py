@@ -507,3 +507,24 @@ assert before == after
 # Hash-range sharding keeps each shard's hash interval contiguous.
 hash_ranges = [(0, 16383), (16384, 32767), (32768, 49151), (49152, 65535)]
 assert all(hash_ranges[i][1] + 1 == hash_ranges[i + 1][0] for i in range(3))
+
+
+# Chapter 7: hot-key splitting, shard cutover, and request-routing choices.
+hot_key = "celebrity-post"
+split_keys = [f"{hot_key}:{i:02d}" for i in range(100)]
+assert len(set(split_keys)) == 100
+
+# Reads from a split hot key must aggregate every derived key.
+read_fragments = {key: i for i, key in enumerate(split_keys)}
+assert len(read_fragments) == 100
+assert sum(read_fragments.values()) == 4950
+
+# Routing options all resolve to the owner of the target shard.
+shard_owner = {"shard-0": "node-1", "shard-1": "node-2"}
+target_shard = "shard-1"
+assert shard_owner[target_shard] == "node-2"
+
+# During cutover, old and new routing maps can temporarily coexist.
+old_owner = {"shard-1": "node-2"}
+new_owner = {"shard-1": "node-3"}
+assert old_owner["shard-1"] != new_owner["shard-1"]
