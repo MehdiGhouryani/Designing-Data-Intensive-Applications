@@ -43,18 +43,21 @@ class FirstUseTerminology(unittest.TestCase):
                 continue
 
             content = path.read_text(encoding="utf-8")
-            blocks = [block for block in re.split(r"\n\s*\n", content) if block.strip()]
             pattern = re.compile(r"(?<![A-Za-z0-9])" + re.escape(name) + r"(?![A-Za-z0-9])", re.I)
-            matching = []
-            for block in blocks:
-                english = pattern.search(block)
-                persian = block.find(fa_term)
-                if english and persian >= 0:
-                    matching.append((persian, english.start()))
-            if not matching:
-                failures.append(f"{name}: {fa_term!r} and English term are not in the same block in {first_unit}")
-            elif not any(fa_pos < en_pos for fa_pos, en_pos in matching):
-                failures.append(f"{name}: Persian equivalent must precede English in {first_unit}")
+            english = pattern.search(content)
+            if not english:
+                failures.append(f"{name}: English term is absent from {first_unit}")
+                continue
+
+            start = content.rfind("\n\n", 0, english.start()) + 2
+            end = content.find("\n\n", english.end())
+            block = content[start:end if end >= 0 else len(content)]
+            persian = block.find(fa_term)
+            english_pos = english.start() - start
+            if persian < 0:
+                failures.append(f"{name}: {fa_term!r} is absent from the first-use block in {first_unit}")
+            elif persian >= english_pos:
+                failures.append(f"{name}: Persian equivalent must precede the first English occurrence in {first_unit}")
 
         self.assertEqual([], failures, "\n".join(failures))
 
