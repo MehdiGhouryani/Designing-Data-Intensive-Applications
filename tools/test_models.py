@@ -614,3 +614,32 @@ assert not should_process_retry
 # Exponential backoff increases delay between repeated attempts.
 delays = [1, 2, 4, 8]
 assert all(delays[i + 1] == delays[i] * 2 for i in range(len(delays) - 1))
+
+
+# Chapter 8: read-committed guarantees and row-level locking.
+committed_value = 2
+uncommitted_value = 3
+# A read-committed transaction sees the old value until commit.
+reader_value_before_commit = committed_value
+assert reader_value_before_commit == 2
+committed_value = uncommitted_value
+reader_value_after_commit = committed_value
+assert reader_value_after_commit == 3
+
+# A second writer must wait until the first writer commits or aborts.
+row_lock_owner = "transaction-A"
+writer_b_can_write = row_lock_owner is None
+assert not writer_b_can_write
+row_lock_owner = None
+writer_b_can_write = row_lock_owner is None
+assert writer_b_can_write
+
+# Read committed prevents dirty writes, but not the lost-update pattern.
+counter = 42
+read_a = counter
+read_b = counter
+write_a = read_a + 1
+counter = write_a
+write_b = read_b + 1
+counter = write_b
+assert counter == 43
