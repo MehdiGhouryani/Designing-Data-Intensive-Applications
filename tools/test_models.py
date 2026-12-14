@@ -555,3 +555,32 @@ assert fetch_shards == {0, 1}
 # Updating a document with several indexed terms can require multiple index shards.
 document_terms = {"color:red", "make:honda", "location:west"}
 assert len(document_terms) == 3
+
+
+# Chapter 8: transaction atomicity, invariants, and concurrent counter updates.
+account = {"debit": 100, "credit": 100}
+transaction_changes = {"debit": 90, "credit": 90}
+assert sum(transaction_changes.values()) == 180
+# An aborted transaction leaves the original committed state unchanged.
+aborted_state = dict(account)
+assert aborted_state == {"debit": 100, "credit": 100}
+
+# Two read-modify-write increments can lose one update without isolation.
+initial_counter = 42
+client_a_read = initial_counter
+client_b_read = initial_counter
+client_a_write = client_a_read + 1
+client_b_write = client_b_read + 1
+assert client_a_write == 43 and client_b_write == 43
+assert client_b_write != initial_counter + 2
+
+# Serial execution preserves both increments.
+serial_counter = 42
+serial_counter += 1
+serial_counter += 1
+assert serial_counter == 44
+
+# ACID consistency can be expressed as an application invariant.
+def balanced(accounts):
+    return sum(a["debit"] for a in accounts) == sum(a["credit"] for a in accounts)
+assert balanced([{"debit": 50, "credit": 50}, {"debit": 25, "credit": 25}])
