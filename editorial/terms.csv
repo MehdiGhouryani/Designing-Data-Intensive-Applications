@@ -19,8 +19,8 @@ Write-Ahead Log,,ثبت تغییر پیش از اعمال در فایل اصلی
 BI,هوش تجاری,هوش تجاری,01-01,draft
 ML,یادگیری ماشین,یادگیری ماشین,01-01,draft
 AI,هوش مصنوعی,هوش مصنوعی,01-01,draft
-Operational Systems,,سیستم‌های عملیاتی,01-01,draft
-Analytical Systems,,سیستم‌های تحلیلی,01-01,draft
+Operational Systems,سیستم‌های عملیاتی,سیستم‌های عملیاتی,01-01,draft
+Analytical Systems,سیستم‌های تحلیلی,سیستم‌های تحلیلی,01-01,draft
 Transaction,تراکنش,تراکنش,01-02,draft
 Point Query,پرس‌وجوی نقطه‌ای,پرس‌وجوی نقطه‌ای,01-02,draft
 OLTP,پردازش برخط تراکنش‌ها,پردازش برخط تراکنش‌ها,01-02,draft
