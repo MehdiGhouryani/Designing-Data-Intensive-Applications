@@ -44,6 +44,7 @@ jobs:
         run: |
           python tools/test_rtl.py
           python tools/test_models.py
+          python tools/test_terminology.py
           python tools/test_editions.py
           python tools/rtl.py --check
           python tools/navigation.py --check
