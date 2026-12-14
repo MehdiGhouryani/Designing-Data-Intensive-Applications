@@ -147,43 +147,43 @@ OBT,یک جدول بزرگ,یک جدول بزرگ,03-05,draft
 Fact Table,جدول واقعیت‌ها,جدول واقعیت‌ها,03-05,draft
 Dimension Table,جدول بُعد,جدول بُعد,03-05,draft
 SKU,کد شناسایی کالا در انبار,کد شناسایی کالا در انبار,03-05,draft
-Shredding,,تقسیم ساختار سند میان چند جدول,03-06,draft
-Fractional Indexing,,تعیین جایگاه با اعداد کسری,03-06,draft
-Schemaless,,بدون طرح‌وارهٔ اجباری,03-06,draft
-Schema-on-read,,تفسیر ساختار هنگام خواندن,03-06,draft
-Schema-on-write,,اعمال طرح‌واره هنگام نوشتن,03-06,draft
-Wide-column,,ستون‌گسترده,03-06,draft
-Nonsimple Domains,,دامنه‌های غیرساده,03-06,draft
-Vertex,,رأس گراف,03-07,draft
-Edge,,یال میان دو رأس,03-07,draft
-Adjacency List,,فهرست مجاورت,03-07,draft
-Adjacency Matrix,,ماتریس مجاورت,03-07,draft
-Knowledge Graph,,گراف دانش,03-07,draft
-Property Graph,,گراف ویژگی‌دار,03-07,draft
-Triple Store,,ذخیره‌سازی سه‌تایی‌ها,03-07,draft
-Tail Vertex,,رأس مبدأ,03-08,draft
-Head Vertex,,رأس مقصد,03-08,draft
-Hypergraph,,ابرگراف,03-08,draft
-Cypher,,زبان پرس‌وجوی گراف‌های ویژگی‌دار,03-09,draft
-Recursive Common Table Expression,,عبارت جدولی مشترک بازگشتی,03-10,draft
-GQL,,زبان پرس‌وجوی گراف,03-10,draft
-Subject,,نهاد سه‌تایی,03-11,draft
-Predicate,,محمول سه‌تایی,03-11,draft
-Object,,مفعول سه‌تایی,03-11,draft
-Turtle,,قالب متنی برای بیان سه‌تایی‌ها,03-11,draft
-Semantic Web,,وب معنایی,03-11,draft
-RDF,,چارچوب توصیف منابع,03-11,draft
-URI,,شناسهٔ یکنواخت منبع,03-11,draft
-Namespace,,فضای نام,03-11,draft
-SPARQL,,زبان پرس‌وجو از داده‌های RDF,03-11,draft
+Shredding,تجزیهٔ سند,تقسیم ساختار سند میان چند جدول,03-06,draft
+Fractional Indexing,نمایه‌گذاری کسری,تعیین جایگاه با اعداد کسری,03-06,draft
+Schemaless,بدون طرح‌وارهٔ اجباری,بدون طرح‌وارهٔ اجباری,03-06,draft
+Schema-on-read,طرح‌واره هنگام خواندن,تفسیر ساختار هنگام خواندن,03-06,draft
+Schema-on-write,طرح‌واره هنگام نوشتن,اعمال طرح‌واره هنگام نوشتن,03-06,draft
+Wide-column,ستون‌گسترده,ستون‌گسترده,03-06,draft
+Nonsimple Domains,دامنه‌های غیرساده,دامنه‌های غیرساده,03-06,draft
+Vertex,رأس,رأس گراف,03-07,draft
+Edge,یال,یال میان دو رأس,03-07,draft
+Adjacency List,فهرست مجاورت,فهرست مجاورت,03-07,draft
+Adjacency Matrix,ماتریس مجاورت,ماتریس مجاورت,03-07,draft
+Knowledge Graph,گراف دانش,گراف دانش,03-07,draft
+Property Graph,گراف ویژگی‌دار,گراف ویژگی‌دار,03-07,draft
+Triple Store,ذخیره‌سازی سه‌تایی‌ها,ذخیره‌سازی سه‌تایی‌ها,03-07,draft
+Tail Vertex,رأس مبدأ,رأس مبدأ,03-08,draft
+Head Vertex,رأس مقصد,رأس مقصد,03-08,draft
+Hypergraph,ابرگراف,ابرگراف,03-08,draft
+Cypher,زبان پرس‌وجوی گراف‌های ویژگی‌دار,زبان پرس‌وجوی گراف‌های ویژگی‌دار,03-00,draft
+Recursive Common Table Expression,عبارت جدولی مشترک بازگشتی,عبارت جدولی مشترک بازگشتی,03-10,draft
+GQL,زبان پرس‌وجوی گراف,زبان پرس‌وجوی گراف,03-10,draft
+Subject,نهاد,نهاد سه‌تایی,03-11,draft
+Predicate,محمول,محمول سه‌تایی,03-11,draft
+Object,مفعول,مفعول سه‌تایی,03-11,draft
+Turtle,قالب متنی,قالب متنی برای بیان سه‌تایی‌ها,03-11,draft
+Semantic Web,وب معنایی,وب معنایی,03-11,draft
+RDF,چارچوب توصیف منابع,چارچوب توصیف منابع,03-11,draft
+URI,شناسهٔ یکنواخت منبع,شناسهٔ یکنواخت منبع,03-11,draft
+Namespace,فضای نام,فضای نام,03-11,draft
+SPARQL,زبان پرس‌وجوی داده‌های گرافی,زبان پرس‌وجو از داده‌های RDF,03-00,draft
 GraphQL,زبان پرس‌وجو برای رابط‌های برنامه‌نویسی,زبان پرس‌وجو برای رابط‌های برنامه‌نویسی,preface-02,draft
-Event Log,,دفتر ثبت رویدادها,03-14,draft
-Read Model,,مدل خواندن,03-14,draft
-CQRS,,تفکیک مسئولیت فرمان و پرس‌وجو,03-14,draft
-Command,,فرمان,03-14,draft
-Crypto-shredding,,حذف کلید رمز برای ناممکن کردن بازیابی داده,03-14,draft
-Merge,,ادغام,03-15,draft
-One-hot Encoding,,کدگذاری با یک ستون برای هر مقدار ممکن,03-15,draft
+Event Log,دفتر ثبت رویدادها,دفتر ثبت رویدادها,03-14,draft
+Read Model,مدل خواندن,مدل خواندن,03-14,draft
+CQRS,تفکیک مسئولیت فرمان و پرس‌وجو,تفکیک مسئولیت فرمان و پرس‌وجو,03-14,draft
+Command,فرمان,فرمان,03-14,draft
+Crypto-shredding,حذف کلید رمز برای ناممکن کردن بازیابی داده,حذف کلید رمز برای ناممکن کردن بازیابی داده,03-14,draft
+Merge,ادغام,ادغام,03-15,draft
+One-hot Encoding,کدگذاری با یک ستون برای هر مقدار ممکن,کدگذاری با یک ستون برای هر مقدار ممکن,03-15,draft
 Storage Engine,,موتور ذخیره‌سازی,04-00,draft
 B-Tree,,درخت بی,04-00,draft
 Log,,دنبالهٔ رکوردها با امکان افزودن فقط به انتها,04-00,draft
