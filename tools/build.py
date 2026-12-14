@@ -112,7 +112,7 @@ for line in manuscript():
   p.paragraph_format.keep_with_next=False
   continue
  if a in '#+!@':p.paragraph_format.keep_with_next=True
- if (a=='@' and (not mobile or t.startswith(('فصل ۵    /    صفحه‌های ۱۹۳','فصل ۶    /    صفحه‌های ۲۴۴','فصل ۷    /    صفحه‌های ۲۷۳','فصل ۸    /    صفحه‌های ۳۲۳','فصل ۵    /    صفحه‌های ۱۶۱','فصل ۴    /    صفحه‌های ۱۵۱','فصل ۴    /    صفحه‌های ۱۱۵','فصل ۳    /    صفحه‌های ۱۰۸','فصل ۲    /    صفحه‌های ۳۳','فصل ۳    /    صفحه‌های ۶۵','فصل ۱    /    صفحه‌های ۱ و ۲','پیوست','فصل ۱    /    صفحه‌های ۲۶','فصل ۲    /    صفحه‌های ۵۷')))):p.paragraph_format.page_break_before=True
+ if (a=='@' and (not mobile or t.startswith(('فصل ۸    /    صفحه‌های ۳۳۷','فصل ۵    /    صفحه‌های ۱۹۳','فصل ۶    /    صفحه‌های ۲۴۴','فصل ۷    /    صفحه‌های ۲۷۳','فصل ۸    /    صفحه‌های ۳۲۳','فصل ۵    /    صفحه‌های ۱۶۱','فصل ۴    /    صفحه‌های ۱۵۱','فصل ۴    /    صفحه‌های ۱۱۵','فصل ۳    /    صفحه‌های ۱۰۸','فصل ۲    /    صفحه‌های ۳۳','فصل ۳    /    صفحه‌های ۶۵','فصل ۱    /    صفحه‌های ۱ و ۲','پیوست','فصل ۱    /    صفحه‌های ۲۶','فصل ۲    /    صفحه‌های ۵۷')))):p.paragraph_format.page_break_before=True
  if a=='+' and not t.startswith(('توماس','مارتین')):p.style='Heading 2';p.paragraph_format.space_before=Pt(4)
  if t=='محاسبهٔ صدک‌ها' and mobile:p.paragraph_format.page_break_before=True
  if t=='جمع‌بندی' and a=='#' and chapter_two and not mobile:p.paragraph_format.page_break_before=True

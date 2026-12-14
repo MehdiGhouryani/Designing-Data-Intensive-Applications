@@ -76,6 +76,6 @@ assert set(images)=={str(p.resolve()) for p in Path('figures').glob('*.png')}
 refs4 = Path('fa/04/references.md').read_text()
 assert list(map(int, re.findall(r'^\[(\d+)\]', refs4, re.M))) == list(range(1, 105))
 
-for chapter, count in ((5, 52), (6, 65), (7, 33)):
+for chapter, count in ((5, 52), (6, 65), (7, 33), (8, 87)):
     refs = Path(f'fa/{chapter:02}/references.md').read_text()
     assert list(map(int, re.findall(r'^\[(\d+)\]', refs, re.M))) == list(range(1, count + 1)), chapter

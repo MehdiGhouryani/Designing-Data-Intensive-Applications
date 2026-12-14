@@ -17,7 +17,7 @@
 |Chapter 5. Encoding and Evolution|185|13|13|13|0|
 |Chapter 6. Replication|221|18|18|18|0|
 |Chapter 7. Sharding|275|13|13|13|0|
-|Chapter 8. Transactions|301|19|18|18|0|
+|Chapter 8. Transactions|301|19|19|19|0|
 |Chapter 9. The Trouble with Distributed Systems|369|20|0|0|0|
 |Chapter 10. Consistency and Consensus|425|14|0|0|0|
 |Chapter 11. Batch Processing|475|22|0|0|0|
@@ -28,6 +28,6 @@
 |Index|633|1|0|0|0|
 |About the Authors|672|1|0|0|0|
 |Colophon|672|1|0|0|0|
-|مجموع|1|245|140|133|0|
+|مجموع|1|245|141|134|0|
 
 </div>
