@@ -12,7 +12,7 @@ def font(size, bold, latin):
     return ImageFont.truetype(path,size)
 def label(x,y,t,z=32,c=ink,b=True):
     latin=t.isascii()
-    f=font(z,b,latin)
+    f=font(z,b,latin or any(ch.isascii() and ch.isalnum() for ch in t))
     opt=dict(font=f,direction='ltr' if latin else 'rtl')
     l,a,r,h=D.textbbox((0,0),t,**opt)
     assert x-(r-l)/2>=0 and x+(r-l)/2<=1600,t

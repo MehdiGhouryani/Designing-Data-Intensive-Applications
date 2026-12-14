@@ -417,8 +417,8 @@
 |---|---|
 |<span dir="ltr">Avro</span>|قالب باینری کدگذاری داده با طرح‌واره و حل اختلاف طرح‌وارهٔ نویسنده و خواننده|
 |<span dir="ltr">Avro IDL</span>|زبان تعریف طرح‌وارهٔ <span dir="ltr">Avro</span> برای ویرایش انسانی|
-|<span dir="ltr">Writer's Schema</span>|طرح‌واره‌ای که نویسنده هنگام کدگذاری داده به کار برده است|
-|<span dir="ltr">Reader's Schema</span>|طرح‌واره‌ای که برنامهٔ خواننده انتظار دارد داده با آن بازسازی شود|
+|<span dir="ltr">Writer</span>'<span dir="ltr">s Schema</span>|طرح‌واره‌ای که نویسنده هنگام کدگذاری داده به کار برده است|
+|<span dir="ltr">Reader</span>'<span dir="ltr">s Schema</span>|طرح‌واره‌ای که برنامهٔ خواننده انتظار دارد داده با آن بازسازی شود|
 |<span dir="ltr">Schema Resolution</span>|فرایند تطبیق طرح‌وارهٔ نویسنده با طرح‌وارهٔ خواننده|
 |<span dir="ltr">Object Container File</span>|قالب فایل <span dir="ltr">Avro</span> برای ذخیرهٔ طرح‌واره و رکوردهای کدگذاری‌شده|
 |<span dir="ltr">Schema Version</span>|شناسهٔ نسخهٔ طرح‌واره برای بازیابی طرح‌وارهٔ متناظر|
@@ -886,7 +886,7 @@
 |<span dir="ltr">Single-Threaded Transaction Processing</span>|پردازش تراکنش‌ها با یک رشتهٔ اجرایی در هر پردازشگر یا شارد|
 |<span dir="ltr">Stored Procedure</span>|کدی که از پیش در پایگاه داده ذخیره و در همان سرور اجرا می‌شود|
 |<span dir="ltr">Interactive Transaction</span>|تراکنشی که برنامه در چند مرحله و با رفت‌وبرگشت‌های متوالی به پایگاه داده اجرا می‌کند|
-|<span dir="ltr">SQL/PSM</span>|استاندارد SQL برای ماژول‌ها و رویه‌های ذخیره‌شده|
+|<span dir="ltr">SQL/PSM</span>|استاندارد <span dir="ltr">SQL</span> برای ماژول‌ها و رویه‌های ذخیره‌شده|
 |<span dir="ltr">Cross-Shard Transaction</span>|تراکنشی که داده یا شاردهای بیش از یک بخش را درگیر می‌کند|
 |<span dir="ltr">Shard-Local Transaction</span>|تراکنشی که همهٔ خواندن‌ها و نوشتن‌های آن در یک شارد انجام می‌شود|
 |<span dir="ltr">Cross-Shard Coordination</span>|هماهنگی لازم میان چند شارد برای اجرای یک تراکنش مشترک|
@@ -899,27 +899,38 @@
 |اصطلاح|معنا|
 |---|---|
 |<span dir="ltr">Two-Phase Locking</span>|روش کنترل هم‌روندی که قفل‌ها را در مرحلهٔ رشد می‌گیرد و پس از شروع آزادسازی قفل تازه‌ای نمی‌گیرد|
-|<span dir="ltr">2PL</span>|مخفف Two-Phase Locking|
+|<span dir="ltr">2PL</span>|مخفف <span dir="ltr">Two-Phase Locking</span>|
 |<span dir="ltr">Shared Lock</span>|قفل خواندنی که چند تراکنش می‌توانند هم‌زمان روی یک شیء داشته باشند|
 |<span dir="ltr">Exclusive Lock</span>|قفل نوشتنی که دسترسی خواندن و نوشتن تراکنش‌های دیگر را مسدود می‌کند|
 |<span dir="ltr">Lock Mode</span>|نوع قفل، مانند مشترک یا انحصاری، که نوع دسترسی مجاز را مشخص می‌کند|
 |<span dir="ltr">Predicate Lock</span>|قفل روی شرط یک پرس‌وجو که سطرهای فعلی و درج‌های آیندهٔ منطبق با شرط را پوشش می‌دهد|
 |<span dir="ltr">Index-Range Lock</span>|قفل روی بازه‌ای از مدخل‌های نمایه برای جلوگیری از تغییرات متعارض در آن بازه|
 |<span dir="ltr">Next-Key Lock</span>|نوعی قفل بازه‌ای که مدخل نمایه و فاصلهٔ میان مدخل‌ها را پوشش می‌دهد|
-|<span dir="ltr">Strict Two-Phase Locking</span>|گونه‌ای از 2PL که قفل‌ها را تا ثبت نهایی یا لغو تراکنش نگه می‌دارد|
+|<span dir="ltr">Strict Two-Phase Locking</span>|گونه‌ای از <span dir="ltr">2PL</span> که قفل‌ها را تا ثبت نهایی یا لغو تراکنش نگه می‌دارد|
 |<span dir="ltr">Pessimistic Concurrency Control</span>|رویکردی که پیش از وقوع تعارض، دسترسی‌های متعارض را با قفل مسدود می‌کند|
 |<span dir="ltr">Serializable Snapshot Isolation</span>|روش خوش‌بینانه‌ای که نماگرفت سازگار را با تشخیص وابستگی‌های خطرناک ترکیب می‌کند|
-|<span dir="ltr">SSI</span>|مخفف Serializable Snapshot Isolation|
+|<span dir="ltr">SSI</span>|مخفف <span dir="ltr">Serializable Snapshot Isolation</span>|
 |<span dir="ltr">Read-Write Dependency</span>|وابستگی‌ای که وقتی یک تراکنش داده‌ای را می‌خواند و تراکنش دیگر همان داده را می‌نویسد ایجاد می‌شود|
 |<span dir="ltr">Serialization Graph</span>|گرافی که تراکنش‌ها و وابستگی‌های ترتیب اجرای آن‌ها را نشان می‌دهد|
 |<span dir="ltr">Dangerous Structure</span>|الگوی وابستگی‌ای که می‌تواند چرخهٔ غیرسریال‌پذیر ایجاد کند|
 |<span dir="ltr">Serialization Failure</span>|لغو تراکنش به‌دلیل اینکه ثبت آن نتیجه‌ای ناسازگار با اجرای سریالی ایجاد می‌کند|
 |<span dir="ltr">Conflict Detection</span>|شناسایی وابستگی‌های متعارض میان تراکنش‌های هم‌زمان|
+|<span dir="ltr">Atomic Commitment Problem</span>|تضمین اینکه همهٔ گره‌های درگیر تراکنش را یکسان قطعی یا لغو کنند|
+|<span dir="ltr">Two-Phase Commit</span>|ابتدا آمادگی همهٔ گره‌ها بررسی و سپس تصمیم واحد اجرا می‌شود|
+|<span dir="ltr">2PC</span>|نام اختصاری پروتکل ثبت دومرحله‌ای|
+|<span dir="ltr">Coordinator</span>|مؤلفه‌ای که رأی‌ها را گرد می‌آورد و تصمیم نهایی را ثبت می‌کند|
+|<span dir="ltr">Transaction Manager</span>|نام دیگر هماهنگ‌کننده|
+|<span dir="ltr">Participant</span>|گرهی که بخشی از تراکنش توزیع‌شده را اجرا می‌کند|
+|<span dir="ltr">Prepare</span>|درخواست تعهد گره به امکان ثبت قطعی|
+|<span dir="ltr">Commit Point</span>|لحظه‌ای که تصمیم نهایی ماندگار می‌شود|
+|<span dir="ltr">In Doubt</span>|وضعیت تراکنش پس از رأی مثبت و پیش از دریافت تصمیم نهایی|
+|<span dir="ltr">Three-Phase Commit</span>|پروتکل ثبت اتمی با فرض کران‌دار بودن تأخیر و زمان پاسخ|
+|<span dir="ltr">3PC</span>|نام اختصاری پروتکل ثبت سه‌مرحله‌ای|
 
 <!-- reader-nav -->
 
 ---
 
-[بخش قبل](08/07.md) · [فهرست کتاب](README.md)
+[بخش قبل](08/14.md) · [فهرست کتاب](README.md)
 
 </div>

@@ -10,7 +10,7 @@ LATIN = re.compile(
     r'Dr\. Dobb’s Journal|O\((?:log )?n\)|B\+(?!\w)|tail -n [0-9]+|'
     r'https?://[^\s|()]+[\w/]|' + WORD + r'(?: ' + WORD + r')*'
 )
-PROTECTED_INLINE = re.compile(r'\\\(.*?\\\)|\$[^$]+\$|\x60+[^\x60]+\x60+')
+PROTECTED_INLINE = re.compile(r'(?<=\]\()https?://[^)\s]+|\\\(.*?\\\)|\$[^$]+\$|\x60+[^\x60]+\x60+')
 OPEN = '<div dir="rtl" align="right">'
 LEFT = '<div dir="ltr" align="left">'
 SPAN = '<span dir="ltr">'
