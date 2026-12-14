@@ -64,60 +64,60 @@ FaaS,تابع به‌عنوان خدمت,تابع به‌عنوان خدمت,01-
 HPC,رایانش با کارایی بالا,رایانش با کارایی بالا,01-12,draft
 Checkpoint,نقطهٔ بازیابی,نقطهٔ بازیابی,01-12,draft
 Data Minimization,کمینه‌سازی داده,کمینه‌سازی داده,01-13,draft
-Functional Requirements,,نیازمندی‌های کارکردی,02-00,draft
-Nonfunctional Requirements,,نیازمندی‌های غیرکارکردی,02-00,draft
-Home Timeline,,جریان پست‌های صفحهٔ اصلی,02-02,draft
-Polling,,پرس‌وجوی دوره‌ای,02-02,draft
-Fan-out,,ضریب گسترش درخواست‌ها,02-03,draft
-Materialization,,پیش‌محاسبه و ذخیرهٔ نتیجهٔ پرس‌وجو,02-03,draft
-Response Time,,زمان پاسخ از دید کلاینت,02-04,draft
-Retry Storm,,طوفان تلاش‌های مجدد,02-04,draft
-Metastable Failure,,خرابی شبه‌پایدار,02-04,draft
-Exponential Backoff,,افزایش نمایی فاصلهٔ تلاش‌ها,02-04,draft
-Circuit Breaker,,مدارشکن,02-04,draft
-Token Bucket,,سطل توکن,02-04,draft
-Load Shedding,,کاستن از بار,02-04,draft
-Backpressure,,فشار برگشتی,02-04,draft
-Latency,,زمانی که درخواست در حال پردازش فعال نیست,02-05,draft
-Service Time,,زمان خدمت‌دهی,02-05,draft
-Queueing Delay,,تأخیر صف,02-05,draft
-Head-of-Line Blocking,,انسداد در ابتدای صف,02-05,draft
-Jitter,,نوسان تأخیر شبکه,02-06,draft
-Percentile,,صدک,02-06,draft
-Median,,میانه,02-06,draft
-Tail Latencies,,تأخیرهای دُم توزیع,02-06,draft
-Tail Latency Amplification,,تشدید تأخیرهای دُم توزیع,02-07,draft
-SLO,,هدف سطح خدمت,02-07,draft
-SLA,,توافق‌نامهٔ سطح خدمت,02-07,draft
-Reliability,,قابلیت اطمینان,02-08,draft
-Fault,,خطا در یک جزء,02-08,draft
-Failure,,ناکامی در ارائهٔ خدمت,02-08,draft
-Fault Tolerance,,تحمل خطا,02-09,draft
-SPOF,,نقطهٔ منفرد خرابی,02-09,draft
-Exactly-once Semantics,,اعمال اثر هر عملیات دقیقاً یک بار,02-09,draft
-Fault Injection,,تزریق خطا,02-09,draft
-Chaos Engineering,,مهندسی آشوب,02-09,draft
-Redundancy,,افزونگی,02-10,draft
-Availability Zone,,ناحیهٔ دسترس‌پذیری,02-10,draft
-Rolling Upgrade,,ارتقای تدریجی,02-10,draft
-Cascading Failures,,خرابی‌های زنجیره‌ای,02-10,draft
-Property Testing,,آزمودن ویژگی‌های مورد انتظار با ورودی‌های تصادفی,02-11,draft
-Blameless Postmortem,,بررسی حادثه بدون سرزنش,02-11,draft
-Scalability,,مقیاس‌پذیری,02-12,draft
-Linear Scalability,,مقیاس‌پذیری خطی,02-13,draft
-Vertical Scaling,,افزایش مقیاس عمودی,02-14,draft
-Shared-Memory,,حافظهٔ مشترک,02-14,draft
-Shared-Disk,,دیسک مشترک,02-14,draft
-Shared-Nothing,,بدون اشتراک,02-14,draft
-Horizontal Scaling,,افزایش مقیاس افقی,02-14,draft
-Autoscaling,,تنظیم خودکار منابع متناسب با تقاضا,02-15,draft
-Maintainability,,نگهداشت‌پذیری,02-16,draft
-Operability,,سهولت بهره‌برداری,02-16,draft
-Simplicity,,سادگی,02-16,draft
-Evolvability,,تکامل‌پذیری,02-16,draft
-Abstraction,,انتزاع,02-18,draft
-Agile,,چابک,02-19,draft
-Refactoring,,بازآرایی کد,02-19,draft
+Functional Requirements,نیازمندی‌های کارکردی,نیازمندی‌های کارکردی,02-00,draft
+Nonfunctional Requirements,نیازمندی‌های غیرکارکردی,نیازمندی‌های غیرکارکردی,02-00,draft
+Home Timeline,جریان پست‌های صفحهٔ اصلی,جریان پست‌های صفحهٔ اصلی,02-02,draft
+Polling,پرس‌وجوی دوره‌ای,پرس‌وجوی دوره‌ای,02-02,draft
+Fan-out,ضریب گسترش درخواست‌ها,ضریب گسترش درخواست‌ها,02-03,draft
+Materialization,مادی‌سازی,پیش‌محاسبه و ذخیرهٔ نتیجهٔ پرس‌وجو,02-03,draft
+Response Time,زمان پاسخ,زمان پاسخ از دید کلاینت,02-04,draft
+Retry Storm,طوفان تلاش‌های مجدد,طوفان تلاش‌های مجدد,02-04,draft
+Metastable Failure,خرابی شبه‌پایدار,خرابی شبه‌پایدار,02-04,draft
+Exponential Backoff,افزایش نمایی فاصلهٔ تلاش‌ها,افزایش نمایی فاصلهٔ تلاش‌ها,02-04,draft
+Circuit Breaker,مدارشکن,مدارشکن,02-04,draft
+Token Bucket,سطل توکن,سطل توکن,02-04,draft
+Load Shedding,کاستن از بار,کاستن از بار,02-04,draft
+Backpressure,فشار برگشتی,فشار برگشتی,02-04,draft
+Latency,تأخیر,زمانی که درخواست در حال پردازش فعال نیست,02-05,draft
+Service Time,زمان خدمت‌دهی,زمان خدمت‌دهی,02-05,draft
+Queueing Delay,تأخیر صف,تأخیر صف,02-05,draft
+Head-of-Line Blocking,انسداد در ابتدای صف,انسداد در ابتدای صف,02-05,draft
+Jitter,نوسان تأخیر,نوسان تأخیر شبکه,02-06,draft
+Percentile,صدک,صدک,02-06,draft
+Median,میانه,میانه,02-06,draft
+Tail Latencies,تأخیرهای دُم توزیع,تأخیرهای دُم توزیع,02-06,draft
+Tail Latency Amplification,تشدید تأخیرهای دُم توزیع,تشدید تأخیرهای دُم توزیع,02-07,draft
+SLO,هدف سطح خدمت,هدف سطح خدمت,02-07,draft
+SLA,توافق‌نامهٔ سطح خدمت,توافق‌نامهٔ سطح خدمت,02-07,draft
+Reliability,قابلیت اطمینان,قابلیت اطمینان,02-08,draft
+Fault,خطا,خطا در یک جزء,02-08,draft
+Failure,ناکامی در ارائهٔ خدمت,ناکامی در ارائهٔ خدمت,02-08,draft
+Fault Tolerance,تحمل خطا,تحمل خطا,02-09,draft
+SPOF,نقطهٔ منفرد خرابی,نقطهٔ منفرد خرابی,02-09,draft
+Exactly-once Semantics,تضمین اثر دقیقاً یک‌بار,اعمال اثر هر عملیات دقیقاً یک بار,02-09,draft
+Fault Injection,تزریق خطا,تزریق خطا,02-09,draft
+Chaos Engineering,مهندسی آشوب,مهندسی آشوب,02-09,draft
+Redundancy,افزونگی,افزونگی,02-10,draft
+Availability Zone,ناحیهٔ دسترس‌پذیری,ناحیهٔ دسترس‌پذیری,02-10,draft
+Rolling Upgrade,ارتقای تدریجی,ارتقای تدریجی,02-10,draft
+Cascading Failures,خرابی‌های زنجیره‌ای,خرابی‌های زنجیره‌ای,02-10,draft
+Property Testing,آزمون ویژگی‌ها,آزمودن ویژگی‌های مورد انتظار با ورودی‌های تصادفی,02-11,draft
+Blameless Postmortem,بررسی حادثه بدون سرزنش,بررسی حادثه بدون سرزنش,02-11,draft
+Scalability,مقیاس‌پذیری,مقیاس‌پذیری,02-12,draft
+Linear Scalability,مقیاس‌پذیری خطی,مقیاس‌پذیری خطی,02-13,draft
+Vertical Scaling,افزایش مقیاس عمودی,افزایش مقیاس عمودی,02-14,draft
+Shared-Memory,حافظهٔ مشترک,حافظهٔ مشترک,02-14,draft
+Shared-Disk,دیسک مشترک,دیسک مشترک,02-14,draft
+Shared-Nothing,معماری بدون اشتراک منابع,بدون اشتراک,02-14,draft
+Horizontal Scaling,افزایش مقیاس افقی,افزایش مقیاس افقی,02-14,draft
+Autoscaling,مقیاس‌دهی خودکار,تنظیم خودکار منابع متناسب با تقاضا,02-15,draft
+Maintainability,نگهداشت‌پذیری,نگهداشت‌پذیری,02-16,draft
+Operability,سهولت بهره‌برداری,سهولت بهره‌برداری,02-16,draft
+Simplicity,سادگی,سادگی,02-16,draft
+Evolvability,تکامل‌پذیری,تکامل‌پذیری,02-16,draft
+Abstraction,انتزاع,انتزاع,02-18,draft
+Agile,چابک,چابک,02-19,draft
+Refactoring,بازآرایی کد,بازآرایی کد,02-19,draft
 Declarative Query Language,,زبان پرس‌وجوی اعلانی,03-00,draft
 Relation,,رابطه یا جدول در مدل رابطه‌ای,03-01,draft
 Tuple,,چندتایی یا ردیف در مدل رابطه‌ای,03-01,draft

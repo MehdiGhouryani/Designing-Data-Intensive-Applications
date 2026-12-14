@@ -118,7 +118,7 @@
 |<span dir="ltr">Home Timeline</span>|جریان پست‌های صفحهٔ اصلی|
 |<span dir="ltr">Polling</span>|پرس‌وجوی دوره‌ای|
 |<span dir="ltr">Fan-out</span>|ضریب گسترش درخواست‌ها|
-|<span dir="ltr">Materialization</span>|پیش‌محاسبه و ذخیرهٔ نتیجهٔ پرس‌وجو|
+|<span dir="ltr">Materialization</span>|مادی‌سازی؛ پیش‌محاسبه و به‌روز نگه داشتن نتیجهٔ پرس‌وجو|
 |<span dir="ltr">Response Time</span>|زمان پاسخ از دید کلاینت|
 |<span dir="ltr">Retry Storm</span>|طوفان تلاش‌های مجدد|
 |<span dir="ltr">Metastable Failure</span>|خرابی شبه‌پایدار|
@@ -154,12 +154,19 @@
 |<span dir="ltr">Blameless Postmortem</span>|بررسی حادثه بدون سرزنش|
 |<span dir="ltr">Scalability</span>|مقیاس‌پذیری|
 |<span dir="ltr">Linear Scalability</span>|مقیاس‌پذیری خطی|
-|<span dir="ltr">Vertical Scaling</span>|افزایش مقیاس عمودی|
+|<span dir="ltr">Vertical Scaling</span>|افزایش مقیاس عمودی با افزودن منابع به یک ماشین|
 |<span dir="ltr">Shared-Memory</span>|حافظهٔ مشترک|
 |<span dir="ltr">Shared-Disk</span>|دیسک مشترک|
-|<span dir="ltr">Shared-Nothing</span>|بدون اشتراک|
-|<span dir="ltr">Horizontal Scaling</span>|افزایش مقیاس افقی|
-|<span dir="ltr">Autoscaling</span>|تنظیم خودکار منابع متناسب با تقاضا|
+|<span dir="ltr">Shared-Nothing</span>|معماری بدون اشتراک منابع؛ هر گره پردازنده، حافظه و ذخیره‌سازی مستقل دارد|
+|<span dir="ltr">Horizontal Scaling</span>|افزایش مقیاس افقی با افزودن گره‌های مستقل|
+|<span dir="ltr">Autoscaling</span>|مقیاس‌دهی خودکار منابع متناسب با تقاضا|
+|<span dir="ltr">Maintainability</span>|نگهداشت‌پذیری؛ آسان بودن اصلاح و توسعهٔ سیستم در گذر زمان|
+|<span dir="ltr">Operability</span>|سهولت بهره‌برداری؛ آسان بودن پایش، اداره و عیب‌یابی سیستم|
+|<span dir="ltr">Simplicity</span>|سادگی؛ کاهش پیچیدگی غیرضروری در طراحی و پیاده‌سازی|
+|<span dir="ltr">Evolvability</span>|تکامل‌پذیری؛ امکان تغییر و توسعهٔ سیستم با نیازهای تازه|
+|<span dir="ltr">Abstraction</span>|انتزاع؛ پنهان کردن جزئیات پیاده‌سازی پشت یک رابط روشن|
+|<span dir="ltr">Agile</span>|چابک؛ سازگار با تغییر و بازخورد پیوسته|
+|<span dir="ltr">Refactoring</span>|بازآرایی کد؛ بهبود ساختار داخلی بدون تغییر رفتار بیرونی|
 
 ## نگهداشت و تغییر سیستم
 
