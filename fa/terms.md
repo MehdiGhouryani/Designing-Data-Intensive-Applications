@@ -85,6 +85,28 @@
 |<span dir="ltr">IP</span>|پروتکل اینترنت|
 |<span dir="ltr">I/O</span>|ورودی و خروجی|
 
+## سیستم‌های توزیع‌شده، سرویس‌ها و انطباق
+
+|اصطلاح|معنای مورد استفاده در ترجمه|
+|---|---|
+|<span dir="ltr">Distributed System</span>|سیستم توزیع‌شده؛ چند ماشین که از طریق شبکه با هم ارتباط دارند|
+|<span dir="ltr">Node</span>|گره یا فرایند مشارکت‌کننده در سیستم توزیع‌شده|
+|<span dir="ltr">Elasticity</span>|انعطاف‌پذیری منابع متناسب با تقاضا|
+|<span dir="ltr">Timeout</span>|مهلت انتظار برای دریافت پاسخ|
+|<span dir="ltr">Observability</span>|مشاهده‌پذیری رفتار و وضعیت سیستم|
+|<span dir="ltr">Tracing</span>|ردیابی مسیر اجرای درخواست میان سرویس‌ها|
+|<span dir="ltr">SOA</span>|معماری سرویس‌گرا|
+|<span dir="ltr">Microservices</span>|ریزسرویس‌ها؛ سرویس‌های کوچک با مسئولیت مشخص|
+|<span dir="ltr">Serverless</span>|رایانش بدون سرور با مدیریت زیرساخت توسط عرضه‌کننده|
+|<span dir="ltr">FaaS</span>|تابع به‌عنوان خدمت|
+|<span dir="ltr">HPC</span>|رایانش با کارایی بالا یا ابررایانش|
+|<span dir="ltr">Checkpoint</span>|نقطهٔ بازیابی وضعیت محاسبه|
+|<span dir="ltr">Bisection Bandwidth</span>|پهنای باند برش دو‌نیمه‌ای شبکه|
+|<span dir="ltr">Ethernet</span>|اترنت؛ فناوری شبکهٔ محلی|
+|<span dir="ltr">Data Minimization</span>|کمینه‌سازی داده و محدودکردن گردآوری به نیاز واقعی|
+|<span dir="ltr">PCI</span>|صنعت کارت پرداخت و استانداردهای آن|
+|<span dir="ltr">SOC</span>|کنترل سازمان‌های خدماتی و گزارش‌دهی آن|
+
 ## اصطلاحات فصل دوم
 
 |اصطلاح|معنا|
