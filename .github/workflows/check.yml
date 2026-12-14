@@ -42,7 +42,6 @@ jobs:
           python tools/build.py --mobile
       - name: Run editorial and document checks
         run: |
-          python tools/test_rtl.py
           python tools/test_models.py
           python tools/test_rtl.py
           python tools/test_terminology.py
