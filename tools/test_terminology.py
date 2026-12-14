@@ -43,7 +43,7 @@ class FirstUseTerminology(unittest.TestCase):
                 continue
 
             content = path.read_text(encoding="utf-8")
-            blocks = [block for block in re.split(r"\\n\\s*\\n", content) if block.strip()]
+            blocks = [block for block in re.split(r"\n\s*\n", content) if block.strip()]
             pattern = re.compile(r"(?<![A-Za-z0-9])" + re.escape(name) + r"(?![A-Za-z0-9])", re.I)
             matching = []
             for block in blocks:
@@ -56,7 +56,7 @@ class FirstUseTerminology(unittest.TestCase):
             elif not any(fa_pos < en_pos for fa_pos, en_pos in matching):
                 failures.append(f"{name}: Persian equivalent must precede English in {first_unit}")
 
-        self.assertEqual([], failures, "\\n".join(failures))
+        self.assertEqual([], failures, "\n".join(failures))
 
 
 if __name__ == "__main__":
