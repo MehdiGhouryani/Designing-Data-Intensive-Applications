@@ -678,3 +678,27 @@ new_root = {"left": "page-A", "right": "page-C"}
 assert old_root["right"] == "page-B"
 assert new_root["right"] == "page-C"
 assert old_root["left"] == new_root["left"]
+
+
+# Chapter 8: lost-update prevention strategies.
+counter = 42
+counter += 1  # atomic increment
+counter += 1
+assert counter == 44
+
+# Optimistic locking: only the transaction holding the current version may update.
+version = 5
+expected = 5
+if version == expected:
+    version += 1
+assert version == 6
+assert version != expected
+
+# Commutative increments can be merged in either order.
+replica_a = 2
+replica_b = 3
+assert (replica_a + replica_b) == (replica_b + replica_a)
+
+# Noncommutative last-write-wins can discard one concurrent update.
+writes = [(100, "A"), (101, "B")]
+assert max(writes, key=lambda item: item[0])[1] == "B"
