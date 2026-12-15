@@ -43,10 +43,12 @@ class FirstUseTerminology(unittest.TestCase):
                 continue
 
             content = path.read_text(encoding="utf-8")
+            visible = content.replace('<span dir="ltr">', "").replace("</span>", "")
+
             def mask(match: re.Match[str]) -> str:
                 return re.sub(r"[^\n]", " ", match.group(0))
 
-            searchable = re.sub(r"```.*?```", mask, content, flags=re.S)
+            searchable = re.sub(r"```.*?```", mask, visible, flags=re.S)
             searchable = re.sub(r"!\[[^\]]*\]\([^)]+\)", mask, searchable)
             searchable = re.sub(r"`[^`\n]+`", mask, searchable)
             searchable = re.sub(r"https?://[^\s)]+", mask, searchable)
@@ -56,9 +58,9 @@ class FirstUseTerminology(unittest.TestCase):
                 failures.append(f"{name}: English term is absent from {first_unit}")
                 continue
 
-            start = content.rfind("\n\n", 0, english.start()) + 2
-            end = content.find("\n\n", english.end())
-            block = content[start:end if end >= 0 else len(content)]
+            start = visible.rfind("\n\n", 0, english.start()) + 2
+            end = visible.find("\n\n", english.end())
+            block = visible[start:end if end >= 0 else len(visible)]
             persian = block.find(fa_term)
             english_pos = english.start() - start
             if persian < 0:
