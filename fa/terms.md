@@ -502,8 +502,8 @@
 |---|---|
 |<span dir="ltr">Avro</span>|قالب باینری کدگذاری داده با طرح‌واره و حل اختلاف طرح‌وارهٔ نویسنده و خواننده|
 |<span dir="ltr">Avro IDL</span>|زبان تعریف طرح‌وارهٔ <span dir="ltr">Avro</span> برای ویرایش انسانی|
-|<span dir="ltr">Writer</span>'<span dir="ltr">s Schema</span>|طرح‌واره‌ای که نویسنده هنگام کدگذاری داده به کار برده است|
-|<span dir="ltr">Reader</span>'<span dir="ltr">s Schema</span>|طرح‌واره‌ای که برنامهٔ خواننده انتظار دارد داده با آن بازسازی شود|
+|<span dir="ltr">Writer’s Schema</span>|طرح‌واره‌ای که نویسنده هنگام کدگذاری داده به کار برده است|
+|<span dir="ltr">Reader’s Schema</span>|طرح‌واره‌ای که برنامهٔ خواننده انتظار دارد داده با آن بازسازی شود|
 |<span dir="ltr">Schema Resolution</span>|فرایند تطبیق طرح‌وارهٔ نویسنده با طرح‌وارهٔ خواننده|
 |<span dir="ltr">Object Container File</span>|قالب فایل <span dir="ltr">Avro</span> برای ذخیرهٔ طرح‌واره و رکوردهای کدگذاری‌شده|
 |<span dir="ltr">Schema Version</span>|شناسهٔ نسخهٔ طرح‌واره برای بازیابی طرح‌وارهٔ متناظر|
