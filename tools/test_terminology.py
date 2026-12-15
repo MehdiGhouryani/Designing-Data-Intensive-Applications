@@ -43,12 +43,13 @@ class FirstUseTerminology(unittest.TestCase):
                 continue
 
             content = path.read_text(encoding="utf-8")
-            searchable = re.sub(
-                r"```.*?```",
-                lambda match: re.sub(r"[^\n]", " ", match.group(0)),
-                content,
-                flags=re.S,
-            )
+            def mask(match: re.Match[str]) -> str:
+                return re.sub(r"[^\n]", " ", match.group(0))
+
+            searchable = re.sub(r"```.*?```", mask, content, flags=re.S)
+            searchable = re.sub(r"!\[[^\]]*\]\([^)]+\)", mask, searchable)
+            searchable = re.sub(r"`[^`\n]+`", mask, searchable)
+            searchable = re.sub(r"https?://[^\s)]+", mask, searchable)
             pattern = re.compile(r"(?<![A-Za-z0-9])" + re.escape(name) + r"(?![A-Za-z0-9])", re.I)
             english = pattern.search(searchable)
             if not english:
