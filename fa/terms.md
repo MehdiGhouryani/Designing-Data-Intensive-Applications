@@ -772,25 +772,25 @@
 
 |اصطلاح|معنا|
 |---|---|
-|<span dir="ltr">Shard</span>|بخشی از مجموعه‌داده که به‌صورت مستقل روی یک یا چند گره نگهداری می‌شود|
-|<span dir="ltr">Partitioning</span>|روش تقسیم داده به بخش‌های مستقل برای توزیع یا مدیریت بهتر آن|
-|<span dir="ltr">Partition</span>|بخش مستقلی از داده که با یک کلید یا بازه مشخص می‌شود|
-|<span dir="ltr">vBucket</span>|نام بخش داده در <span dir="ltr">Couchbase</span>|
-|<span dir="ltr">Vnode</span>|گرهٔ مجازی که بخشی از فضای کلیدها را در <span dir="ltr">Riak</span> مدیریت می‌کند|
-|<span dir="ltr">Token Range</span>|بازه‌ای از مقادیر توکن که به یک بخش یا گره اختصاص داده می‌شود|
-|<span dir="ltr">Tablet</span>|نام بخش داده در <span dir="ltr">Bigtable</span> و برخی پایگاه‌های دادهٔ توزیع‌شده|
-|<span dir="ltr">Network Partition</span>|اختلالی که ارتباط شبکه میان بخشی از گره‌ها را قطع می‌کند و با بخش‌بندی داده متفاوت است|
-|<span dir="ltr">Scale-Out Architecture</span>|معماری‌ای که با افزودن ماشین‌های بیشتر ظرفیت خود را افزایش می‌دهد|
-|<span dir="ltr">Distributed Transaction</span>|تراکنشی که عملیات آن چند گره یا بخش را درگیر می‌کند|
-|<span dir="ltr">NUMA</span>|معماری دسترسی غیریکنواخت به حافظه که فاصلهٔ پردازنده تا بانک‌های حافظه متفاوت است|
-|<span dir="ltr">Multitenancy</span>|معماری‌ای که در آن چند مشتری مستقل از یک سرویس یا زیرساخت مشترک استفاده می‌کنند|
-|<span dir="ltr">Tenant</span>|مشتری یا واحد مستقلی که داده‌های اختصاصی خود را در یک سرویس چندمستاجری دارد|
-|<span dir="ltr">Cell-Based Architecture</span>|معماری‌ای که سرویس‌ها و ذخیره‌سازی را در سلول‌های مستقل برای گروهی از مستأجران جدا می‌کند|
-|<span dir="ltr">Data Residency</span>|الزام یا سیاست تعیین محل جغرافیایی نگهداری داده|
-|<span dir="ltr">Partition Key</span>|کلیدی که تعیین می‌کند یک رکورد در کدام بخش ذخیره شود|
-|<span dir="ltr">Hot Shard</span>|بخشی که نسبت به بخش‌های دیگر بار داده یا درخواست بسیار بیشتری دارد|
-|<span dir="ltr">Hot Spot</span>|گره یا بخشی که به‌دلیل تمرکز بار کاری به گلوگاه تبدیل می‌شود|
-|<span dir="ltr">Hot Key</span>|کلیدی که نرخ خواندن یا نوشتن بسیار بالایی دارد|
+|<span dir="ltr">Shard</span>|شارد؛ بخشی مستقل از مجموعه‌داده که روی یک یا چند گره نگهداری می‌شود|
+|<span dir="ltr">Partitioning</span>|بخش‌بندی مجموعه‌داده به قسمت‌های مستقل|
+|<span dir="ltr">Partition</span>|پارتیشن؛ بخش مستقلی از داده|
+|<span dir="ltr">vBucket</span>|بخش مجازی در Couchbase|
+|<span dir="ltr">Vnode</span>|گرهٔ مجازی در Riak|
+|<span dir="ltr">Token Range</span>|بازهٔ توکن‌های اختصاص‌یافته به یک بخش|
+|<span dir="ltr">Tablet</span>|تبلت؛ بخش داده در Bigtable و سامانه‌های مشابه|
+|<span dir="ltr">Network Partition</span>|پارتیشن شبکه؛ قطع ارتباط میان بخشی از گره‌ها|
+|<span dir="ltr">Scale-Out Architecture</span>|معماری گسترش‌پذیر افقی با افزودن ماشین‌های بیشتر|
+|<span dir="ltr">Distributed Transaction</span>|تراکنشی که چند گره یا بخش را درگیر می‌کند|
+|<span dir="ltr">NUMA</span>|معماری دسترسی غیریکنواخت به حافظه|
+|<span dir="ltr">Multitenancy</span>|معماری چندمستاجری؛ استفادهٔ چند مشتری از زیرساخت مشترک|
+|<span dir="ltr">Tenant</span>|مستأجر؛ مشتری یا واحد مستقل در سرویس چندمستاجری|
+|<span dir="ltr">Cell-Based Architecture</span>|معماری مبتنی بر سلول‌های مستقل|
+|<span dir="ltr">Data Residency</span>|سیاست تعیین محل جغرافیایی نگهداری داده|
+|<span dir="ltr">Partition Key</span>|کلیدی که محل ذخیرهٔ رکورد را تعیین می‌کند|
+|<span dir="ltr">Hot Shard</span>|بخشی با بار نامتناسباً زیاد|
+|<span dir="ltr">Hot Spot</span>|گره یا بخشی که به‌دلیل تمرکز بار به گلوگاه تبدیل می‌شود|
+|<span dir="ltr">Hot Key</span>|کلیدی با نرخ خواندن یا نوشتن بسیار بالا|
 
 ## بخش‌بندی بر اساس بازه و هش
 
